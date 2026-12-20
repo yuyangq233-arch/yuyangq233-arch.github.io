@@ -29,13 +29,31 @@
     
     
     <entry>
-      <title>Hello World</title>
-      <link href="/2025/11/12/hello-world/"/>
-      <url>/2025/11/12/hello-world/</url>
+      <title>欢迎来到yuyangqの博客</title>
+      <link href="/2024/01/01/hello-world/"/>
+      <url>/2024/01/01/hello-world/</url>
       
-        <content type="html"><![CDATA[<p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p><h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/writing.html">Writing</a></p><h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/server.html">Server</a></p><h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/generating.html">Generating</a></p><h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>]]></content>
+        <content type="html"><![CDATA[<h1 id="欢迎来到爆子博客-🎉"><a href="#欢迎来到爆子博客-🎉" class="headerlink" title="欢迎来到爆子博客 🎉"></a>欢迎来到爆子博客 🎉</h1><p>你好！欢迎来到我的个人技术博客！</p><h2 id="关于这个博客"><a href="#关于这个博客" class="headerlink" title="关于这个博客"></a>关于这个博客</h2><p>这是一个用 <a href="https://hexo.io/">Hexo</a> 搭建的个人博客，采用现代化的设计风格，专注于前端开发技术分享。</p><h3 id="博客特色"><a href="#博客特色" class="headerlink" title="博客特色"></a>博客特色</h3><ul><li><strong>响应式设计</strong>: 完美适配各种设备屏幕</li><li><strong>现代化UI</strong>: 使用了毛玻璃效果和渐变色彩</li><li><strong>快速加载</strong>: 优化的资源加载和缓存策略</li><li><strong>丰富功能</strong>: <ul><li>🎵 音乐播放器 (Aplayer)</li><li>🔍 搜索功能</li><li>📱 移动端优化</li><li>🎨 自定义表情包功能</li></ul></li></ul><h3 id="我的技术栈"><a href="#我的技术栈" class="headerlink" title="我的技术栈"></a>我的技术栈</h3><p>目前正在学习和使用的技术：</p><ul><li><strong>前端框架</strong>: React, Vue.js</li><li><strong>构建工具</strong>: Webpack, Vite  </li><li><strong>样式预处理</strong>: SASS, SCSS</li><li><strong>版本控制</strong>: Git, GitHub</li><li><strong>其他</strong>: Node.js, TypeScript</li></ul><h2 id="博客内容规划"><a href="#博客内容规划" class="headerlink" title="博客内容规划"></a>博客内容规划</h2><p>接下来我会在这里分享：</p><h3 id="📚-技术文章"><a href="#📚-技术文章" class="headerlink" title="📚 技术文章"></a>📚 技术文章</h3><ul><li>前端开发技巧和最佳实践</li><li>新技术学习笔记</li><li>项目开发经验总结</li></ul><h3 id="💡-生活感悟"><a href="#💡-生活感悟" class="headerlink" title="💡 生活感悟"></a>💡 生活感悟</h3><ul><li>技术人的成长心得</li><li>工作生活中的点点滴滴</li><li>学习方法和工作效率</li></ul><h3 id="🛠️-工具分享"><a href="#🛠️-工具分享" class="headerlink" title="🛠️ 工具分享"></a>🛠️ 工具分享</h3><ul><li>开发工具推荐</li><li>效率提升技巧</li><li>实用的在线服务</li></ul><h2 id="交流与合作"><a href="#交流与合作" class="headerlink" title="交流与合作"></a>交流与合作</h2><p>如果你对我的文章感兴趣，或者想要交流技术问题，欢迎：</p><ul><li>在文章下方留言讨论</li><li>通过 GitHub 提交 Issue</li><li>关注我的社交媒体动态</li></ul><h2 id="快速导航"><a href="#快速导航" class="headerlink" title="快速导航"></a>快速导航</h2><ul><li><a href="/about">关于我</a> - 了解更多个人信息</li><li><a href="/archives">文章归档</a> - 浏览所有文章</li><li><a href="/categories">分类目录</a> - 按分类查看</li><li><a href="/tags">标签云</a> - 按标签筛选</li></ul><hr><p><strong>感谢你的访问，希望我的分享对你有帮助！</strong> 🚀</p><blockquote><p>“代码改变世界，阅读丰富人生” - 爆子</p></blockquote>]]></content>
       
       
+      <categories>
+          
+          <category> 博客公告 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 博客 </tag>
+            
+            <tag> 个人 </tag>
+            
+            <tag> Hexo </tag>
+            
+            <tag> Kratos </tag>
+            
+        </tags>
       
     </entry>
     

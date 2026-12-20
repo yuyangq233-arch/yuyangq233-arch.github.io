@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <title>欢迎来到yuyangqの博客 | 您的博客标题</title>
+    <meta name="author" content="您的名字" />
+    <meta name="description" content="您的博客描述" />
+    <meta name="keywords" content="hexo, blog, kratos" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>您的博客标题</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;您的博客标题</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>欢迎来到yuyangqの博客</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2024/1/1
+        </span>
+        
+        <span class="category">
+            <a href="/categories/%E5%8D%9A%E5%AE%A2%E5%85%AC%E5%91%8A/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                博客公告
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/%E5%8D%9A%E5%AE%A2/" style="color: #ff7d73">
+                    博客
+                </a>
+            </span>
+            
+            <span class="tag">
+                
+                <a href="/tags/%E4%B8%AA%E4%BA%BA/" style="color: #03a9f4">
+                    个人
+                </a>
+            </span>
+            
+            <span class="tag">
+                
+                <a href="/tags/Hexo/" style="color: #ffa2c4">
+                    Hexo
+                </a>
+            </span>
+            
+            <span class="tag">
+                
+                <a href="/tags/Kratos/" style="color: #ff7d73">
+                    Kratos
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <h1 id="欢迎来到爆子博客-🎉"><a href="#欢迎来到爆子博客-🎉" class="headerlink" title="欢迎来到爆子博客 🎉"></a>欢迎来到爆子博客 🎉</h1><p>你好！欢迎来到我的个人技术博客！</p>
+<h2 id="关于这个博客"><a href="#关于这个博客" class="headerlink" title="关于这个博客"></a>关于这个博客</h2><p>这是一个用 <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a> 搭建的个人博客，采用现代化的设计风格，专注于前端开发技术分享。</p>
+<h3 id="博客特色"><a href="#博客特色" class="headerlink" title="博客特色"></a>博客特色</h3><ul>
+<li><strong>响应式设计</strong>: 完美适配各种设备屏幕</li>
+<li><strong>现代化UI</strong>: 使用了毛玻璃效果和渐变色彩</li>
+<li><strong>快速加载</strong>: 优化的资源加载和缓存策略</li>
+<li><strong>丰富功能</strong>: <ul>
+<li>🎵 音乐播放器 (Aplayer)</li>
+<li>🔍 搜索功能</li>
+<li>📱 移动端优化</li>
+<li>🎨 自定义表情包功能</li>
+</ul>
+</li>
+</ul>
+<h3 id="我的技术栈"><a href="#我的技术栈" class="headerlink" title="我的技术栈"></a>我的技术栈</h3><p>目前正在学习和使用的技术：</p>
+<ul>
+<li><strong>前端框架</strong>: React, Vue.js</li>
+<li><strong>构建工具</strong>: Webpack, Vite  </li>
+<li><strong>样式预处理</strong>: SASS, SCSS</li>
+<li><strong>版本控制</strong>: Git, GitHub</li>
+<li><strong>其他</strong>: Node.js, TypeScript</li>
+</ul>
+<h2 id="博客内容规划"><a href="#博客内容规划" class="headerlink" title="博客内容规划"></a>博客内容规划</h2><p>接下来我会在这里分享：</p>
+<h3 id="📚-技术文章"><a href="#📚-技术文章" class="headerlink" title="📚 技术文章"></a>📚 技术文章</h3><ul>
+<li>前端开发技巧和最佳实践</li>
+<li>新技术学习笔记</li>
+<li>项目开发经验总结</li>
+</ul>
+<h3 id="💡-生活感悟"><a href="#💡-生活感悟" class="headerlink" title="💡 生活感悟"></a>💡 生活感悟</h3><ul>
+<li>技术人的成长心得</li>
+<li>工作生活中的点点滴滴</li>
+<li>学习方法和工作效率</li>
+</ul>
+<h3 id="🛠️-工具分享"><a href="#🛠️-工具分享" class="headerlink" title="🛠️ 工具分享"></a>🛠️ 工具分享</h3><ul>
+<li>开发工具推荐</li>
+<li>效率提升技巧</li>
+<li>实用的在线服务</li>
+</ul>
+<h2 id="交流与合作"><a href="#交流与合作" class="headerlink" title="交流与合作"></a>交流与合作</h2><p>如果你对我的文章感兴趣，或者想要交流技术问题，欢迎：</p>
+<ul>
+<li>在文章下方留言讨论</li>
+<li>通过 GitHub 提交 Issue</li>
+<li>关注我的社交媒体动态</li>
+</ul>
+<h2 id="快速导航"><a href="#快速导航" class="headerlink" title="快速导航"></a>快速导航</h2><ul>
+<li><a href="/about">关于我</a> - 了解更多个人信息</li>
+<li><a href="/archives">文章归档</a> - 浏览所有文章</li>
+<li><a href="/categories">分类目录</a> - 按分类查看</li>
+<li><a href="/tags">标签云</a> - 按标签筛选</li>
+</ul>
+<hr>
+<p><strong>感谢你的访问，希望我的分享对你有帮助！</strong> 🚀</p>
+<blockquote>
+<p>“代码改变世界，阅读丰富人生” - 爆子</p>
+</blockquote>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 您的博客标题
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;您的名字
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>
