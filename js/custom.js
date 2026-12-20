@@ -1,311 +1,165 @@
 /**
- * Kratos主题自定义JavaScript
- * 基于官方文档增强功能
+ * 将原有博客交互接入 ParticleX。代码复制、图片预览和搜索过滤沿用主题实现。
  */
-
 (function() {
     'use strict';
-    
-    // DOM加载完成后执行
-    document.addEventListener('DOMContentLoaded', function() {
-        initCustomFeatures();
-    });
-    
-    /**
-     * 初始化自定义功能
-     */
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
     function initCustomFeatures() {
-        initBackToTop();
+        initThemeToggle();
+        initReadingControls();
         initSearchEnhancement();
-        initCodeCopyButtons();
         initScrollAnimation();
-        initImageEnhancement();
         initTableOfContentsEnhancement();
         initSocialShareEnhancement();
-        initReadingProgress();
-        initSmoothScroll();
         initLazyLoad();
-        initThemeToggle();
     }
-    
-    /**
-     * 回到顶部按钮
-     */
-    function initBackToTop() {
-        // 创建回到顶部按钮
-        const backToTopButton = document.createElement('button');
-        backToTopButton.className = 'back-to-top';
-        backToTopButton.innerHTML = '↑';
-        backToTopButton.setAttribute('aria-label', '回到顶部');
-        document.body.appendChild(backToTopButton);
-        
-        // 滚动事件监听
-        window.addEventListener('scroll', function() {
-            if (window.pageYOffset > 300) {
-                backToTopButton.classList.add('visible');
-            } else {
-                backToTopButton.classList.remove('visible');
+
+    function initThemeToggle() {
+        const button = document.getElementById('theme-toggle');
+        if (!button) return;
+
+        // 页头已应用首屏主题，保持图标、提示和按钮状态与根元素一致。
+        const root = document.documentElement;
+        const icon = button.querySelector('i');
+        button.setAttribute('aria-label', '深色模式');
+
+        function updateButton() {
+            const dark = root.classList.contains('dark-mode');
+            button.title = dark ? '切换到浅色模式' : '切换到深色模式';
+            button.setAttribute('aria-pressed', String(dark));
+            if (icon) {
+                icon.classList.toggle('fa-sun', dark);
+                icon.classList.toggle('fa-moon', !dark);
+            }
+        }
+
+        updateButton();
+        button.addEventListener('click', function() {
+            const dark = root.classList.toggle('dark-mode');
+            updateButton();
+            try {
+                localStorage.setItem('kratos-theme', dark ? 'dark' : 'light');
+            } catch {
+                // 浏览器禁用本地存储时，本页依然可以切换主题。
             }
         });
-        
-        // 点击事件
-        backToTopButton.addEventListener('click', function() {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
     }
-    
-    /**
-     * 搜索功能增强
-     */
+
+    function initReadingControls() {
+        if (!document.querySelector('#home-posts, .article')) return;
+
+        const progress = document.createElement('div');
+        progress.className = 'reading-progress';
+        progress.setAttribute('role', 'progressbar');
+        progress.setAttribute('aria-label', '阅读进度');
+
+        const backToTop = document.createElement('button');
+        backToTop.type = 'button';
+        backToTop.className = 'back-to-top';
+        backToTop.textContent = '↑';
+        backToTop.title = '回到顶部';
+        backToTop.setAttribute('aria-label', '回到顶部');
+        document.body.append(progress, backToTop);
+
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+        });
+
+        function update() {
+            const root = document.documentElement;
+            const height = root.scrollHeight - root.clientHeight;
+            const top = Math.max(0, window.scrollY);
+            const percent = height > 0 ? Math.min(100, top / height * 100) : 0;
+            progress.hidden = height <= 0;
+            progress.style.width = percent + '%';
+            progress.setAttribute('aria-valuenow', String(Math.round(percent)));
+
+            const visible = height > 0 && top > Math.min(300, height / 2);
+            backToTop.classList.toggle('visible', visible);
+            backToTop.disabled = !visible;
+        }
+
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        window.addEventListener('pageshow', update);
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(update).observe(document.body);
+        }
+    }
+
     function initSearchEnhancement() {
-        const searchInput = document.querySelector('.search-input');
-        if (!searchInput) return;
-        
-        // 添加搜索建议功能
-        let searchTimeout;
-        searchInput.addEventListener('input', function() {
-            clearTimeout(searchTimeout);
-            const query = this.value.trim();
-            
-            if (query.length > 2) {
-                searchTimeout = setTimeout(() => {
-                    performSearchSuggestions(query);
-                }, 300);
-            }
-        });
-        
-        // 添加快捷键支持
-        document.addEventListener('keydown', function(e) {
-            // Ctrl+K 快速打开搜索
-            if (e.ctrlKey && e.key === 'k') {
-                e.preventDefault();
-                searchInput.focus();
-            }
-            
-            // ESC 清除搜索
-            if (e.key === 'Escape' && document.activeElement === searchInput) {
-                searchInput.value = '';
-                clearSearchSuggestions();
+        const search = document.getElementById('search-bar');
+        if (!search) return;
+
+        search.setAttribute('aria-label', '搜索文章标题');
+        search.setAttribute('aria-keyshortcuts', 'Control+K Meta+K');
+        document.addEventListener('keydown', function(event) {
+            if (event.isComposing || event.defaultPrevented) return;
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+                event.preventDefault();
+                search.focus();
+                search.select();
+            } else if (event.key === 'Escape' && document.activeElement === search) {
+                search.value = '';
+                // 触发 ParticleX 的 v-model，让归档恢复全部标题。
+                search.dispatchEvent(new Event('input', { bubbles: true }));
             }
         });
     }
-    
-    /**
-     * 执行搜索建议
-     */
-    function performSearchSuggestions(query) {
-        // 这里可以集成实际的搜索API或本地搜索
-        console.log('搜索建议:', query);
-    }
-    
-    /**
-     * 清除搜索建议
-     */
-    function clearSearchSuggestions() {
-        const suggestions = document.querySelector('.search-suggestions');
-        if (suggestions) {
-            suggestions.remove();
-        }
-    }
-    
-    /**
-     * 代码复制按钮
-     */
-    function initCodeCopyButtons() {
-        const codeBlocks = document.querySelectorAll('pre code, .code-block');
-        
-        codeBlocks.forEach(function(block) {
-            const wrapper = document.createElement('div');
-            wrapper.style.position = 'relative';
-            block.parentNode.insertBefore(wrapper, block);
-            wrapper.appendChild(block);
-            
-            const copyButton = document.createElement('button');
-            copyButton.className = 'copy-button';
-            copyButton.textContent = '复制';
-            copyButton.setAttribute('aria-label', '复制代码');
-            wrapper.appendChild(copyButton);
-            
-            copyButton.addEventListener('click', function() {
-                const code = block.textContent;
-                copyToClipboard(code);
-                
-                copyButton.textContent = '已复制!';
-                copyButton.style.background = '#4CAF50';
-                
-                setTimeout(() => {
-                    copyButton.textContent = '复制';
-                    copyButton.style.background = '';
-                }, 2000);
-            });
-        });
-    }
-    
-    /**
-     * 复制到剪贴板
-     */
-    function copyToClipboard(text) {
-        if (navigator.clipboard) {
-            navigator.clipboard.writeText(text);
-        } else {
-            // 备用方案
-            const textArea = document.createElement('textarea');
-            textArea.value = text;
-            document.body.appendChild(textArea);
-            textArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textArea);
-        }
-    }
-    
-    /**
-     * 滚动动画
-     */
+
     function initScrollAnimation() {
-        const animatedElements = document.querySelectorAll('.post-card, .widget, h2, h3');
-        
-        const observer = new IntersectionObserver((entries) => {
+        if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
+
+        const observer = new IntersectionObserver(entries => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('fade-in-up');
-                }
+                if (!entry.isIntersecting) return;
+                if (!reducedMotion.matches) entry.target.classList.add('fade-in-up');
+                observer.unobserve(entry.target);
             });
-        }, {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        });
-        
-        animatedElements.forEach(el => {
-            observer.observe(el);
-        });
+        }, { rootMargin: '0px 0px -50px 0px' });
+
+        const targets = '.post, #card-style, .article .content h2, .article .content h3';
+        document.querySelectorAll(targets).forEach(element => observer.observe(element));
     }
-    
-    /**
-     * 图片增强功能
-     */
-    function initImageEnhancement() {
-        const images = document.querySelectorAll('.post-content img');
-        
-        images.forEach(img => {
-            // 添加点击放大功能
-            img.style.cursor = 'zoom-in';
-            img.addEventListener('click', function() {
-                showImageModal(this.src, this.alt);
-            });
-            
-            // 添加加载失败处理
-            img.addEventListener('error', function() {
-                this.style.display = 'none';
-            });
-        });
-    }
-    
-    /**
-     * 显示图片模态框
-     */
-    function showImageModal(src, alt) {
-        const modal = document.createElement('div');
-        modal.className = 'image-modal';
-        modal.style.cssText = `
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.9);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            cursor: zoom-out;
-        `;
-        
-        const img = document.createElement('img');
-        img.src = src;
-        img.alt = alt;
-        img.style.cssText = `
-            max-width: 90%;
-            max-height: 90%;
-            border-radius: 8px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-        `;
-        
-        modal.appendChild(img);
-        document.body.appendChild(modal);
-        
-        // 点击关闭
-        modal.addEventListener('click', function() {
-            document.body.removeChild(modal);
-        });
-        
-        // ESC键关闭
-        document.addEventListener('keydown', function closeModal(e) {
-            if (e.key === 'Escape') {
-                if (document.body.contains(modal)) {
-                    document.body.removeChild(modal);
-                }
-                document.removeEventListener('keydown', closeModal);
-            }
-        });
-    }
-    
-    /**
-     * 目录增强功能
-     */
+
     function initTableOfContentsEnhancement() {
-        const tocLinks = document.querySelectorAll('.toc-link, .table-of-contents a');
-        
-        tocLinks.forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href').substring(1);
-                const targetElement = document.getElementById(targetId);
-                
-                if (targetElement) {
-                    targetElement.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                    
-                    // 更新当前活跃的目录项
-                    updateActiveTocItem(this);
-                }
+        const links = document.querySelectorAll('.toc-link[href^="#"], .table-of-contents a[href^="#"]');
+        if (!links.length) return;
+
+        // 保留原生锚点跳转和浏览器前进、后退行为，兼容中文标题。
+        function fragment(hash) {
+            try {
+                return decodeURIComponent(hash);
+            } catch {
+                return hash;
+            }
+        }
+
+        function update() {
+            const current = fragment(window.location.hash);
+            links.forEach(link => {
+                const active = current !== '' && fragment(link.hash) === current;
+                link.classList.toggle('active', active);
+                if (active) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
             });
-        });
+        }
+
+        update();
+        window.addEventListener('hashchange', update);
     }
-    
-    /**
-     * 更新当前活跃的目录项
-     */
-    function updateActiveTocItem(activeLink) {
-        const tocLinks = document.querySelectorAll('.toc-link, .table-of-contents a');
-        tocLinks.forEach(link => link.classList.remove('active'));
-        activeLink.classList.add('active');
-    }
-    
-    /**
-     * 社交分享增强
-     */
+
     function initSocialShareEnhancement() {
-        const shareButtons = document.querySelectorAll('.share-button, .social-share');
-        
-        shareButtons.forEach(button => {
-            button.addEventListener('click', function(e) {
-                e.preventDefault();
-                
+        const buttons = document.querySelectorAll('.share-button[data-platform], .social-share[data-platform]');
+        buttons.forEach(button => {
+            button.addEventListener('click', function(event) {
                 const url = encodeURIComponent(window.location.href);
                 const title = encodeURIComponent(document.title);
-                const description = encodeURIComponent(
-                    document.querySelector('meta[name="description"]')?.content || ''
-                );
-                
-                const platform = this.dataset.platform || this.getAttribute('data-platform');
-                
-                let shareUrl = '';
-                switch(platform) {
+                let shareUrl;
+                switch (button.dataset.platform) {
                     case 'weibo':
                         shareUrl = `https://service.weibo.com/share/share.php?url=${url}&title=${title}`;
                         break;
@@ -321,110 +175,27 @@
                     default:
                         return;
                 }
-                
-                window.open(shareUrl, '_blank', 'width=600,height=400');
+
+                event.preventDefault();
+                window.open(shareUrl, '_blank', 'noopener,noreferrer,width=600,height=400');
             });
         });
     }
-    
-    /**
-     * 阅读进度条
-     */
-    function initReadingProgress() {
-        const progressBar = document.createElement('div');
-        progressBar.className = 'reading-progress';
-        progressBar.style.cssText = `
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 0%;
-            height: 3px;
-            background: linear-gradient(90deg, #667eea, #764ba2);
-            z-index: 9999;
-            transition: width 0.3s ease;
-        `;
-        document.body.appendChild(progressBar);
-        
-        window.addEventListener('scroll', function() {
-            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (winScroll / height) * 100;
-            progressBar.style.width = scrolled + '%';
-        });
-    }
-    
-    /**
-     * 平滑滚动
-     */
-    function initSmoothScroll() {
-        const anchorLinks = document.querySelectorAll('a[href^="#"]');
-        
-        anchorLinks.forEach(link => {
-            link.addEventListener('click', function(e) {
-                const targetId = this.getAttribute('href').substring(1);
-                const targetElement = document.getElementById(targetId);
-                
-                if (targetElement) {
-                    e.preventDefault();
-                    targetElement.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    }
-    
-    /**
-     * 懒加载
-     */
+
     function initLazyLoad() {
-        if ('IntersectionObserver' in window) {
-            const imageObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const img = entry.target;
-                        if (img.dataset.src) {
-                            img.src = img.dataset.src;
-                            img.classList.remove('lazy');
-                            imageObserver.unobserve(img);
-                        }
-                    }
-                });
-            });
-            
-            const lazyImages = document.querySelectorAll('img[data-src]');
-            lazyImages.forEach(img => imageObserver.observe(img));
-        }
-    }
-    
-    /**
-     * 主题切换
-     */
-    function initThemeToggle() {
-        const themeToggle = document.getElementById('theme-toggle');
-        if (!themeToggle) return;
-        
-        // 检查本地存储的主题偏好
-        const savedTheme = localStorage.getItem('kratos-theme');
-        if (savedTheme) {
-            document.body.classList.toggle('dark-mode', savedTheme === 'dark');
-        }
-        
-        themeToggle.addEventListener('click', function() {
-            document.body.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
-            localStorage.setItem('kratos-theme', isDark ? 'dark' : 'light');
+        document.querySelectorAll('img[data-src]').forEach(image => {
+            if (!image.dataset.src) return;
+            image.loading = 'lazy';
+            image.src = image.dataset.src;
+            image.classList.remove('lazy');
         });
     }
-    
-    /**
-     * 错误处理
-     */
-    window.addEventListener('error', function(e) {
-        console.error('Kratos主题脚本错误:', e.error);
-    });
-    
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCustomFeatures);
+    } else {
+        initCustomFeatures();
+    }
 })();
 
 /**

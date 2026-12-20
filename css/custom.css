@@ -1,93 +1,238 @@
-/* 
- * Kratos主题自定义样式
- * 根据官方文档优化的自定义CSS样式
- */
-
-/* 1. 主题色彩定制 */
+/* 原 Kratos 自定义配色，适配 ParticleX 2.8 */
 :root {
   --kratos-primary: #667eea;
   --kratos-secondary: #764ba2;
   --kratos-accent: #f093fb;
-  --kratos-success: #4CAF50;
-  --kratos-warning: #FF9800;
-  --kratos-danger: #f44336;
-  --kratos-info: #2196F3;
+  --gradient: linear-gradient(135deg, var(--kratos-primary), var(--kratos-secondary));
+  --canvas: #f6f7fc;
+  --surface: #fff;
+  --glass: rgba(255, 255, 255, .9);
+  --ink: #24283f;
+  --muted: #60677e;
+  --link: #4f5fca;
+  --accent: var(--kratos-secondary);
+  --line: #667eea26;
+  --tint: #667eea10;
+  --shadow: 0 8px 26px #342f6510;
+  --orb: #fff;
+  --hero-title: linear-gradient(125deg, #3c4dae 10%, #764ba2 80%);
+  color-scheme: light;
 }
 
-/* 2. 滚动条样式优化 */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+:root.dark-mode {
+  --canvas: #161827;
+  --surface: #22263a;
+  --glass: rgba(31, 34, 53, .92);
+  --ink: #eff1ff;
+  --muted: #c0c4db;
+  --link: #abbaff;
+  --accent: #d6b3ff;
+  --line: #a1a9ef38;
+  --tint: #9ca8fc1a;
+  --shadow: 0 8px 26px #0003;
+  --orb: #17132d;
+  --hero-title: linear-gradient(125deg, #becbff 10%, #f7c8ff 85%);
+  color-scheme: dark;
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 4px;
+* {
+  scrollbar-color: var(--kratos-primary) var(--canvas);
+  scrollbar-width: thin;
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--kratos-primary);
-  border-radius: 4px;
-}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--canvas); }
+::-webkit-scrollbar-thumb { background: var(--kratos-primary); border: 0; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--kratos-secondary); }
+::selection { background: var(--kratos-primary); color: white; }
+:focus-visible { outline: 2px solid var(--kratos-primary); outline-offset: 3px; }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--kratos-secondary);
+body, #loading { background: var(--canvas); color: var(--ink); }
+h1, h2, h3, h4, h5, h6 { color: var(--ink); overflow-wrap: anywhere; }
+a, #home-posts .post-title, #footer #footer-icon { color: var(--link); }
+body, .article, #home-posts .post, #home-card #card-style { transition: color .25s, background-color .25s; }
+#loading-circle { border-color: var(--line) var(--kratos-primary); }
+.dark-mode #preview { background: rgba(12, 13, 26, .92); }
+#main { margin-right: 0; }
+#home-head, #home-head #home-background, #menu { width: 100%; }
+
+/* 毛玻璃导航 */
+#menu {
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(145%);
+  box-shadow: 0 2px 12px #16133714;
+  border-bottom: 1px solid var(--line);
 }
+#menu.hidden { top: -52px; }
+#menu.menu-color {
+  background: linear-gradient(110deg, #25213c9c, #52477466);
+  border-color: #ffffff40;
+}
+#menu #desktop-menu a, #menu #mobile-menu .title, #menu #mobile-menu .items a {
+  color: var(--ink);
+  transition: color .2s;
+}
+#menu #desktop-menu a.title { color: var(--link); }
+#menu.menu-color #desktop-menu a, #menu.menu-color #mobile-menu a,
+#menu.menu-color #mobile-menu .title { color: white; }
+#menu #desktop-menu a:not(.title)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 5px;
+  height: 2px;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transition: transform .2s;
+}
+#menu.menu-color #desktop-menu a:not(.title)::after { background: #fff; }
+#menu #desktop-menu a:hover::after { transform: scaleX(1); }
+#menu #desktop-menu a:hover { opacity: 1; }
+#menu #mobile-menu .items { background: var(--surface); }
+#menu.menu-color #mobile-menu .items a { color: var(--ink); }
+
+/* 保留全屏插画、流动光圈与点击下滑 */
+#home-head #home-info { cursor: pointer; }
+#home-head #home-info .loop:nth-child(n) { background: var(--orb); }
+#home-head #home-info .info {
+  background: var(--tint);
+  border: 1px solid #ffffff66;
+  box-sizing: border-box;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 12px 64px #3528471a;
+}
+#home-head #home-info .wrap h1 {
+  color: var(--link);
+  background: var(--hero-title);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: .04em;
+}
+#home-head #home-info .wrap h5 {
+  color: var(--ink);
+  font-weight: 500;
+}
+#home-head #home-info .wrap h5::before {
+  content: "";
+  display: block;
+  height: 3px;
+  width: 42px;
+  border-radius: 3px;
+  background: var(--gradient);
+  margin: 0 auto 18px;
+}
+.dark-mode #home-background { filter: brightness(.7); }
+
+/* 文章卡片和侧栏 */
+#home-posts .post, #home-card #card-style, .article, .timeline-content {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+#home-posts .post {
+  transition: transform .3s ease, box-shadow .3s ease, background-color .25s;
+  padding-bottom: 52px;
+}
+#home-posts .post:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px #3e337325;
+}
+#home-posts .post .go-post {
+  right: 0;
+  bottom: 0;
+  border-radius: 12px 0;
+  background: var(--gradient);
+  box-shadow: none;
+}
+#home-posts .post .go-post:hover { right: 0; box-shadow: 0 3px 15px #667eea55; }
+#home-card #card-div .avatar { border-color: var(--line); }
+#home-card #card-div .friend-links { border-color: var(--line); }
+#home-card #card-div .friend-links a:hover, #home-posts .page-current .current {
+  background: var(--gradient);
+  color: #fff;
+}
+#home-posts .post .category-and-date, #home-posts .post .category-and-date .category a,
+#home-card #card-div .friend-links a, #archives a, #archives .item-time, .icon,
+.article .info a, .article .info .date, #footer #footer-wrap { color: var(--muted); }
+#footer #footer-wrap { border-color: var(--line); }
+#archives h3 { color: var(--link); }
+.timeline-tail { background: var(--surface); border-color: var(--kratos-primary); }
+#home-posts .post .post-tags .tag a, .article .tags .tag a, #archives .tag a {
+  color: var(--link) !important;
+  display: inline-block;
+  padding: 1px 9px;
+  border-radius: 12px;
+  background: var(--tint);
+  margin-block: 3px;
+}
+.article, #archives { max-width: calc(100% - 32px); }
+.article { padding: clamp(20px, 5vw, 56px); }
+.article .content { margin: 36px 0; }
+.article .content > :first-child { margin-top: 0; }
+.article .content strong { line-height: inherit; }
+.article .content .headerlink { scroll-margin-top: 80px; }
+.article .content .headerlink:hover { border: 0; }
+.article .content .language { background: var(--gradient); }
+.article .content .copycode { color: #eef0ff; }
+.article .content .hljs-ln { width: 100%; }
+.article .content code { background: var(--tint); }
+.article .content pre .hljs { background: #2d3748; color: #e2e8f0; }
 
 /* 3. 文章内容样式增强 */
-.post-content {
+.article .content {
   line-height: 1.8;
 }
 
-.post-content h1,
-.post-content h2,
-.post-content h3,
-.post-content h4,
-.post-content h5,
-.post-content h6 {
-  margin-top: 2em;
+.article .content h1,
+.article .content h2,
+.article .content h3,
+.article .content h4,
+.article .content h5,
+.article .content h6 {
+  scroll-margin-top: 80px;
+  margin-top: 1.6em;
   margin-bottom: 1em;
   font-weight: 600;
-  color: #333;
+  color: var(--ink);
 }
 
-.post-content h1 {
-  font-size: 2.5em;
+.article .content h1 {
+  font-size: 2em;
   border-bottom: 3px solid var(--kratos-primary);
   padding-bottom: 0.5em;
 }
 
-.post-content h2 {
-  font-size: 2em;
+.article .content h2 {
+  font-size: 1.65em;
   border-left: 4px solid var(--kratos-primary);
-  padding-left: 1em;
+  padding-left: .65em;
 }
 
-.post-content h3 {
-  font-size: 1.5em;
-  color: var(--kratos-secondary);
+.article .content h3 {
+  font-size: 1.35em;
+  color: var(--accent);
 }
 
 /* 4. 代码块样式优化 */
-.post-content pre {
+.article .content pre {
   background: #2d3748;
   border-radius: 8px;
-  padding: 1.5em;
   overflow-x: auto;
+  border: 0;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.post-content code {
+.article .content code {
   font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
   font-size: 0.9em;
 }
 
-.post-content pre code {
+.article .content pre code {
   color: #e2e8f0;
 }
 
 /* 5. 块引用样式 */
-.post-content blockquote {
+.article .content blockquote {
   border-left: 4px solid var(--kratos-primary);
   background: linear-gradient(135deg, #667eea15, #764ba215);
   padding: 1em 1.5em;
@@ -96,18 +241,18 @@
   position: relative;
 }
 
-.post-content blockquote::before {
-  content: '"';
+.article .content blockquote::before {
+  content: '“';
   font-size: 3em;
   color: var(--kratos-primary);
   position: absolute;
-  top: -0.5em;
+  top: -.25em;
   left: 0.5em;
   opacity: 0.3;
 }
 
 /* 6. 表格样式 */
-.post-content table {
+.article .content table:not(.hljs-ln) {
   width: 100%;
   border-collapse: collapse;
   margin: 1.5em 0;
@@ -116,7 +261,7 @@
   overflow: hidden;
 }
 
-.post-content th {
+.article .content table:not(.hljs-ln) th {
   background: var(--kratos-primary);
   color: white;
   padding: 1em;
@@ -124,63 +269,65 @@
   text-align: left;
 }
 
-.post-content td {
+.article .content table:not(.hljs-ln) td:nth-child(n) {
+  background: transparent;
   padding: 0.8em 1em;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--line);
 }
 
-.post-content tr:nth-child(even) {
-  background-color: #f9f9f9;
+.article .content table:not(.hljs-ln) tr:nth-child(even) {
+  background-color: var(--canvas);
 }
 
-.post-content tr:hover {
-  background-color: #f5f5f5;
+.article .content table:not(.hljs-ln) tr:hover {
+  background-color: var(--tint);
 }
 
 /* 7. 链接样式 */
-.post-content a {
-  color: var(--kratos-primary);
+.article .content a {
+  color: var(--link);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: all 0.3s ease;
 }
 
-.post-content a:hover {
-  color: var(--kratos-secondary);
+.article .content a:hover {
+  color: var(--accent);
   border-bottom-color: var(--kratos-secondary);
 }
 
 /* 8. 列表样式 */
-.post-content ul,
-.post-content ol {
+.article .content ul,
+.article .content ol {
   margin: 1em 0;
   padding-left: 2em;
 }
 
-.post-content li {
+.article .content li {
   margin: 0.5em 0;
   line-height: 1.6;
 }
 
-.post-content ul li::marker {
+.article .content ul li::marker {
   color: var(--kratos-primary);
 }
 
 /* 9. 图片样式增强 */
-.post-content img {
+.article .content img {
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s ease;
+  cursor: zoom-in;
   max-width: 100%;
   height: auto;
 }
 
-.post-content img:hover {
+.article .content img:hover {
   transform: scale(1.02);
 }
 
 /* 10. 分割线样式 */
-.post-content hr {
+.article .content hr {
   border: none;
   height: 2px;
   background: linear-gradient(90deg, var(--kratos-primary), var(--kratos-secondary));
@@ -188,97 +335,39 @@
   border-radius: 2px;
 }
 
-/* 11. 标签云样式 */
-.tagcloud a {
-  background: linear-gradient(135deg, var(--kratos-primary), var(--kratos-secondary));
-  color: white;
-  padding: 0.3em 0.8em;
-  border-radius: 15px;
-  text-decoration: none;
-  font-size: 0.9em;
-  margin: 0.2em;
+/* 分类与标签云，覆盖主题模板随机生成的内联颜色 */
+#archives .categories-tags span { margin: 6px; }
+#archives .categories-tags span a {
   display: inline-block;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: var(--gradient) !important;
+  color: white;
+  padding: .55em 1.15em;
+  border: 0;
+  border-radius: 24px;
+  transition: transform .3s, box-shadow .3s;
 }
-
-.tagcloud a:hover {
+#archives .categories-tags span a:hover {
+  background: var(--gradient) !important;
+  color: white;
   transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 10px #35246133;
+}
+#archives .categories-tags span a:hover .icon { color: inherit; }
+#archives .categories-tags a[style*="linear-gradient"] {
+  outline: 2px solid var(--kratos-primary);
+  outline-offset: 3px;
 }
 
-/* 12. 卡片样式增强 */
-.post-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  border-radius: 12px;
-  overflow: hidden;
+.table-of-contents {
+  background: var(--tint);
+  padding: 1em 1.25em;
+  margin-top: 2em;
+  border-radius: 10px;
 }
-
-.post-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-}
-
-/* 13. 导航菜单样式 */
-.navbar {
-  backdrop-filter: blur(10px);
-  background-color: rgba(255, 255, 255, 0.95);
-  transition: all 0.3s ease;
-}
-
-.navbar.scrolled {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-/* 14. 暗色主题适配 */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --kratos-bg: #1a1a1a;
-    --kratos-text: #e2e8f0;
-    --kratos-surface: #2d3748;
-  }
-  
-  body.dark-mode {
-    background-color: var(--kratos-bg);
-    color: var(--kratos-text);
-  }
-  
-  body.dark-mode .post-content h1,
-  body.dark-mode .post-content h2,
-  body.dark-mode .post-content h3,
-  body.dark-mode .post-content h4,
-  body.dark-mode .post-content h5,
-  body.dark-mode .post-content h6 {
-    color: #e2e8f0;
-  }
-  
-  body.dark-mode .post-content blockquote {
-    background: linear-gradient(135deg, #667eea30, #764ba230);
-  }
-}
-
-/* 15. 响应式设计 */
-@media (max-width: 768px) {
-  .post-content {
-    font-size: 0.95em;
-  }
-  
-  .post-content h1 {
-    font-size: 2em;
-  }
-  
-  .post-content h2 {
-    font-size: 1.6em;
-  }
-  
-  .post-content h3 {
-    font-size: 1.3em;
-  }
-  
-  .post-content pre {
-    padding: 1em;
-    font-size: 0.85em;
-  }
-}
+.table-of-contents summary { cursor: pointer; color: var(--link); font-weight: 600; }
+.article .table-of-contents ol { list-style: none; margin: .6em 0 0; padding-left: 1.2em; }
+.article .table-of-contents a { color: var(--muted); }
+.article .table-of-contents a.active, .article .table-of-contents a:hover { color: var(--accent); }
 
 /* 16. 动画效果 */
 @keyframes fadeInUp {
@@ -296,31 +385,17 @@
   animation: fadeInUp 0.6s ease-out;
 }
 
-/* 17. 加载动画 */
-.loading {
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  border: 3px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  border-top-color: var(--kratos-primary);
-  animation: spin 1s ease-in-out infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
 
 /* 18. 回到顶部按钮 */
 .back-to-top {
   position: fixed;
-  bottom: 20px;
+  bottom: 78px;
+  z-index: 1000;
+  visibility: hidden;
   right: 20px;
-  width: 50px;
-  height: 50px;
-  background: var(--kratos-primary);
+  width: 44px;
+  height: 44px;
+  background: var(--gradient);
   color: white;
   border-radius: 50%;
   border: none;
@@ -333,6 +408,7 @@
 }
 
 .back-to-top.visible {
+  visibility: visible;
   opacity: 1;
   transform: translateY(0);
 }
@@ -343,11 +419,44 @@
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
+
+#theme-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--link);
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px #29254826;
+  cursor: pointer;
+  transition: transform .25s;
+}
+#theme-toggle:hover { transform: translateY(-3px); }
+.reading-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--kratos-primary), var(--kratos-secondary), var(--kratos-accent));
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 1010;
+}
+
 /* 19. 社交分享按钮样式 */
 .share-buttons {
   display: flex;
   gap: 0.5em;
   flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  margin-top: 32px;
 }
 
 .share-button {
@@ -359,64 +468,69 @@
   text-decoration: none;
   font-size: 0.9em;
   transition: all 0.3s ease;
-  border: 1px solid transparent;
+  border: 1px solid var(--line);
+  color: var(--link);
+  background: var(--tint);
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .share-button:hover {
+  background: var(--gradient);
+  color: #fff;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* 20. 搜索框样式 */
-.search-box {
-  position: relative;
+
+/* 归档页搜索框 */
+#search-bar {
   max-width: 400px;
-  margin: 1em auto;
+  margin-inline: auto;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  font-family: inherit;
 }
-
-.search-input {
-  width: 100%;
-  padding: 0.8em 1.5em;
-  border: 2px solid #e1e5e9;
-  border-radius: 25px;
-  font-size: 1em;
-  transition: border-color 0.3s ease;
-}
-
-.search-input:focus {
-  outline: none;
+#search-bar:focus {
   border-color: var(--kratos-primary);
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  box-shadow: 0 0 0 3px #667eea1a;
 }
 
-/* 21. 高亮选中样式 */
-::selection {
-  background: var(--kratos-primary);
-  color: white;
+@media (max-width: 900px) {
+  #home-head #home-info, #home-head #home-info .info {
+    width: min(84vw, 70vh, 350px);
+    height: min(84vw, 70vh, 350px);
+  }
+  #home-head #home-info .info { background: var(--glass); }
+  #home-head #home-info .info .wrap { padding: 12px; }
+  #home-head #home-info .info .wrap h1 { font-size: clamp(23px, 8vw, 37px); }
+  #home-head #home-info .info .wrap h3 { font-size: 18px; }
+  #home-head #home-info .info .wrap h5 { margin: 10px 0; }
+  #home-posts .post .post-tags { padding: 0; }
+  #home-posts .post { padding: 20px 20px 56px; }
+  .post-title { font-size: 23px; }
+  .article, #archives { margin-top: 72px; }
+  #archives { padding: 10px 0; }
+  .article .content { font-size: .95em; }
+  .article .content h1 { font-size: 1.8em; }
+  .article .content h2 { font-size: 1.45em; }
+  .article .content h3 { font-size: 1.25em; }
+  .article .content pre { font-size: .85em; }
+  #footer { margin-top: 72px; padding-bottom: 70px; }
+  #theme-toggle, .back-to-top { right: 10px; width: 40px; height: 40px; }
+  .back-to-top { bottom: 68px; }
 }
-
-::-moz-selection {
-  background: var(--kratos-primary);
-  color: white;
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
-
-/* 22. 焦点样式 */
-:focus-visible {
-  outline: 2px solid var(--kratos-primary);
-  outline-offset: 2px;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
-
-/* 23. 打印样式 */
 @media print {
-  .navbar,
-  .sidebar,
-  .back-to-top,
-  .share-buttons {
-    display: none !important;
-  }
-  
-  .post-content {
-    color: black !important;
-    background: white !important;
-  }
+  #menu, #theme-toggle, .reading-progress, .back-to-top, .share-buttons { display: none !important; }
+  body, .article { color: #000; background: white; box-shadow: none; }
 }
