@@ -3,15 +3,16 @@
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8" />
-    <title>欢迎来到yuyangqの博客 | 您的博客标题</title>
-    <meta name="author" content="您的名字" />
-    <meta name="description" content="您的博客描述" />
+    <script src="/js/journey.js?v=ab613007b618" data-day="/images/altissia-3600.webp" data-road="/images/coastal-road.webp?v=9b8dbdbbd01d" data-night="/images/crown-city.webp?v=a1e7cd8b1878"></script>
+    <title>欢迎来到yuyangqの博客 | yuyangQ的博客</title>
+    <meta name="author" content="yuyangQ" />
+    <meta name="description" content="专注前端开发与用户体验，也在这里记录学习和生活。" />
     <meta name="keywords" content="hexo, blog, kratos" />
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
     />
-    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="icon" href="/images/yuyangq-avatar.png" />
     <link rel="preconnect" href="https://s4.zstatic.net" />
 <script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
@@ -49,119 +50,241 @@
 <link rel="stylesheet" href="/css/main.css" />
 
 <!-- hexo injector head_end start -->
-<script>
-  try {
-    const saved = localStorage.getItem('kratos-theme');
-    if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.documentElement.classList.add('dark-mode');
-    }
-  } catch {}
-</script>
-<link rel="stylesheet" href="/css/custom.css?v=ddd1c8d79a8c">
+<link rel="stylesheet" href="/css/custom.css?v=1db02b281560">
+<link rel="stylesheet" href="/css/player.css?v=5af7c0218611">
+<link rel="stylesheet" href="/css/animals.css?v=8cd44397b8d0">
+<link rel="stylesheet" href="/css/profile.css?v=f66d9f9380ab">
+<link rel="stylesheet" href="/css/journal.css?v=e07aba43d1c4">
+<link rel="stylesheet" href="/css/journey.css?v=a81f8a660ef5">
+<link rel="stylesheet" href="/css/field-notes.css?v=e8211ec9acbe">
+<link rel="stylesheet" href="/css/loading.css?v=188ef5ce42af">
 <!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"></head>
 <body>
     <div id="layout">
         <transition name="fade">
             <div id="loading" v-show="loading">
-                <div id="loading-circle">
-                    <h2>LOADING</h2>
-                    <p>加载过慢请开启缓存 浏览器默认开启</p>
-                    <img src="/images/loading.gif" />
-                </div>
-            </div>
-        </transition>
-        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
-    <nav id="desktop-menu">
-        <a class="title" href="/">
-            <span>您的博客标题</span>
-        </a>
-        
-        <a href="/">
-            <i class="fa-solid fa-house fa-fw"></i>
-            <span>&ensp;Home</span>
-        </a>
-        
-        <a href="/about">
-            <i class="fa-solid fa-id-card fa-fw"></i>
-            <span>&ensp;About</span>
-        </a>
-        
-        <a href="/archives">
-            <i class="fa-solid fa-box-archive fa-fw"></i>
-            <span>&ensp;Archives</span>
-        </a>
-        
-        <a href="/categories">
-            <i class="fa-solid fa-bookmark fa-fw"></i>
-            <span>&ensp;Categories</span>
-        </a>
-        
-        <a href="/tags">
-            <i class="fa-solid fa-tags fa-fw"></i>
-            <span>&ensp;Tags</span>
-        </a>
-        
-    </nav>
-    <nav id="mobile-menu">
-        <div class="title" @click="showMenuItems = !showMenuItems">
-            <i class="fa-solid fa-bars fa-fw"></i>
-            <span>&emsp;您的博客标题</span>
-        </div>
-        <transition name="slide">
-            <div class="items" v-show="showMenuItems">
                 
-                <a href="/">
-                    <div class="item">
-                        <div style="min-width: 20px; max-width: 50px; width: 10%">
-                            <i class="fa-solid fa-house fa-fw"></i>
-                        </div>
-                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
-                    </div>
-                </a>
-                
-                <a href="/about">
-                    <div class="item">
-                        <div style="min-width: 20px; max-width: 50px; width: 10%">
-                            <i class="fa-solid fa-id-card fa-fw"></i>
-                        </div>
-                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
-                    </div>
-                </a>
-                
-                <a href="/archives">
-                    <div class="item">
-                        <div style="min-width: 20px; max-width: 50px; width: 10%">
-                            <i class="fa-solid fa-box-archive fa-fw"></i>
-                        </div>
-                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
-                    </div>
-                </a>
-                
-                <a href="/categories">
-                    <div class="item">
-                        <div style="min-width: 20px; max-width: 50px; width: 10%">
-                            <i class="fa-solid fa-bookmark fa-fw"></i>
-                        </div>
-                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
-                    </div>
-                </a>
-                
-                <a href="/tags">
-                    <div class="item">
-                        <div style="min-width: 20px; max-width: 50px; width: 10%">
-                            <i class="fa-solid fa-tags fa-fw"></i>
-                        </div>
-                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
-                    </div>
-                </a>
-                
-            </div>
-        </transition>
-    </nav>
+<div class="passage" role="status" aria-atomic="true" v-pre>
+  <svg class="passage-sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <path id="sky-glint" d="M0 -8 1 0 0 8 -1 0ZM-6 0 0 -1 6 0 0 1Z" fill="currentColor"/>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width=".65">
+      <path opacity=".28" d="M-20 320 126 282 206 311 292 219 442 247 482 155 M292 219 258 128 157 98 M1190 21 1146 132 1197 177 1314 151 1373 264 1470 293 M1146 132 1022 201"/>
+      <path opacity=".2" d="M-32 793 154 705 280 763 344 699 459 719 M154 705 210 567 366 532 M1070 755 1169 654 1267 691 1293 594 1398 552 1477 576"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="126" cy="282" r="2"/><circle cx="206" cy="311" r="1.5"/>
+      <circle cx="442" cy="247" r="2"/><circle cx="482" cy="155" r="1.5"/>
+      <circle cx="258" cy="128" r="2"/><circle cx="157" cy="98" r="1.5"/>
+      <circle cx="1197" cy="177" r="2"/><circle cx="1314" cy="151" r="2"/>
+      <circle cx="1373" cy="264" r="1.5"/><circle cx="1022" cy="201" r="1.5"/>
+      <circle cx="154" cy="705" r="2"/><circle cx="280" cy="763" r="2"/>
+      <circle cx="344" cy="699" r="1.5"/><circle cx="459" cy="719" r="1.5"/>
+      <circle cx="366" cy="532" r="1.5"/><circle cx="1169" cy="654" r="2"/>
+      <circle cx="1267" cy="691" r="1.6"/><circle cx="1398" cy="552" r="1.4"/>
+    </g>
+    <g class="passage-stars">
+      <use href="#sky-glint" x="292" y="219"/><use href="#sky-glint" x="1146" y="132"/>
+      <use href="#sky-glint" x="210" y="567"/><use href="#sky-glint" x="1293" y="594"/>
+      <use href="#sky-glint" x="612" y="121"/><use href="#sky-glint" x="944" y="679"/>
+    </g>
+  </svg>
+  <div class="passage-content">
+    <svg class="passage-compass" viewBox="-120 -120 240 240" fill="none" stroke="currentColor" aria-hidden="true">
+      <defs>
+        <linearGradient id="passage-tail">
+          <stop stop-color="currentColor" stop-opacity="0"/><stop offset="1" stop-color="currentColor"/>
+        </linearGradient>
+        <g id="passage-point">
+          <path d="M0 -67 10 -10 0 0 -10 -10Z" fill="currentColor" stroke-width=".6"/>
+          <path d="M0 -64 9 -10 0 0Z" fill="var(--sky-base)" opacity=".65" stroke="none"/>
+          <path d="M0 -92 3 -84 0 -76 -3 -84Z" fill="currentColor" stroke="none"/>
+        </g>
+      </defs>
+      <g stroke-width=".8">
+        <circle r="102" opacity=".32"/>
+        <circle r="92" opacity=".54" stroke-dasharray="1 7.0285" stroke-width="4"/>
+        <circle r="85" opacity=".7"/>
+        <path opacity=".55" d="M-75 -24A79 79 0 0 1 -24 -75M24 -75A79 79 0 0 1 75 -24M75 24A79 79 0 0 1 24 75M-24 75A79 79 0 0 1 -75 24"/>
+        <circle r="50" stroke-dasharray="1 4.236" opacity=".65"/>
+        <path opacity=".5" d="M-190 0H190M0 -118V118M-56 -56 56 56M-56 56 56 -56"/>
+        <path d="M-124 0l-6 -3 -6 3 6 3ZM124 0l6 -3 6 3 -6 3Z"/>
+      </g>
+      <g class="passage-orbit">
+        <path d="M-102 0A102 102 0 0 1 0 -102" stroke="url(#passage-tail)" stroke-width="1.6"/>
+        <circle cy="-102" r="7" fill="currentColor" opacity=".17" stroke="none"/>
+        <path d="M0 -113 2 -104 9 -102 2 -100 0 -91 -2 -100 -9 -102 -2 -104Z" fill="currentColor" stroke="none"/>
+        <circle cy="102" r="2" fill="currentColor"/>
+      </g>
+      <g class="passage-rose">
+        <g transform="rotate(45) scale(.63)" class="passage-gold">
+          <use href="#passage-point"/><use href="#passage-point" transform="rotate(90)"/>
+          <use href="#passage-point" transform="rotate(180)"/><use href="#passage-point" transform="rotate(270)"/>
+        </g>
+        <use href="#passage-point"/><use href="#passage-point" transform="rotate(90)"/>
+        <use href="#passage-point" transform="rotate(180)"/><use href="#passage-point" transform="rotate(270)"/>
+        <path d="M0 -8 8 0 0 8 -8 0Z" fill="var(--sky-gold)" stroke-width="1"/>
+      </g>
+    </svg>
+    
+      <div class="passage-place"><span lang="en">FIELD NOTES</span>正在翻开手记</div>
+    
+  </div>
 </div>
-<transition name="fade">
-    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
-</transition>
+
+            </div>
+        </transition>
+        
+<div id="menu" :class="{ hidden: hiddenMenu }">
+  
+    <nav id="desktop-menu" aria-label="主导航">
+      <a class="site-brand" href="/" aria-label="yuyangQ的博客，返回首页">
+        <img src="/images/yuyangq-avatar.png" width="34" height="34" alt="">
+        <span>yuyangQ的博客</span>
+      </a>
+      
+        <span class="nav-divider" aria-hidden="true">
+          <svg width="24" height="24" viewBox="-12 -12 24 24" fill="none" stroke="currentColor">
+            <path d="M0-11 2-2 10 0 2 2 0 11-2 2-10 0-2-2Z" fill="currentColor" stroke="none"/>
+            <circle r="6.5" stroke-width=".75" opacity=".7"/>
+          </svg>
+        </span>
+      
+      
+        <a class="nav-link" href="/">
+          
+            <svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11 12 2.8 22 11 M4.7 9.2V21h5v-5.5a2.3 2.3 0 0 1 4.6 0V21h5V9.2"/></svg>
+          
+          <span>首页</span>
+        </a>
+      
+        <a class="nav-link" href="/about">
+          
+            <svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 7.2a4.2 4.2 0 1 1-8.4 0 4.2 4.2 0 0 1 8.4 0ZM4.2 21a7.8 6.7 0 0 1 15.6 0"/></svg>
+          
+          <span>关于</span>
+        </a>
+      
+        <a class="nav-link" href="/archives">
+          
+            <svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7.5 3 2 4.6v14.6q5.5-1.6 10 1.4 4.5-3 10-1.4V4.6Q16.5 3 12 6v14.6M17.5 4.2v7.1l-1.6-1.1-1.6 1.9V5"/></svg>
+          
+          <span>归档</span>
+        </a>
+      
+        <a class="nav-link" href="/categories">
+          
+            <svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 1.8 4.2 4.3-4.2 4.2-4.2-4.2zM6.1 7.8l4.2 4.2-4.2 4.2L1.8 12zM17.9 7.8l4.3 4.2-4.3 4.2-4.2-4.2zM12 13.7l4.2 4.2-4.2 4.3-4.2-4.3z"/></svg>
+          
+          <span>分类</span>
+        </a>
+      
+        <a class="nav-link" href="/tags">
+          
+            <svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h9.2l9.5 9.6-9.1 9.1L3 12.2zM9.4 7.8a1.6 1.6 0 1 1-3.2 0 1.6 1.6 0 0 1 3.2 0Z"/></svg>
+          
+          <span>标签</span>
+        </a>
+      
+        <a class="nav-link" href="/links/">
+          
+            <svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 13.7a4.8 4.8 0 0 1 0-6.8l3-3A4.8 4.8 0 1 1 20.1 10.7l-1.7 1.7M13.7 10.3a4.8 4.8 0 0 1 0 6.8l-3 3A4.8 4.8 0 1 1 3.9 13.3l1.7-1.7"/></svg>
+          
+          <span>友链</span>
+        </a>
+      
+        <a class="nav-link" href="/animals/">
+          
+            <svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 18.3c0-2.1 1.6-3.2 2.8-5 1.6-2.6 2.5-3 4-3s2.4.4 4 3c1.2 1.8 2.8 2.9 2.8 5 0 2.8-2.3 3.5-4.5 2.6a6.5 6.5 0 0 0-4.6 0c-2.2.9-4.5.2-4.5-2.6ZM10.6 5.2a1.9 2.7 0 1 1-3.8 0 1.9 2.7 0 1 1 3.8 0ZM17.2 5.2a1.9 2.7 0 1 1-3.8 0 1.9 2.7 0 1 1 3.8 0ZM5.5 10a1.8 2.3-25 1 1-3.4 1.3 1.8 2.3-25 1 1 3.4-1.3ZM18.5 10a1.8 2.3 25 1 0 3.4 1.3 1.8 2.3 25 1 0-3.4-1.3Z"/></svg>
+          
+          <span>表情包</span>
+        </a>
+      
+      
+    </nav>
+  
+    <nav id="mobile-menu" aria-label="主导航">
+      <a class="site-brand" href="/" aria-label="yuyangQ的博客，返回首页">
+        <img src="/images/yuyangq-avatar.png" width="34" height="34" alt="">
+        <span>yuyangQ的博客</span>
+      </a>
+      
+        <button type="button" class="title" aria-label="导航菜单" aria-controls="mobile-links"
+                :aria-expanded="showMenuItems" @click="showMenuItems = !showMenuItems">
+          <span class="menu-bars" aria-hidden="true"></span>
+        </button>
+        <div id="mobile-links" class="items" v-show="showMenuItems" @click="showMenuItems = false">
+      
+      
+        <a class="nav-link" href="/">
+          
+            <svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11 12 2.8 22 11 M4.7 9.2V21h5v-5.5a2.3 2.3 0 0 1 4.6 0V21h5V9.2"/></svg>
+          
+          <span>首页</span>
+        </a>
+      
+        <a class="nav-link" href="/about">
+          
+            <svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 7.2a4.2 4.2 0 1 1-8.4 0 4.2 4.2 0 0 1 8.4 0ZM4.2 21a7.8 6.7 0 0 1 15.6 0"/></svg>
+          
+          <span>关于</span>
+        </a>
+      
+        <a class="nav-link" href="/archives">
+          
+            <svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7.5 3 2 4.6v14.6q5.5-1.6 10 1.4 4.5-3 10-1.4V4.6Q16.5 3 12 6v14.6M17.5 4.2v7.1l-1.6-1.1-1.6 1.9V5"/></svg>
+          
+          <span>归档</span>
+        </a>
+      
+        <a class="nav-link" href="/categories">
+          
+            <svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 1.8 4.2 4.3-4.2 4.2-4.2-4.2zM6.1 7.8l4.2 4.2-4.2 4.2L1.8 12zM17.9 7.8l4.3 4.2-4.3 4.2-4.2-4.2zM12 13.7l4.2 4.2-4.2 4.3-4.2-4.3z"/></svg>
+          
+          <span>分类</span>
+        </a>
+      
+        <a class="nav-link" href="/tags">
+          
+            <svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h9.2l9.5 9.6-9.1 9.1L3 12.2zM9.4 7.8a1.6 1.6 0 1 1-3.2 0 1.6 1.6 0 0 1 3.2 0Z"/></svg>
+          
+          <span>标签</span>
+        </a>
+      
+        <a class="nav-link" href="/links/">
+          
+            <svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 13.7a4.8 4.8 0 0 1 0-6.8l3-3A4.8 4.8 0 1 1 20.1 10.7l-1.7 1.7M13.7 10.3a4.8 4.8 0 0 1 0 6.8l-3 3A4.8 4.8 0 1 1 3.9 13.3l1.7-1.7"/></svg>
+          
+          <span>友链</span>
+        </a>
+      
+        <a class="nav-link" href="/animals/">
+          
+            <svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 18.3c0-2.1 1.6-3.2 2.8-5 1.6-2.6 2.5-3 4-3s2.4.4 4 3c1.2 1.8 2.8 2.9 2.8 5 0 2.8-2.3 3.5-4.5 2.6a6.5 6.5 0 0 0-4.6 0c-2.2.9-4.5.2-4.5-2.6ZM10.6 5.2a1.9 2.7 0 1 1-3.8 0 1.9 2.7 0 1 1 3.8 0ZM17.2 5.2a1.9 2.7 0 1 1-3.8 0 1.9 2.7 0 1 1 3.8 0ZM5.5 10a1.8 2.3-25 1 1-3.4 1.3 1.8 2.3-25 1 1 3.4-1.3ZM18.5 10a1.8 2.3 25 1 0 3.4 1.3 1.8 2.3 25 1 0-3.4-1.3Z"/></svg>
+          
+          <span>表情包</span>
+        </a>
+      
+      </div>
+    </nav>
+  
+</div>
+<div id="menu-curtain" v-show="showMenuItems" @click="showMenuItems = false"></div>
 
         <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
             <div class="article">
@@ -194,28 +317,28 @@
             
             <span class="tag">
                 
-                <a href="/tags/%E5%8D%9A%E5%AE%A2/" style="color: #03a9f4">
+                <a href="/tags/%E5%8D%9A%E5%AE%A2/" style="color: #ffa2c4">
                     博客
                 </a>
             </span>
             
             <span class="tag">
                 
-                <a href="/tags/%E4%B8%AA%E4%BA%BA/" style="color: #ffa2c4">
+                <a href="/tags/%E4%B8%AA%E4%BA%BA/" style="color: #00bcd4">
                     个人
                 </a>
             </span>
             
             <span class="tag">
                 
-                <a href="/tags/Hexo/" style="color: #00bcd4">
+                <a href="/tags/Hexo/" style="color: #03a9f4">
                     Hexo
                 </a>
             </span>
             
             <span class="tag">
                 
-                <a href="/tags/Kratos/" style="color: #00a596">
+                <a href="/tags/Kratos/" style="color: #ff7d73">
                     Kratos
                 </a>
             </span>
@@ -299,11 +422,11 @@
     <div id="footer-wrap">
         <div>
             &copy;
-            2022 - 2026 您的博客标题
+            2022 - 2026 yuyangQ的博客
             <span id="footer-icon">
                 <i class="fa-solid fa-font-awesome fa-fw"></i>
             </span>
-            &commat;您的名字
+            &commat;yuyangQ
         </div>
         <div>
             Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
@@ -322,7 +445,9 @@
         </transition>
         
     </div>
-    <script src="/js/main.js"></script>
+    <script src="/js/lib/home.js"></script>
+<script src="/js/lib/search.js"></script>
+<script src="/js/navigation.js?v=166af362e40c"></script>
     
     
 
@@ -331,9 +456,151 @@
 
     
 <!-- hexo injector body_end start -->
-<button type="button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式">
-  <i class="fa-solid fa-moon" aria-hidden="true"></i>
-</button>
-<script src="/js/custom.js?v=d28043ec318c"></script>
+<div id="scene-picker">
+  <button id="scene-toggle" type="button" aria-label="切换场景" aria-controls="scene-panel" aria-expanded="false">
+    <span class="scene-readout">
+      <span id="scene-name"></span>
+      <time id="scene-clock"></time>
+    </span>
+    <svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="currentColor" class="yq-clockface">
+      <circle cx="26" cy="26" r="22" stroke-width=".8" opacity=".55"/>
+      <circle cx="26" cy="26" r="18" stroke-width="2" stroke-dasharray=".7 4.012"/>
+      <g class="yq-hour"><path d="M26 1l3 6 -3 4 -3 -4z" fill="currentColor"/></g>
+      <path class="yq-moon" d="M27 16a10 10 0 1 0 9 13 9 9 0 0 1-9-13z" fill="currentColor"/>
+      <g class="yq-sun"><circle cx="26" cy="26" r="5" fill="currentColor"/><path d="M26 15v3m0 16v3M15 26h3m16 0h3M18 18l2.2 2.2M32 32l2 2M18 34l2-2M32 20l2-2"/></g>
+    </svg>
+  </button>
+  <section id="scene-panel" aria-label="昼夜场景" hidden>
+    <header>昼夜场景
+      <button id="theme-toggle" type="button" aria-label="深色模式">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+      </button>
+    </header>
+    <button type="button" data-scene-choice="auto">跟随本地时间<span id="local-time"></span></button>
+    <button type="button" data-scene-choice="day">水都清晨<span>06:00 – 14:00</span></button>
+    <button type="button" data-scene-choice="road">午后公路<span>14:00 – 19:00</span></button>
+    <button type="button" data-scene-choice="night">王都夜景<span>19:00 – 00:00</span></button>
+    <button type="button" data-scene-choice="late">深夜静读<span>00:00 – 06:00</span></button>
+  </section>
+</div>
+
+<aside id="music-player" class="is-empty" aria-label="音乐播放器">
+  <audio preload="none"></audio>
+  <script type="application/json" id="music-tracks">[]</script>
+  <button type="button" id="music-toggle" aria-label="展开音乐播放器" title="展开音乐播放器" aria-expanded="false" aria-controls="music-panel">
+    <span class="vinyl" aria-hidden="true"><span class="music-cover"></span></span>
+    <span class="music-name">随行电台</span>
+  </button>
+  <section id="music-panel" aria-label="播放控制" hidden>
+    <header>
+      <span class="music-wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>
+      <strong>随行电台</strong>
+      <span class="music-rule" aria-hidden="true"></span>
+      <button type="button" id="music-close" aria-label="收起播放器" title="收起播放器">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+      </button>
+    </header>
+    <div class="music-tabs" role="group" aria-label="音乐来源">
+      <button type="button" id="music-radio-tab" aria-pressed="true">随心听 FM</button>
+      <button type="button" id="music-local-tab" aria-pressed="false">本地歌单</button>
+    </div>
+    <div id="music-genres" role="group" aria-label="电台风格" hidden></div>
+    <div class="music-track">
+      <div class="music-art" aria-hidden="true">
+        <span class="vinyl"><span class="music-cover"></span></span>
+        <span class="music-sleeve">
+          <svg viewBox="0 0 100 100" fill="none">
+            <defs>
+              <linearGradient id="music-sky" x2="0" y2="1">
+                <stop stop-color="#08142e"/>
+                <stop offset=".45" stop-color="#426091"/>
+                <stop offset=".7" stop-color="#f7c491"/>
+              </linearGradient>
+              <radialGradient id="music-halo">
+                <stop stop-color="#ffefca" stop-opacity=".45"/>
+                <stop offset="1" stop-color="#ffedb0" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <path fill="url(#music-sky)" d="M0 0h100v100H0z"/>
+            <circle fill="url(#music-halo)" cx="66" cy="32" r="29"/>
+            <circle fill="#ffedcb" cx="66" cy="32" r="10"/>
+            <path fill="#f4fbff" d="m24 14 1 6 5 1-5 1-1 6-1-6-5-1 5-1ZM11 32h1v1h-1zm27-23h1v1h-1zm4 20h2v2h-2zm34-14h1v1h-1zm10 16h1v1h-1z"/>
+            <path fill="#ffe4ce" opacity=".6" d="m49 38 9-1 14 1 10 2-29-1Zm-42 3 18-2 14 1-6 1Z"/>
+            <path fill="#465c7e" d="M0 56 19 46 44 59 53 53 59 55 72 43 82 48 100 41v59H0Z"/>
+            <path fill="#26395a" d="M0 42 14 51 42 61 63 64 75 57 100 52v48H0Z"/>
+            <path fill="#0a1933" d="M0 55 23 62 43 66 73 64 100 56v44H0Z"/>
+            <path fill="#304667" d="M53 66C67 73 5 72 42 100h52C-5 68 81 76 53 66"/>
+            <path stroke="#f6ce94" stroke-width="1.2" d="M55 66C70 74-8 70 67 100"/>
+            <path stroke="#091932" stroke-width="1.8" d="M12 36v35M7 39h10m11 13v17m-3-15h6"/>
+            <path stroke="#091932" stroke-width=".7" d="M0 41q6 2 12-2 5 14 16 15 4 6 11 7"/>
+          </svg>
+          <span class="music-cover"></span>
+        </span>
+      </div>
+      <div class="music-info" aria-live="polite">
+        <strong id="music-title">歌单为空</strong>
+        <span id="music-artist">还没有添加歌曲</span>
+      </div>
+    </div>
+    <div id="music-lyric"></div>
+    <div id="music-status" role="status"></div>
+    <div class="music-time">
+      <span id="music-elapsed">0:00</span>
+      <input id="music-seek" aria-label="播放进度" type="range" min="0" max="0" value="0" step="0.1" disabled>
+      <span id="music-duration">0:00</span>
+    </div>
+    <div class="music-controls">
+      <button type="button" id="music-mode" aria-label="顺序播放" title="顺序播放" disabled>
+        <i class="fa-solid fa-arrow-right-long" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path class="heart" d="M12 20C9 17 2.5 13 2.5 7.8 2.5 2.9 9 1 12 6c3-5 9.5-3.1 9.5 1.8C21.5 13 15 17 12 20Z"/>
+            <path class="order" d="M3 12h17m-6-6 6 6-6 6"/>
+            <path class="repeat" d="M3 11V9a3 3 0 0 1 3-3h14l-3-3m3 3-3 3m4 4v2a3 3 0 0 1-3 3H4l3-3m-3 3 3 3"/>
+            <path class="shuffle" d="M3 6h2c6 0 8 12 13 12h3l-3-3m3 3-3 3M3 18h2c2 0 3.5-1.4 5-3.5m4-5C15 7.5 16.5 6 18 6h3l-3-3m3 3-3 3"/>
+          </svg>
+        </i>
+      </button>
+      <button type="button" id="music-prev" aria-label="上一首" title="上一首" disabled>
+        <i class="fa-solid fa-backward-step" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5v14m14-14L8 12l11 7Z"/></svg></i>
+      </button>
+      <button type="button" id="music-play" aria-label="播放" title="播放" disabled>
+        <i class="fa-solid fa-play" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path class="play" d="M7 4.5 20 12 7 19.5Z"/>
+            <path class="pause" d="M6 5h3v14H6zm9 0h3v14h-3z"/>
+            <path class="stop" d="M6 6h12v12H6z"/>
+          </svg>
+        </i>
+      </button>
+      <button type="button" id="music-next" aria-label="下一首" title="下一首" disabled>
+        <i class="fa-solid fa-forward-step" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7Z"/></svg></i>
+      </button>
+      <button type="button" id="music-list-toggle" aria-label="歌单" title="歌单" disabled aria-controls="music-list" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>
+      </button>
+    </div>
+    <div class="music-volume">
+      <button type="button" id="music-mute" aria-label="静音" title="静音">
+        <i class="fa-solid fa-volume-high" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+            <path class="low" d="M15 9a4 4 0 0 1 0 6"/>
+            <path class="high" d="M18 6a8 8 0 0 1 0 12"/>
+            <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+          </svg>
+        </i>
+      </button>
+      <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="音量">
+    </div>
+    <ol id="music-list" aria-label="歌单" hidden></ol>
+    <div id="music-credit" hidden>电台来自 <a href="https://www.radio-browser.info/" target="_blank" rel="noopener noreferrer">Radio Browser</a></div>
+  </section>
+</aside>
+
+<script src="/js/radio.js?v=4f706da3624b"></script>
+<script src="/js/player.js?v=a289e247dcf0"></script>
+<script src="/js/gif.js?v=fb189e8c4636"></script>
+<script src="/js/animals.js?v=f158648096fe"></script>
+<script src="/js/custom.js?v=b307000b17de"></script>
 <!-- hexo injector body_end end --></body>
 </html>

@@ -1,0 +1,272 @@
+/* 首屏始终以当前可见窗口为基准，导航与底部的工具都不参与圆盘定位。 */
+#home-head {
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 330px;
+  overflow: hidden;
+  color: #f9fcff;
+  background: var(--sky-base);
+}
+#home-head #home-background {
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+:root[data-scene] #home-head #home-background {
+  background-image: none !important; /* ParticleX 会在挂载时写入默认背景。 */
+  background-color: #071230;
+}
+.scene-layer, #home-background::after {
+  position: absolute;
+  inset: 0;
+}
+.scene-layer {
+  background: center / cover no-repeat;
+  opacity: 0;
+  filter: brightness(var(--luma, 1));
+  transition: opacity .85s ease, filter .95s ease;
+}
+.scene-day { background-image: var(--landscape-day, none); background-position: 48% 22%; }
+.scene-road { background-image: var(--landscape-road, none); background-position: 82% 54%; }
+.scene-night {
+  background-image: var(--landscape-night, none);
+  background-position: 50% 0;
+  top: clamp(52px, 6.6vw, 76px);
+  bottom: -22px;
+  mask-image: linear-gradient(transparent, #000 52px);
+}
+[data-landscape="day"] .scene-day,
+[data-landscape="road"] .scene-road,
+[data-landscape="night"] .scene-night { opacity: 1; }
+#home-background::after {
+  content: "";
+  background:
+    linear-gradient(180deg, #020d2296, transparent 25%, transparent 63%, #020c1ab0 92%, #010c1bd9),
+    radial-gradient(ellipse at center, transparent 38%, #02102536 104%);
+}
+
+/* 银色表盘一圈 24 个大刻度，指示当前分钟的光点与右下角同步。 */
+#home-head #home-info {
+  --dial: min(60vw, clamp(246px, 24vw, 360px), 49vh);
+  width: var(--dial);
+  height: var(--dial);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin: 0;
+  isolation: isolate;
+  border-radius: 50%;
+  font-size: calc(var(--dial) * .05);
+  text-shadow: 0 1px 4px #031127b8, 0 2px 10px #031127;
+  transition: transform .4s ease;
+}
+/* 只虚化盘后的景色，磨砂层在刻度内侧逐渐隐去。 */
+#home-info::before {
+  content: "";
+  position: absolute;
+  inset: 1.5%;
+  border-radius: inherit;
+  z-index: -1;
+  background: color-mix(in srgb, var(--sky-base) 72%, transparent);
+  mask-image: radial-gradient(circle closest-side, #000 73%, #000c 86%, transparent);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  #home-info::before {
+    --frost: blur(clamp(9px, var(--dial) * .045, 16px));
+    -webkit-backdrop-filter: var(--frost);
+    backdrop-filter: var(--frost);
+    background: radial-gradient(circle closest-side,
+      color-mix(in srgb, var(--sky-base) 55%, transparent),
+      color-mix(in srgb, var(--sky-base) 42%, transparent) 72%,
+      color-mix(in srgb, var(--sky-rim) 12%, transparent));
+  }
+}
+#home-head #home-info:is(:hover, :focus-within) { transform: scale(1.035); }
+#home-info .dial-link { position: absolute; inset: 0; border-radius: inherit; }
+#home-head :focus-visible { outline-color: var(--sky-gold); }
+.yq-dial {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  position: absolute;
+  inset: 0;
+  color: color-mix(in srgb, var(--sky-rim) 78%, transparent);
+  filter: drop-shadow(0 0 4px #020817cc);
+}
+[data-scene="late"] .yq-dial { opacity: .75; }
+[data-scene="late"] #home-head { color: #e3ebf5; }
+.yq-hand, .yq-hour {
+  transform-origin: center;
+  transform: rotate(var(--day-angle, 0deg));
+  color: var(--sky-gold);
+  filter: drop-shadow(0 0 3px currentColor);
+}
+.yq-crest { width: 27%; color: var(--sky-tone); }
+.yq-crest svg { display: block; width: 100%; }
+#home-info .yq-name {
+  font: 2.16em/1.45 Georgia, "Times New Roman", "Songti SC", SimSun, serif;
+  letter-spacing: .012em;
+  white-space: nowrap;
+  color: inherit;
+  text-shadow: 0 2px 12px #020817, 0 0 16px color-mix(in srgb, var(--sky-tone) 40%, transparent);
+}
+.yq-rule {
+  height: 1px;
+  width: 51%;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  margin: 1em auto;
+  color: var(--sky-gold);
+}
+.yq-rule::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: .46em;
+  height: .46em;
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 7px currentColor;
+}
+.yq-motto { font: 400 max(11px, 1.03em)/1.35 "Songti SC", SimSun, serif; letter-spacing: .1em; }
+.yq-stars { color: var(--sky-tone); font-size: 1em; margin: .85em auto 0; line-height: 1.1; }
+.yq-scroll {
+  display: grid;
+  position: absolute;
+  bottom: calc(clamp(15px, 2.4vw, 27px) + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 7px;
+  place-items: center;
+  align-content: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: 13px;
+  letter-spacing: .22em;
+  text-indent: .22em;
+  text-shadow: 0 1px 6px #011129;
+}
+.yq-scroll svg { transition: transform .25s; }
+.yq-scroll:hover svg { transform: translateY(3px); }
+
+/* 首页保留地点和数字时间，正文把场景切换收成小表盘。 */
+#scene-picker {
+  position: fixed;
+  z-index: 1001;
+  right: max(clamp(10px, 1.4vw, 20px), env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  color: #f9fcff;
+  font: 14px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif;
+  transition: right .25s ease, bottom .25s ease;
+}
+#scene-picker * { box-sizing: border-box; }
+#scene-picker button {
+  display: flex;
+  align-items: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#scene-picker :focus-visible { outline-color: var(--sky-gold); outline-offset: 1px; }
+#scene-picker #scene-toggle {
+  height: 44px;
+  width: 44px;
+  border-radius: 50%;
+  background: var(--sky-base);
+  box-shadow: 0 2px 10px #02142e40;
+  gap: 9px;
+  text-align: right;
+  line-height: 1.2;
+  text-shadow: 0 1px 6px #011129;
+}
+.scene-readout { display: none; }
+body:has(#home-head):not(.past-hero) #scene-picker {
+  right: max(4.5vw, env(safe-area-inset-right));
+  bottom: calc(clamp(15px, 2.4vw, 27px) + env(safe-area-inset-bottom));
+}
+body:has(#home-head):not(.past-hero) #scene-toggle {
+  width: auto;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 5px;
+}
+body:has(#home-head):not(.past-hero) .scene-readout { display: block; }
+#scene-name { font-size: 12px; letter-spacing: .16em; }
+#scene-clock {
+  display: block;
+  font: 20px/1.2 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .065em;
+}
+.yq-clockface { width: 44px; color: var(--sky-tone); }
+#scene-toggle:is(:hover, :focus-visible) .yq-clockface { filter: drop-shadow(0 0 6px currentColor); }
+:root:not(.dark-mode) .yq-moon, .dark-mode .yq-sun { display: none; }
+#scene-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 14px);
+  width: min(294px, 90vw);
+  max-height: calc(100vh - 176px);
+  max-height: calc(100dvh - 176px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  padding: 8px 14px 14px;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--sky-base) 96%, transparent), #081427f5);
+  border: 1px solid color-mix(in srgb, var(--sky-rim) 60%, transparent);
+  border-radius: 9px;
+  box-shadow: 0 14px 46px #020b214d;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+#scene-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff30;
+  padding-left: 10px;
+  margin-bottom: 6px;
+  letter-spacing: .16em;
+  color: var(--sky-tone);
+}
+#scene-panel #theme-toggle { justify-content: center; width: 44px; height: 44px; }
+#scene-panel #theme-toggle i::before { font: 22px/1 Georgia, serif; content: "☾"; }
+#scene-panel #theme-toggle .fa-sun::before { content: "☼"; }
+#scene-panel button { border-radius: 4px; }
+#scene-panel [data-scene-choice] { width: 100%; padding: 0 10px; min-height: 44px; }
+#scene-panel [data-scene-choice]::before { content: "◇"; margin-right: 10px; }
+#scene-panel [data-scene-choice] span { margin-left: auto; font-size: 12px; font-variant-numeric: tabular-nums; }
+#scene-panel [data-scene-choice][aria-pressed="true"] { background: #ffe4af15; color: var(--sky-gold); }
+#scene-panel [data-scene-choice][aria-pressed="true"]::before { content: "◆"; }
+#scene-panel button:hover { background: #d8f1ff1c; }
+#scene-picker:has([aria-expanded="true"]) ~ .back-to-top { visibility: hidden; }
+
+@media (orientation: portrait) {
+  .scene-road { background-position: 91.5% 50%; }
+  .scene-night { background-position: 91% 0; }
+  .scene-day { background-position: 48% 16%; }
+}
+@media (max-width: 700px) {
+  body:has(#home-head):not(.past-hero) #scene-picker { right: max(5.5vw, env(safe-area-inset-right)); }
+  .scene-readout + .yq-clockface { width: 34px; }
+  #scene-picker #scene-toggle { justify-content: center; gap: 5px; }
+  #scene-clock { font-size: 16px; }
+  #scene-name { font-size: 11px; letter-spacing: .07em; }
+  #scene-panel { width: min(294px, 87vw); }
+}
+@media (max-width: 365px) {
+  body:has(#home-head):not(.past-hero) .yq-clockface { display: none; }
+}
+@media (max-height: 450px) {
+  #home-head #home-info { --dial: min(55vw, 49vh); }
+  .yq-motto { letter-spacing: 0; }
+  .yq-scroll { bottom: calc(8px + env(safe-area-inset-bottom)); }
+  body:has(#home-head):not(.past-hero) #scene-picker { bottom: calc(8px + env(safe-area-inset-bottom)); }
+}
+@media print { #scene-picker, #home-head { display: none; } }
