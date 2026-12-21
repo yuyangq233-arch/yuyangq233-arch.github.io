@@ -3,7 +3,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8" />
-    <script src="/js/journey.js?v=d7849f4f8ce8" data-day="/images/altissia-3600.webp" data-road="/images/coastal-road-day.webp?v=b9c0c30f6d85" data-sunset="/images/coastal-road.webp?v=9b8dbdbbd01d" data-night="/images/crown-city.webp?v=a1e7cd8b1878" data-valley="/images/misty-valley.webp?v=1fbcd3d7ce8d" data-falls="/images/cascade-city.webp?v=e39d3d870c31" data-viaduct="/images/mountain-highway.webp?v=185f1053f84e" data-cove="/images/sunlit-cove.webp?v=eeb8e63fdbc0" data-camp="/images/starlit-camp.webp?v=ade052b7c575"></script>
+    <script src="/js/journey.js?v=480f42ae41a0" data-day="/images/altissia-3600.webp" data-road="/images/coastal-road-day.webp?v=b9c0c30f6d85" data-sunset="/images/coastal-road.webp?v=9b8dbdbbd01d" data-night="/images/crown-city.webp?v=a1e7cd8b1878" data-valley="/images/misty-valley.webp?v=1fbcd3d7ce8d" data-falls="/images/cascade-city.webp?v=e39d3d870c31" data-viaduct="/images/mountain-highway.webp?v=185f1053f84e" data-cove="/images/sunlit-cove.webp?v=eeb8e63fdbc0" data-camp="/images/starlit-camp.webp?v=ade052b7c575"></script>
     <title>test | yuyangQ的博客</title>
     <meta name="author" content="yuyangQ" />
     <meta name="description" content="专注前端开发与用户体验，也在这里记录学习和生活。" />
@@ -50,14 +50,15 @@
 <link rel="stylesheet" href="/css/main.css" />
 
 <!-- hexo injector head_end start -->
-<link rel="stylesheet" href="/css/custom.css?v=36467c14e212">
-<link rel="stylesheet" href="/css/player.css?v=5af7c0218611">
-<link rel="stylesheet" href="/css/animals.css?v=8cd44397b8d0">
-<link rel="stylesheet" href="/css/profile.css?v=f66d9f9380ab">
-<link rel="stylesheet" href="/css/journal.css?v=e07aba43d1c4">
-<link rel="stylesheet" href="/css/journey.css?v=631d51110fb1">
-<link rel="stylesheet" href="/css/field-notes.css?v=3a43435a7544">
-<link rel="stylesheet" href="/css/loading.css?v=6f6dd79b448e">
+<link rel="stylesheet" href="/css/custom.css?v=fc3bdb89e46c">
+<link rel="stylesheet" href="/css/folio.css?v=deca7fa58a5d">
+<link rel="stylesheet" href="/css/player.css?v=0d302f98c7a1">
+<link rel="stylesheet" href="/css/animals.css?v=690badc0a3fa">
+<link rel="stylesheet" href="/css/profile.css?v=a1446d94ab3e">
+<link rel="stylesheet" href="/css/journal.css?v=4ce69ac3c33d">
+<link rel="stylesheet" href="/css/journey.css?v=a9ee30ed7ff9">
+<link rel="stylesheet" href="/css/field-notes.css?v=246f020f0d77">
+<link rel="stylesheet" href="/css/loading.css?v=c6d1ee84ba07">
 <!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"></head>
 <body>
     <div id="layout">
@@ -286,10 +287,50 @@
 </div>
 <div id="menu-curtain" v-show="showMenuItems" @click="showMenuItems = false"></div>
 
-        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
-            <div class="article">
+        <div id="main" data-folio :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <article class="article reading" aria-labelledby="note-title">
     <div>
-        <h1>test</h1>
+        <header class="folio-heading" v-pre>
+  <div class="folio-title">
+    <span class="folio-eyebrow" lang="en" aria-hidden="true">FIELD NOTES</span>
+    <h1 id="note-title">test</h1>
+  </div>
+  <svg class="folio-rose" width="200" height="200" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
+    <circle cx="100" cy="100" r="85" opacity=".5"/>
+    <circle cx="100" cy="100" r="78" pathLength="72" stroke-dasharray=".09 .91" stroke-width="5"/>
+    <circle cx="100" cy="100" r="72" stroke-width=".7"/>
+    
+      <g transform="rotate(0 100 100)">
+        <path d="M100 1l4 18-4 16-4-16zM100 44l8 48-8 8z" fill="currentColor"/>
+        <path d="M100 44l-8 48 8 8zM42 30a91 91 0 0 1 41-19M100 100l-31-31"/>
+        <path d="M61 61l9 5-4 4z" fill="currentColor"/>
+      </g>
+    
+      <g transform="rotate(90 100 100)">
+        <path d="M100 1l4 18-4 16-4-16zM100 44l8 48-8 8z" fill="currentColor"/>
+        <path d="M100 44l-8 48 8 8zM42 30a91 91 0 0 1 41-19M100 100l-31-31"/>
+        <path d="M61 61l9 5-4 4z" fill="currentColor"/>
+      </g>
+    
+      <g transform="rotate(180 100 100)">
+        <path d="M100 1l4 18-4 16-4-16zM100 44l8 48-8 8z" fill="currentColor"/>
+        <path d="M100 44l-8 48 8 8zM42 30a91 91 0 0 1 41-19M100 100l-31-31"/>
+        <path d="M61 61l9 5-4 4z" fill="currentColor"/>
+      </g>
+    
+      <g transform="rotate(270 100 100)">
+        <path d="M100 1l4 18-4 16-4-16zM100 44l8 48-8 8z" fill="currentColor"/>
+        <path d="M100 44l-8 48 8 8zM42 30a91 91 0 0 1 41-19M100 100l-31-31"/>
+        <path d="M61 61l9 5-4 4z" fill="currentColor"/>
+      </g>
+    
+    <circle cx="100" cy="100" r="5" fill="var(--sky-base)"/>
+    <g class="folio-marker" stroke="none" fill="currentColor">
+      <circle cx="100" cy="15" r="5" opacity=".3"/><circle cx="100" cy="15" r="2.4"/>
+    </g>
+  </svg>
+</header>
+
     </div>
     <div class="info">
         <span class="date">
@@ -317,7 +358,7 @@
             
             <span class="tag">
                 
-                <a href="/tags/test/" style="color: #ff7d73">
+                <a href="/tags/test/" style="color: #03a9f4">
                     test
                 </a>
             </span>
@@ -336,8 +377,16 @@
     
     
     
-</div>
 
+  <p class="note-empty">这篇手记还没有正文。</p>
+
+<nav class="note-nav" aria-label="浏览其他手记" v-pre>
+  <a href="/archives/"><span aria-hidden="true">←</span> 旅行手记</a>
+  
+    <a href="/2024/01/01/hello-world/"><small>下一篇</small>欢迎来到yuyangqの博客 <span aria-hidden="true">↗</span></a>
+  
+</nav>
+</article>
             <footer id="footer">
     <div id="footer-wrap">
         <div>
@@ -392,8 +441,8 @@
   </button>
   <section id="scene-panel" aria-label="昼夜场景" hidden>
     <header>昼夜场景
-      <button id="theme-toggle" type="button" aria-label="深色模式">
-        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+      <button id="theme-toggle" type="button" aria-pressed="false">
+        深色模式<i aria-hidden="true"></i>
       </button>
     </header>
     <button type="button" data-scene-choice="auto">跟随本地时间<span id="local-time"></span></button>

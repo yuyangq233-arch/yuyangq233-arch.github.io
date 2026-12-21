@@ -1,14 +1,10 @@
-/* 手记区沿用首屏的景色和星盘色，深色底衬托照片与金色文字。 */
+/* 景色留在纸面下，文字与卡片始终使用当前时段的阅读配色。 */
 #home-posts-wrap, #home-posts-wrap + #footer {
-  --notes-base: color-mix(in srgb, var(--sky-base) 40%, #061223);
-  --notes-panel: color-mix(in srgb, var(--sky-base) 40%, #14263c);
-  --notes-line: color-mix(in srgb, var(--sky-rim) 20%, transparent);
-  --notes-subtle: color-mix(in srgb, var(--sky-rim) 36%, #b7c2d3);
   --notes-serif: Georgia, "Songti SC", "Noto Serif SC", SimSun, serif;
   --notes-width: min(1080px, 92%);
   box-sizing: border-box;
-  background: var(--notes-base);
-  color: #f4f8ff;
+  background: var(--canvas);
+  color: var(--ink);
 }
 #home-posts-wrap {
   isolation: isolate;
@@ -27,9 +23,9 @@
   inset: 0 0 auto;
   height: min(920px, 100%);
   background:
-    linear-gradient(#010c1bcb, transparent 40%, var(--notes-base)),
+    linear-gradient(var(--canvas) 120px, transparent 48%, var(--canvas)),
     var(--active-landscape, none) center / cover;
-  opacity: .2;
+  opacity: .16;
   pointer-events: none;
 }
 .notes-inner { width: var(--notes-width); margin: auto; }
@@ -38,21 +34,21 @@
   opacity: 1;
   transition: color .2s;
 }
-#home-posts-wrap a:is(:hover, :focus-visible) { color: var(--sky-gold); }
+#home-posts-wrap a:is(:hover, :focus-visible) { color: var(--link); }
 #home-posts-wrap :focus-visible, #home-posts-wrap + #footer :focus-visible {
-  outline-color: var(--sky-gold);
+  outline-color: var(--link);
 }
 .notes-heading {
   display: flex;
   align-items: center;
   gap: 14px;
   margin: 0 0 28px;
-  color: var(--sky-gold);
+  color: var(--accent);
 }
-.notes-heading svg { filter: drop-shadow(0 0 8px #fbd69645); }
+.notes-heading svg { filter: drop-shadow(0 0 8px var(--line)); }
 #notes-title {
   margin: 0;
-  color: #f8fbff;
+  color: var(--ink);
   font: 500 clamp(23px, 2.6vw, 30px)/1.35 var(--notes-serif);
   letter-spacing: .12em;
 }
@@ -65,7 +61,7 @@
   flex: 1;
   margin: 0 8px;
   height: 1px;
-  background: linear-gradient(90deg, var(--sky-gold), transparent);
+  background: linear-gradient(90deg, currentColor, transparent);
   opacity: .52;
 }
 .notes-rule::before {
@@ -75,7 +71,7 @@
   width: 5px;
   height: 5px;
   transform: rotate(45deg);
-  background: var(--sky-gold);
+  background: currentColor;
 }
 .notes-heading a { padding: 10px 0; letter-spacing: .12em; }
 .notes-heading a span { display: inline-block; transition: transform .25s; }
@@ -98,11 +94,10 @@
   gap: 24px;
 }
 #home-posts .post, #home-card #card-style {
-  border: 1px solid var(--notes-line);
+  border: 1px solid var(--line);
   border-radius: 16px;
-  background: linear-gradient(125deg, #ffffff08, #040d1a38),
-    color-mix(in srgb, var(--notes-panel) 89%, transparent);
-  box-shadow: inset 0 1px #ffffff09, 0 12px 36px #01091437;
+  background: var(--surface);
+  box-shadow: var(--shadow);
   overflow: hidden;
   overflow-wrap: anywhere;
 }
@@ -114,8 +109,8 @@
   transition: border-color .3s, transform .3s, box-shadow .3s;
 }
 #home-posts .post:hover, #home-posts .post:focus-within {
-  border-color: color-mix(in srgb, var(--sky-gold) 58%, transparent);
-  box-shadow: 0 12px 36px #01091461;
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  box-shadow: var(--shadow), 0 0 0 2px var(--tint);
   transform: translateY(-3px);
 }
 .entry-cover {
@@ -138,8 +133,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent 80%, #03172e47);
-  box-shadow: inset -1px 0 var(--notes-line);
+  background: linear-gradient(var(--cover-direction, 90deg), transparent 80%, var(--line));
 }
 .post:hover .entry-cover img { transform: scale(1.045); }
 .entry-body {
@@ -156,12 +150,12 @@
 .entry-meta {
   gap: 12px;
   font-size: 13px;
-  color: var(--notes-subtle);
+  color: var(--muted);
   letter-spacing: .09em;
 }
 .entry-meta time {
   font: 15px/1.4 Georgia, serif;
-  color: var(--sky-gold);
+  color: var(--accent);
   letter-spacing: .11em;
 }
 .entry-meta a::before {
@@ -170,21 +164,20 @@
   width: 5px;
   height: 5px;
   margin: 0 13px 3px 1px;
-  background: var(--sky-gold);
+  background: var(--accent);
   transform: rotate(45deg);
 }
 .entry-title {
   margin: 12px 0 18px;
   word-break: normal;
   font: 500 clamp(23px, 2.1vw, 28px)/1.36 var(--notes-serif);
-  color: #fff;
+  color: var(--ink);
 }
 .entry-summary {
   margin: -7px 0 18px;
   font-size: 14px;
   font-weight: 400;
   line-height: 1.85;
-  color: #d3ddeb;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -193,18 +186,18 @@
 .entry-foot {
   gap: 4px 14px;
   padding-top: 12px;
-  border-top: 1px solid var(--notes-line);
+  border-top: 1px solid var(--line);
 }
 .entry-tags {
   gap: 2px 12px;
   font: 400 13px/2 Lexend, "Noto Sans SC", sans-serif;
-  color: var(--notes-subtle);
+  color: var(--muted);
 }
 .entry-tags a::before { content: "#"; margin-right: 3px; opacity: .66; }
 #home-posts .entry-read {
   gap: 9px;
   margin-left: auto;
-  color: var(--sky-gold);
+  color: var(--accent);
   font-size: 13px;
   line-height: 2.3;
   letter-spacing: .09em;
@@ -212,9 +205,10 @@
 .entry-read svg { transition: transform .22s; }
 .entry-read:hover svg { transform: translateX(5px); }
 #home-posts .page-current { margin: 0; }
-#home-posts .page-current .current, #home-posts .page-current .page-num:hover {
-  color: var(--notes-base);
-  background: var(--sky-gold);
+#home-posts .page-current a { color: var(--ink); }
+#home-posts .page-current .current, #home-posts .page-current .page-num:is(:hover, :focus-visible) {
+  color: var(--surface);
+  background: var(--accent);
 }
 
 /* 旅人名片 */
@@ -244,9 +238,9 @@
   margin: auto;
   padding: 4px;
   border-radius: 22px;
-  border: 1px solid var(--sky-gold);
-  background: var(--notes-panel);
-  box-shadow: 0 5px 18px #0004;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  box-shadow: var(--shadow);
   cursor: zoom-in;
 }
 .traveler-id img {
@@ -257,54 +251,49 @@
 .traveler-id .name {
   margin: 12px auto;
   font: 500 26px/1.25 var(--notes-serif);
-  color: white;
+  color: var(--ink);
 }
 .traveler-id .name::before, .traveler-id .name::after {
   content: "✦";
   margin: 0 14px;
   font: 13px/1 serif;
   vertical-align: 4px;
-  color: var(--sky-gold);
+  color: var(--accent);
 }
 .traveler-bio {
   text-wrap: balance;
   font-size: 14px;
   line-height: 1.85;
   font-weight: 400;
-  color: #d3ddeb;
 }
 .traveler-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   margin: 22px 22px 11px;
   padding: 0 0 19px;
-  border-bottom: 1px solid var(--notes-line);
+  border-bottom: 1px solid var(--line);
   font-size: 13px;
   letter-spacing: .1em;
-  color: var(--notes-subtle);
+  color: var(--muted);
 }
-.traveler-stats a + a { border-left: 1px solid var(--notes-line); }
+.traveler-stats a + a { border-left: 1px solid var(--line); }
 .traveler-stats strong {
   display: block;
   margin-bottom: 5px;
-  color: var(--sky-gold);
+  color: var(--accent);
   font: 24px/1 Georgia, serif;
 }
 .traveler-links { justify-content: space-evenly; }
 .traveler-links a { gap: 9px; padding: 10px; font-size: 14px; }
-.traveler-links i { color: var(--sky-gold); font-size: 16px; }
+.traveler-links i { color: var(--accent); font-size: 16px; }
 #home-posts-wrap + #footer {
   margin: 0;
   min-height: 118px;
   padding: 0 0 30px;
   font-size: 12px;
 }
-#home-posts-wrap + #footer #footer-wrap {
-  width: var(--notes-width);
-  color: var(--notes-subtle);
-  border-color: var(--notes-line);
-}
-#home-posts-wrap + #footer :is(a, #footer-icon) { color: var(--sky-gold); }
+#home-posts-wrap + #footer #footer-wrap { width: var(--notes-width); }
+#home-posts-wrap + #footer :is(a, #footer-icon) { color: var(--accent); }
 
 @media (max-height: 610px) {
   #home-card #card-style { position: relative; top: auto; }
@@ -323,16 +312,17 @@
     inset: auto 0 0;
     height: calc(92px + env(safe-area-inset-bottom));
     pointer-events: none;
-    background: linear-gradient(transparent, #061223ed 78%);
+    background: linear-gradient(transparent, var(--canvas) 88%);
   }
   body:has(#home-posts-wrap) .back-to-top {
     width: 44px;
     height: 44px;
     bottom: calc(16px + env(safe-area-inset-bottom));
     right: calc(50% - 22px);
-    background: var(--sky-base);
-    border: 1px solid color-mix(in srgb, var(--sky-gold) 44%, transparent);
-    color: var(--sky-gold);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--accent);
+    box-shadow: var(--shadow);
   }
   #home-posts-wrap a, #home-posts-wrap button { scroll-margin-block: 94px; }
 }
@@ -344,8 +334,7 @@
   .notes-heading a { font-size: 13px; letter-spacing: .04em; }
   #home-posts { gap: 20px; }
   #home-posts .post { grid-template-columns: minmax(0, 1fr); }
-  .entry-cover { min-height: 0; height: clamp(138px, 46vw, 220px); }
-  .entry-cover::after { background: linear-gradient(transparent 78%, #03172e54); }
+  .entry-cover { --cover-direction: 180deg; min-height: 0; height: clamp(138px, 46vw, 220px); }
   .entry-body { padding: 17px 18px 12px; }
   .entry-title { margin: 8px 0 14px; }
   .entry-foot { padding-top: 9px; }

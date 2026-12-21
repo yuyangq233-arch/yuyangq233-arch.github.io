@@ -36,7 +36,7 @@
 #music-player button:disabled { cursor: default; color: var(--music-muted); opacity: .48; }
 #music-player :focus-visible { outline: 2px solid var(--music-gold); outline-offset: 2px; }
 #music-panel button:is(:enabled:hover, [aria-expanded="true"]) {
-  background-color: #c2dbfa14;
+  background-color: var(--tint);
   color: var(--music-tone);
 }
 #music-player button:enabled:active { transform: scale(.96); }
@@ -100,16 +100,20 @@ body:has(#home-head):not(.past-hero) #music-player {
   overflow: auto;
   overscroll-behavior: contain;
   padding: 10px 18px 15px;
-  border: 1px solid #bbd6ef8c;
+  --music-gold: var(--accent);
+  --music-tone: var(--link);
+  --music-line: var(--line);
+  --music-muted: var(--muted);
+  color: var(--ink);
+  border: 1px solid var(--line);
   border-radius: 9px;
   background:
     linear-gradient(90deg, transparent, #ffe9bdc9 28%, #cce9ff63 62%, transparent) top/100% 1px no-repeat,
-    radial-gradient(ellipse at 5% 0%, #2b537c88, transparent 66%),
-    linear-gradient(145deg, #0b1b33f2, #081427fa);
-  box-shadow: inset 0 0 22px #80b4ea12, 0 14px 46px #020b214d, 0 2px 8px #030d1f40;
+    radial-gradient(ellipse at 5% 0%, var(--tint), transparent 66%),
+    var(--panel-glass);
+  box-shadow: 0 14px 46px #020b2133, 0 2px 8px #030d1f24;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  color-scheme: dark;
   scrollbar-color: #829bbc transparent;
   animation: music-enter .22s ease-out;
 }
@@ -164,7 +168,7 @@ body:has(#home-head):not(.past-hero) #music-player {
 }
 #music-player .music-tabs button[aria-pressed="true"] {
   color: var(--music-tone);
-  background: linear-gradient(transparent, #b5dafe16);
+  background: linear-gradient(transparent, var(--tint));
 }
 #music-player .music-tabs button[aria-pressed="true"]::after {
   content: "";
@@ -186,7 +190,7 @@ body:has(#home-head):not(.past-hero) #music-player {
   width: 100%;
   height: 34px;
   border-radius: 4px;
-  color: #d3e3f8;
+  color: var(--ink);
   font-size: 12px;
   white-space: nowrap;
   box-shadow: inset 0 0 0 1px var(--music-line);
@@ -256,7 +260,7 @@ body:has(#home-head):not(.past-hero) #music-player {
   min-width: 0;
   height: 32px;
   flex: 1;
-  background: linear-gradient(to right, var(--music-gold) var(--fill, 0%), #b6cfe254 var(--fill, 0%)) center/100% 3px no-repeat;
+  background: linear-gradient(to right, var(--music-gold) var(--fill, 0%), var(--line) var(--fill, 0%)) center/100% 3px no-repeat;
   accent-color: var(--music-gold);
   cursor: pointer;
 }
@@ -298,10 +302,10 @@ body:has(#home-head):not(.past-hero) #music-player {
   width: 48px;
   height: 48px;
   color: #10233e;
-  background: linear-gradient(145deg, #fff9e8, var(--music-gold));
-  box-shadow: 0 0 0 3px #0b1b33, 0 0 0 4px #ffdf9d73, 0 0 20px #f8d38621;
+  background: linear-gradient(145deg, #fff9e8, var(--sky-gold));
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--music-gold), 0 0 20px #f8d38621;
 }
-#music-player #music-play:enabled:hover { box-shadow: 0 0 0 3px #0b1b33, 0 0 0 4px var(--music-gold), 0 0 20px #f8d38655; }
+#music-player #music-play:enabled:hover { box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--music-gold), 0 0 20px #f8d38655; }
 #music-player #music-play svg { fill: currentColor; }
 #music-player #music-mode[aria-pressed="true"] { color: var(--music-gold); }
 #music-player #music-mode[aria-pressed="true"] svg { fill: currentColor; }

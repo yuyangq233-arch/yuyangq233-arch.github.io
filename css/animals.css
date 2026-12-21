@@ -1,32 +1,35 @@
 /* 保留站点导航与页脚，正文只显示 GIF 和抽取按钮。 */
 .animal-page > :not(.animal-body) { display: none; }
+#main[data-folio]:has(.animal-page)::before {
+  background: linear-gradient(transparent 44%, var(--canvas) 90%),
+              var(--active-landscape, none) center / cover;
+  opacity: .78;
+}
 .animal-page {
   box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
-  min-height: calc(100svh - 112px);
-  padding: 102px 24px 36px;
+  flex: 1;
+  padding: 32px 32px 22px;
 }
-.animal-page + #footer { margin-top: 0; }
-@media (max-width: 900px) {
-  /* 手机页脚多留 50px，避开固定在底部的播放器和主题开关。 */
-  .animal-page { min-height: calc(100svh - 162px); padding-top: 84px; }
-}
-.animal-body { width: min(340px, 100%, max(200px, 55svh)); }
+.animal-body { width: min(378px, 100%, max(204px, 48svh)); }
 #animal-box {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 22px;
+  gap: 26px;
 }
 #animal-original {
   display: block;
   aspect-ratio: 1;
-  border-radius: 22px;
+  outline: 1px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 4px;
   overflow: hidden;
   background: var(--surface);
-  box-shadow: var(--shadow);
+  box-shadow: 0 0 0 6px var(--surface), 0 16px 60px #000c2170;
 }
+#animal-original:hover { opacity: 1; }
 #animal-original[hidden] { visibility: hidden; }
 #animal-image { display: block; width: 100%; height: 100%; object-fit: contain; }
 #animal-draw {
@@ -36,18 +39,25 @@
   gap: 10px;
   width: 100%;
   height: 52px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--gradient);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: linear-gradient(120deg, var(--surface), var(--canvas));
   box-shadow: var(--shadow);
-  color: white;
+  color: var(--accent);
   font: inherit;
   font-size: 17px;
-  font-weight: 700;
+  letter-spacing: .14em;
   cursor: pointer;
   transition: transform .18s, box-shadow .18s;
 }
-#animal-draw i { font-size: 21px; }
+#animal-draw::before, #animal-draw::after {
+  content: "";
+  width: 13%;
+  height: 1px;
+  margin-inline: 4px;
+  background: linear-gradient(to right, transparent, currentColor);
+}
+#animal-draw::after { transform: rotate(180deg); }
 #animal-draw:disabled { cursor: wait; opacity: .74; }
 #animal-draw:enabled:hover { transform: translateY(-2px); box-shadow: 0 9px 22px var(--line); }
 #animal-draw:enabled:active { transform: scale(.98); }

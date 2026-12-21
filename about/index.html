@@ -3,7 +3,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8" />
-    <script src="/js/journey.js?v=d7849f4f8ce8" data-day="/images/altissia-3600.webp" data-road="/images/coastal-road-day.webp?v=b9c0c30f6d85" data-sunset="/images/coastal-road.webp?v=9b8dbdbbd01d" data-night="/images/crown-city.webp?v=a1e7cd8b1878" data-valley="/images/misty-valley.webp?v=1fbcd3d7ce8d" data-falls="/images/cascade-city.webp?v=e39d3d870c31" data-viaduct="/images/mountain-highway.webp?v=185f1053f84e" data-cove="/images/sunlit-cove.webp?v=eeb8e63fdbc0" data-camp="/images/starlit-camp.webp?v=ade052b7c575"></script>
+    <script src="/js/journey.js?v=480f42ae41a0" data-day="/images/altissia-3600.webp" data-road="/images/coastal-road-day.webp?v=b9c0c30f6d85" data-sunset="/images/coastal-road.webp?v=9b8dbdbbd01d" data-night="/images/crown-city.webp?v=a1e7cd8b1878" data-valley="/images/misty-valley.webp?v=1fbcd3d7ce8d" data-falls="/images/cascade-city.webp?v=e39d3d870c31" data-viaduct="/images/mountain-highway.webp?v=185f1053f84e" data-cove="/images/sunlit-cove.webp?v=eeb8e63fdbc0" data-camp="/images/starlit-camp.webp?v=ade052b7c575"></script>
     <title>关于我 | yuyangQ的博客</title>
     <meta name="author" content="yuyangQ" />
     <meta name="description" content="专注前端开发与用户体验，也在这里记录学习和生活。" />
@@ -46,14 +46,15 @@
 <link rel="stylesheet" href="/css/main.css" />
 
 <!-- hexo injector head_end start -->
-<link rel="stylesheet" href="/css/custom.css?v=36467c14e212">
-<link rel="stylesheet" href="/css/player.css?v=5af7c0218611">
-<link rel="stylesheet" href="/css/animals.css?v=8cd44397b8d0">
-<link rel="stylesheet" href="/css/profile.css?v=f66d9f9380ab">
-<link rel="stylesheet" href="/css/journal.css?v=e07aba43d1c4">
-<link rel="stylesheet" href="/css/journey.css?v=631d51110fb1">
-<link rel="stylesheet" href="/css/field-notes.css?v=3a43435a7544">
-<link rel="stylesheet" href="/css/loading.css?v=6f6dd79b448e">
+<link rel="stylesheet" href="/css/custom.css?v=fc3bdb89e46c">
+<link rel="stylesheet" href="/css/folio.css?v=deca7fa58a5d">
+<link rel="stylesheet" href="/css/player.css?v=0d302f98c7a1">
+<link rel="stylesheet" href="/css/animals.css?v=690badc0a3fa">
+<link rel="stylesheet" href="/css/profile.css?v=a1446d94ab3e">
+<link rel="stylesheet" href="/css/journal.css?v=4ce69ac3c33d">
+<link rel="stylesheet" href="/css/journey.css?v=a9ee30ed7ff9">
+<link rel="stylesheet" href="/css/field-notes.css?v=246f020f0d77">
+<link rel="stylesheet" href="/css/loading.css?v=c6d1ee84ba07">
 <!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"></head>
 <body>
     <div id="layout">
@@ -282,52 +283,89 @@
 </div>
 <div id="menu-curtain" v-show="showMenuItems" @click="showMenuItems = false"></div>
 
-        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+        <div id="main" data-folio :class="loading ? 'into-enter-from': 'into-enter-active'">
             
 <main id="profile" v-pre>
-  <header class="profile-panel profile-intro">
+  <header class="profile-intro">
     <div class="profile-cover">
-      <img class="profile-art" src="/images/altissia-3600.webp" alt="" fetchpriority="high">
-      <button class="profile-portrait" type="button" aria-label="和 yuyangQ 打招呼，换一条随机小事"
-              aria-controls="profile-fact">
-        <img src="/images/yuyangq-avatar.png" alt="yuyangQ 的头像" width="118" height="118">
-        <span aria-hidden="true">你好呀！</span>
-      </button>
+      <div class="profile-landscape" aria-hidden="true">
+        <img class="profile-art" src="/images/altissia-3600.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="profile-medallion">
+        <svg class="profile-orbit" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="100" cy="100" r="94" opacity=".44" stroke-width=".7"/>
+          <circle cx="100" cy="100" r="89" stroke-width="3" pathLength="60" stroke-dasharray=".1 .9" opacity=".65"/>
+          <circle cx="100" cy="100" r="89" stroke-width="7" pathLength="12" stroke-dasharray=".027 .973"/>
+          <circle cx="100" cy="100" r="83" stroke-width=".8" opacity=".7"/>
+          
+            <g transform="rotate(0 100 100)">
+              <path d="M100 0 104 11 100 23 96 11Z" fill="currentColor" stroke="none"/>
+              <path d="M100 4V19L97.5 11Z" fill="var(--sky-base)" stroke="none"/>
+              <path d="M114 4.5A97 97 0 0 1 157 22" stroke-width=".8"/>
+              <circle cx="161" cy="25" r="1.6" fill="currentColor" stroke="none"/>
+            </g>
+          
+            <g transform="rotate(90 100 100)">
+              <path d="M100 0 104 11 100 23 96 11Z" fill="currentColor" stroke="none"/>
+              <path d="M100 4V19L97.5 11Z" fill="var(--sky-base)" stroke="none"/>
+              <path d="M114 4.5A97 97 0 0 1 157 22" stroke-width=".8"/>
+              <circle cx="161" cy="25" r="1.6" fill="currentColor" stroke="none"/>
+            </g>
+          
+            <g transform="rotate(180 100 100)">
+              <path d="M100 0 104 11 100 23 96 11Z" fill="currentColor" stroke="none"/>
+              <path d="M100 4V19L97.5 11Z" fill="var(--sky-base)" stroke="none"/>
+              <path d="M114 4.5A97 97 0 0 1 157 22" stroke-width=".8"/>
+              <circle cx="161" cy="25" r="1.6" fill="currentColor" stroke="none"/>
+            </g>
+          
+            <g transform="rotate(270 100 100)">
+              <path d="M100 0 104 11 100 23 96 11Z" fill="currentColor" stroke="none"/>
+              <path d="M100 4V19L97.5 11Z" fill="var(--sky-base)" stroke="none"/>
+              <path d="M114 4.5A97 97 0 0 1 157 22" stroke-width=".8"/>
+              <circle cx="161" cy="25" r="1.6" fill="currentColor" stroke="none"/>
+            </g>
+          
+        </svg>
+        <button class="profile-portrait" type="button" aria-label="和 yuyangQ 打招呼，换一条随机小事"
+                aria-controls="profile-fact">
+          <img src="/images/yuyangq-avatar.png" alt="yuyangQ 的头像" width="204" height="216">
+          <span aria-hidden="true">你好呀！</span>
+        </button>
+      </div>
       <div class="profile-bio">
-        <h1>yuyangQ<svg aria-hidden="true" viewBox="0 0 42 38" fill="currentColor">
-          <path d="M14 4Q16 19 28 20Q16 22 14 36Q12 22 0 20Q12 19 14 4Z"/>
-          <path d="M33 0Q34 8 41 9Q34 10 33 18Q32 10 25 9Q32 8 33 0Z"/>
-        </svg></h1>
-        <p>专注前端开发与用户体验，也在这里记录学习和生活。</p>
-
+        <div class="profile-identity">
+          <p class="profile-kicker">旅人档案<span lang="en" aria-hidden="true">TRAVELER PROFILE</span></p>
+          <h1>yuyangQ</h1>
+        </div>
+        <div class="profile-description"><p>专注前端开发与用户体验，也在这里记录学习和生活。</p>
+</div>
         <a class="profile-github" href="https://github.com/yuyangq233-arch" target="_blank" rel="noopener noreferrer">
           <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
-          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M3 13 13 3M4 3h9v9"/>
+          </svg>
         </a>
       </div>
     </div>
     <nav class="profile-stats" aria-label="博客统计">
       
         <a href="/archives/">
-          <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
           <strong data-stat="posts">2</strong>
           <span><span class="profile-unit">篇</span>文章</span>
         </a>
       
         <a href="/categories/">
-          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
           <strong data-stat="categories">2</strong>
           <span><span class="profile-unit">个</span>分类</span>
         </a>
       
         <a href="/tags/">
-          <i class="fa-solid fa-tags" aria-hidden="true"></i>
           <strong data-stat="tags">5</strong>
           <span><span class="profile-unit">个</span>标签</span>
         </a>
       
       <a href="#profile-history" title="从最早的上线记录 2025-11-12 算起">
-        <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
         <span class="profile-unit">已上线</span>
         <strong data-since="2025-11-12">404</strong>
         <span class="profile-unit">天</span><span class="profile-day-label">上线天数</span>
@@ -335,114 +373,109 @@
     </nav>
   </header>
 
-  <section class="profile-panel profile-now">
-    <div>
-      <h2><i class="profile-dot" aria-hidden="true"></i>最近在忙什么</h2>
-      <p>给博客做了个动物表情包盲盒，挑了 48 张实拍动图。你会抽到哪一只？</p>
-      <a href="/animals/">去抽一张 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-    </div>
-    <a class="profile-snapshot" href="/animals/" aria-label="打开动物表情包">
-      <img src="/images/animals/panda-baby.gif" width="110" height="110" alt="扭头的大熊猫宝宝">
-    </a>
-  </section>
-
-  <section class="profile-panel profile-trivia">
-    <h2><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>随机小事</h2>
-    <p id="profile-fact" aria-live="polite" aria-atomic="true">
-      
-        <span>我在第一篇文章的结尾写了「代码改变世界，阅读丰富人生」。</span>
-      
-        <span hidden>写代码之外，我也喜欢摄影和旅行。</span>
-      
-        <span hidden>我给博客装了一台小唱片机。翻到下一篇文章，音乐还会接着放。</span>
-      
-        <span hidden>我给表情包挑的实拍动图里，有一群仓鼠正围着一片黄瓜开饭。</span>
-      
-        <span hidden>这个博客用 Hexo 搭建。换上 ParticleX 之后，我又给它加了一个悬浮导航栏。</span>
-      
-        <span hidden>我喜欢读技术书，也喜欢参与开源项目。</span>
-      
-    </p>
-    <button type="button" class="profile-reroll" aria-controls="profile-fact">
-      <i class="fa-solid fa-rotate" aria-hidden="true"></i>换一条
-    </button>
-    <svg class="profile-die" aria-hidden="true" viewBox="0 0 125 122" fill="none">
-      <path fill="#9479eb" d="M10 44q1-5 6-7l42-15q5-2 10 1l36 20q5 3 4 9l-6 42q-1 5-6 7l-40 15q-5 2-10-1L9 93q-5-3-4-9Z"/>
-      <path fill="#d2c2ff" d="M12 41q1-3 5-4l41-15q5-2 10 1l36 20q4 3 2 4L58 66Z"/>
-      <path fill="#af94fc" d="M11 42 57 67l-6 49q-3 0-6-2L9 93q-5-3-4-9Z"/>
-      <g fill="#fff">
-        <ellipse cx="60" cy="43" rx="9" ry="4.6"/>
-        
-          <ellipse cx="22" cy="61" rx="4" ry="5" transform="rotate(13 22 61)"/>
-        
-          <ellipse cx="40" cy="95" rx="4" ry="5" transform="rotate(13 40 95)"/>
-        
-          <ellipse cx="70" cy="75" rx="4" ry="5" transform="rotate(13 70 75)"/>
-        
-          <ellipse cx="92" cy="67" rx="4" ry="5" transform="rotate(13 92 67)"/>
-        
-          <ellipse cx="80" cy="82" rx="4" ry="5" transform="rotate(13 80 82)"/>
-        
-          <ellipse cx="68" cy="97" rx="4" ry="5" transform="rotate(13 68 97)"/>
-        
-          <ellipse cx="89" cy="90" rx="4" ry="5" transform="rotate(13 89 90)"/>
-        
-        <path d="M57 67 11 42l46 23 49-18-47 20-8 49Z"/>
-      </g>
-      <path fill="#b095ff" d="M100 2q1 13 13 15-12 1-13 15-2-14-13-15 11-2 13-15ZM16 7q1 7 8 8-7 2-8 9-1-7-8-9 7-1 8-8Z"/>
-    </svg>
-  </section>
-
-  <div class="profile-panel profile-lists">
-    <section>
-      <h2><i class="fa-solid fa-code" aria-hidden="true"></i>技术栈</h2>
-      <ul class="profile-skills">
-        
-          <li><i class="fa-brands fa-js tone-yellow" aria-hidden="true"></i>JavaScript</li>
-        
-          <li><i class="fa-brands fa-react tone-blue" aria-hidden="true"></i>React</li>
-        
-          <li><i class="fa-brands fa-vuejs tone-green" aria-hidden="true"></i>Vue.js</li>
-        
-          <li><i class="fa-brands fa-node-js tone-green" aria-hidden="true"></i>Node.js</li>
-        
-          <li><i class="fa-brands fa-python tone-blue" aria-hidden="true"></i>Python</li>
-        
-          <li><i class="fa-solid fa-database tone-purple" aria-hidden="true"></i>数据库设计</li>
-        
-          <li><i class="fa-solid fa-mobile-screen-button tone-pink" aria-hidden="true"></i>移动应用开发</li>
-        
-      </ul>
+  <div class="profile-ledger">
+    <section class="profile-now">
+      <div>
+        <h2>最近在忙什么</h2>
+        <p>给博客做了个动物表情包盲盒，挑了 48 张实拍动图。你会抽到哪一只？</p>
+        <a class="profile-draw" href="/animals/">去抽一张
+          <svg width="32" height="12" viewBox="0 0 32 12" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M0 6H30L23 1M30 6 23 11"/>
+          </svg>
+        </a>
+      </div>
+      <a class="profile-snapshot" href="/animals/" aria-label="打开动物表情包">
+        <img src="/images/animals/panda-baby.gif" width="272" height="272" loading="lazy" alt="扭头的大熊猫宝宝">
+      </a>
     </section>
-    <section>
-      <h2><i class="fa-solid fa-heart" aria-hidden="true"></i>兴趣爱好</h2>
-      <ul class="profile-interests">
+
+    <section class="profile-trivia">
+      <h2>随机小事</h2>
+      <p id="profile-fact" aria-live="polite" aria-atomic="true">
         
-          <li><i class="fa-solid fa-book-open" aria-hidden="true"></i>阅读</li>
+          <span>我在第一篇文章的结尾写了「代码改变世界，阅读丰富人生」。</span>
         
-          <li><i class="fa-solid fa-code-branch" aria-hidden="true"></i>开源</li>
+          <span hidden>写代码之外，我也喜欢摄影和旅行。</span>
         
-          <li><i class="fa-solid fa-camera" aria-hidden="true"></i>摄影</li>
+          <span hidden>我给博客装了一台小唱片机。翻到下一篇文章，音乐还会接着放。</span>
         
-          <li><i class="fa-solid fa-plane" aria-hidden="true"></i>旅行</li>
+          <span hidden>我给表情包挑的实拍动图里，有一群仓鼠正围着一片黄瓜开饭。</span>
         
-      </ul>
+          <span hidden>这个博客用 Hexo 搭建。换上 ParticleX 之后，我又给它加了一个悬浮导航栏。</span>
+        
+          <span hidden>我喜欢读技术书，也喜欢参与开源项目。</span>
+        
+      </p>
+      <button type="button" class="profile-reroll" aria-controls="profile-fact">
+        <svg class="profile-die" width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="24" cy="24" r="16.5" opacity=".6"/>
+          <path d="M6 24A18 18 0 0 1 31 7M42 24A18 18 0 0 1 17 41"/>
+          <path d="M27 3 32 7 26 9M21 45 16 41 22 39"/>
+          <path d="M24 9 27 21 36 24 27 27 24 39 21 27 12 24 21 21Z" fill="currentColor" stroke="none"/>
+          <path d="M24 16 26 24 24 32 22 24Z" fill="var(--surface)" stroke="none"/>
+          <path d="M14 14 19 19M29 29 34 34M14 34 19 29M29 19 34 14"/>
+        </svg>
+        换一条
+      </button>
+    </section>
+
+    <div class="profile-lists">
+      <section>
+        <h2>技术栈</h2>
+        <ul class="profile-skills">
+          
+            <li><i class="fa-brands fa-js" aria-hidden="true"></i>JavaScript</li>
+          
+            <li><i class="fa-brands fa-react" aria-hidden="true"></i>React</li>
+          
+            <li><i class="fa-brands fa-vuejs" aria-hidden="true"></i>Vue.js</li>
+          
+            <li><i class="fa-brands fa-node-js" aria-hidden="true"></i>Node.js</li>
+          
+            <li><i class="fa-brands fa-python" aria-hidden="true"></i>Python</li>
+          
+            <li><i class="fa-solid fa-database" aria-hidden="true"></i>数据库设计</li>
+          
+            <li><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>移动应用开发</li>
+          
+        </ul>
+      </section>
+      <section>
+        <h2>兴趣爱好</h2>
+        <ul class="profile-interests">
+          
+            <li><i class="fa-solid fa-book-open" aria-hidden="true"></i>阅读</li>
+          
+            <li><i class="fa-solid fa-code-branch" aria-hidden="true"></i>开源</li>
+          
+            <li><i class="fa-solid fa-camera" aria-hidden="true"></i>摄影</li>
+          
+            <li><i class="fa-solid fa-plane" aria-hidden="true"></i>旅行</li>
+          
+        </ul>
+      </section>
+    </div>
+
+    <section id="profile-history">
+      <h2>博客足迹</h2>
+      <ol>
+        <li>
+          <time datetime="2026-12-20">2026.12.20</time>
+          博客换上了 ParticleX 主题，重新做了配色和交互。
+        </li>
+        <li>
+          <time datetime="2025-11-12">2025.11.12</time>
+          博客在 GitHub Pages 上线。
+        </li>
+        
+          <li>
+            <time datetime="2024-01-01">2024.01.01</time>
+            写下第一篇文章 <a href="/2024/01/01/hello-world/">《欢迎来到yuyangqの博客》</a>
+          </li>
+        
+      </ol>
     </section>
   </div>
-
-  <section class="profile-panel" id="profile-history">
-    <h2><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>博客足迹</h2>
-    <ol>
-      <li><time datetime="2026-12-20">2026.12.20</time>
-        博客换上了 ParticleX 主题，重新做了配色和交互。</li>
-      <li><time datetime="2025-11-12">2025.11.12</time>
-        博客在 GitHub Pages 上线。</li>
-      
-        <li><time datetime="2024-01-01">2024.01.01</time>
-          写下第一篇文章 <a href="/2024/01/01/hello-world/">《欢迎来到yuyangqの博客》</a></li>
-      
-    </ol>
-  </section>
 </main>
 
             <footer id="footer">
@@ -493,8 +526,8 @@
   </button>
   <section id="scene-panel" aria-label="昼夜场景" hidden>
     <header>昼夜场景
-      <button id="theme-toggle" type="button" aria-label="深色模式">
-        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+      <button id="theme-toggle" type="button" aria-pressed="false">
+        深色模式<i aria-hidden="true"></i>
       </button>
     </header>
     <button type="button" data-scene-choice="auto">跟随本地时间<span id="local-time"></span></button>

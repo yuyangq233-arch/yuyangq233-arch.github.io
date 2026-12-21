@@ -3,7 +3,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8" />
-    <script src="/js/journey.js?v=d7849f4f8ce8" data-day="/images/altissia-3600.webp" data-road="/images/coastal-road-day.webp?v=b9c0c30f6d85" data-sunset="/images/coastal-road.webp?v=9b8dbdbbd01d" data-night="/images/crown-city.webp?v=a1e7cd8b1878" data-valley="/images/misty-valley.webp?v=1fbcd3d7ce8d" data-falls="/images/cascade-city.webp?v=e39d3d870c31" data-viaduct="/images/mountain-highway.webp?v=185f1053f84e" data-cove="/images/sunlit-cove.webp?v=eeb8e63fdbc0" data-camp="/images/starlit-camp.webp?v=ade052b7c575"></script>
+    <script src="/js/journey.js?v=480f42ae41a0" data-day="/images/altissia-3600.webp" data-road="/images/coastal-road-day.webp?v=b9c0c30f6d85" data-sunset="/images/coastal-road.webp?v=9b8dbdbbd01d" data-night="/images/crown-city.webp?v=a1e7cd8b1878" data-valley="/images/misty-valley.webp?v=1fbcd3d7ce8d" data-falls="/images/cascade-city.webp?v=e39d3d870c31" data-viaduct="/images/mountain-highway.webp?v=185f1053f84e" data-cove="/images/sunlit-cove.webp?v=eeb8e63fdbc0" data-camp="/images/starlit-camp.webp?v=ade052b7c575"></script>
     <title>友情链接 | yuyangQ的博客</title>
     <meta name="author" content="yuyangQ" />
     <meta name="description" content="专注前端开发与用户体验，也在这里记录学习和生活。" />
@@ -50,14 +50,15 @@
 <link rel="stylesheet" href="/css/main.css" />
 
 <!-- hexo injector head_end start -->
-<link rel="stylesheet" href="/css/custom.css?v=36467c14e212">
-<link rel="stylesheet" href="/css/player.css?v=5af7c0218611">
-<link rel="stylesheet" href="/css/animals.css?v=8cd44397b8d0">
-<link rel="stylesheet" href="/css/profile.css?v=f66d9f9380ab">
-<link rel="stylesheet" href="/css/journal.css?v=e07aba43d1c4">
-<link rel="stylesheet" href="/css/journey.css?v=631d51110fb1">
-<link rel="stylesheet" href="/css/field-notes.css?v=3a43435a7544">
-<link rel="stylesheet" href="/css/loading.css?v=6f6dd79b448e">
+<link rel="stylesheet" href="/css/custom.css?v=fc3bdb89e46c">
+<link rel="stylesheet" href="/css/folio.css?v=deca7fa58a5d">
+<link rel="stylesheet" href="/css/player.css?v=0d302f98c7a1">
+<link rel="stylesheet" href="/css/animals.css?v=690badc0a3fa">
+<link rel="stylesheet" href="/css/profile.css?v=a1446d94ab3e">
+<link rel="stylesheet" href="/css/journal.css?v=4ce69ac3c33d">
+<link rel="stylesheet" href="/css/journey.css?v=a9ee30ed7ff9">
+<link rel="stylesheet" href="/css/field-notes.css?v=246f020f0d77">
+<link rel="stylesheet" href="/css/loading.css?v=c6d1ee84ba07">
 <!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"></head>
 <body>
     <div id="layout">
@@ -286,55 +287,84 @@
 </div>
 <div id="menu-curtain" v-show="showMenuItems" @click="showMenuItems = false"></div>
 
-        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
-            <div class="article">
-    <div>
-        <h1>友情链接</h1>
-    </div>
-    <div class="info">
-        <span class="date">
-            <span class="icon">
-                <i class="fa-solid fa-calendar fa-fw"></i>
-            </span>
-            2024/1/1
-        </span>
-        
-        
-    </div>
+        <div id="main" data-folio :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <main id="friends" class="folio-sheet" aria-labelledby="friends-title">
+  <header class="folio-heading" v-pre>
+  <div class="folio-title">
+    <span class="folio-eyebrow" lang="en" aria-hidden="true">LINKS</span>
+    <h1 id="friends-title">友情链接</h1>
+  </div>
+  <svg class="folio-rose" width="200" height="200" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
+    <circle cx="100" cy="100" r="85" opacity=".5"/>
+    <circle cx="100" cy="100" r="78" pathLength="72" stroke-dasharray=".09 .91" stroke-width="5"/>
+    <circle cx="100" cy="100" r="72" stroke-width=".7"/>
     
-    <div class="content" v-pre>
-        <p>这里是一些我推荐的优秀博客和网站，希望能对您有所帮助。</p>
-<h2 id="优秀技术博客"><a href="#优秀技术博客" class="headerlink" title="优秀技术博客"></a>优秀技术博客</h2><h3 id="前端开发"><a href="#前端开发" class="headerlink" title="前端开发"></a>前端开发</h3><ul>
-<li><a target="_blank" rel="noopener" href="https://vuejs.org/">Vue.js官网</a> - 渐进式JavaScript框架</li>
-<li><a target="_blank" rel="noopener" href="https://reactjs.org/">React官网</a> - 用于构建用户界面的库</li>
-<li><a target="_blank" rel="noopener" href="https://developer.mozilla.org/">MDN Web Docs</a> - Web技术文档</li>
+      <g transform="rotate(0 100 100)">
+        <path d="M100 1l4 18-4 16-4-16zM100 44l8 48-8 8z" fill="currentColor"/>
+        <path d="M100 44l-8 48 8 8zM42 30a91 91 0 0 1 41-19M100 100l-31-31"/>
+        <path d="M61 61l9 5-4 4z" fill="currentColor"/>
+      </g>
+    
+      <g transform="rotate(90 100 100)">
+        <path d="M100 1l4 18-4 16-4-16zM100 44l8 48-8 8z" fill="currentColor"/>
+        <path d="M100 44l-8 48 8 8zM42 30a91 91 0 0 1 41-19M100 100l-31-31"/>
+        <path d="M61 61l9 5-4 4z" fill="currentColor"/>
+      </g>
+    
+      <g transform="rotate(180 100 100)">
+        <path d="M100 1l4 18-4 16-4-16zM100 44l8 48-8 8z" fill="currentColor"/>
+        <path d="M100 44l-8 48 8 8zM42 30a91 91 0 0 1 41-19M100 100l-31-31"/>
+        <path d="M61 61l9 5-4 4z" fill="currentColor"/>
+      </g>
+    
+      <g transform="rotate(270 100 100)">
+        <path d="M100 1l4 18-4 16-4-16zM100 44l8 48-8 8z" fill="currentColor"/>
+        <path d="M100 44l-8 48 8 8zM42 30a91 91 0 0 1 41-19M100 100l-31-31"/>
+        <path d="M61 61l9 5-4 4z" fill="currentColor"/>
+      </g>
+    
+    <circle cx="100" cy="100" r="5" fill="var(--sky-base)"/>
+    <g class="folio-marker" stroke="none" fill="currentColor">
+      <circle cx="100" cy="15" r="5" opacity=".3"/><circle cx="100" cy="15" r="2.4"/>
+    </g>
+  </svg>
+</header>
+
+  <div class="friends-body" v-pre><div class="link-groups">
+<section>
+
+<h2 id="前端开发"><a href="#前端开发" class="headerlink" title="前端开发"></a>前端开发</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://vuejs.org/">Vue.js</a> <span>渐进式 JavaScript 框架</span></li>
+<li><a target="_blank" rel="noopener" href="https://reactjs.org/">React</a> <span>用于构建用户界面的库</span></li>
+<li><a target="_blank" rel="noopener" href="https://developer.mozilla.org/">MDN Web Docs</a> <span>Web 技术文档</span></li>
 </ul>
-<h3 id="后端开发"><a href="#后端开发" class="headerlink" title="后端开发"></a>后端开发</h3><ul>
-<li><a target="_blank" rel="noopener" href="https://nodejs.org/">Node.js官网</a> - JavaScript运行时</li>
-<li><a target="_blank" rel="noopener" href="https://www.python.org/">Python官网</a> - 编程语言</li>
-<li><a target="_blank" rel="noopener" href="https://www.docker.com/">Docker官网</a> - 容器化平台</li>
+</section>
+<section>
+
+<h2 id="后端开发"><a href="#后端开发" class="headerlink" title="后端开发"></a>后端开发</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://nodejs.org/">Node.js</a> <span>JavaScript 运行时</span></li>
+<li><a target="_blank" rel="noopener" href="https://www.python.org/">Python</a> <span>编程语言</span></li>
+<li><a target="_blank" rel="noopener" href="https://www.docker.com/">Docker</a> <span>容器化平台</span></li>
 </ul>
-<h3 id="学习资源"><a href="#学习资源" class="headerlink" title="学习资源"></a>学习资源</h3><ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/">GitHub</a> - 代码托管平台</li>
-<li><a target="_blank" rel="noopener" href="https://stackoverflow.com/">Stack Overflow</a> - 程序员问答社区</li>
-<li><a target="_blank" rel="noopener" href="https://www.csdn.net/">CSDN</a> - 中国开发者社区</li>
+</section>
+<section>
+
+<h2 id="学习资源"><a href="#学习资源" class="headerlink" title="学习资源"></a>学习资源</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/">GitHub</a> <span>代码托管平台</span></li>
+<li><a target="_blank" rel="noopener" href="https://stackoverflow.com/">Stack Overflow</a> <span>程序员问答社区</span></li>
+<li><a target="_blank" rel="noopener" href="https://www.csdn.net/">CSDN</a> <span>中国开发者社区</span></li>
 </ul>
+</section>
+</div>
+
 <h2 id="友链要求"><a href="#友链要求" class="headerlink" title="友链要求"></a>友链要求</h2><ul>
 <li>网站内容健康向上</li>
 <li>网站更新频率较高</li>
 <li>网站设计美观</li>
 <li>优先考虑技术类博客</li>
 </ul>
-
-    </div>
-    
-    
-    
-    
-    
-    
-    
 </div>
+</main>
 
             <footer id="footer">
     <div id="footer-wrap">
@@ -390,8 +420,8 @@
   </button>
   <section id="scene-panel" aria-label="昼夜场景" hidden>
     <header>昼夜场景
-      <button id="theme-toggle" type="button" aria-label="深色模式">
-        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+      <button id="theme-toggle" type="button" aria-pressed="false">
+        深色模式<i aria-hidden="true"></i>
       </button>
     </header>
     <button type="button" data-scene-choice="auto">跟随本地时间<span id="local-time"></span></button>

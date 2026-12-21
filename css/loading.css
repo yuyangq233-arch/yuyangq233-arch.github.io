@@ -4,7 +4,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #040d1e;
+  background: var(--canvas);
   color: var(--sky-tone);
 }
 #loading.fade-leave-active { pointer-events: none; transition: opacity .28s ease-in; }
@@ -107,6 +107,23 @@
 [data-landscape="night"] .place-night, [data-landscape="cove"] .place-cove,
 [data-landscape="camp"] .place-camp { display: grid; }
 [data-scene="late"] .passage { filter: brightness(.78); }
+
+/* 预加载和内容使用同一张纸的底色，日间切页时避免闪过夜景。 */
+:root:not(.dark-mode) .passage {
+  --sky-tone: var(--link);
+  --sky-gold: var(--accent);
+  --sky-rim: var(--link);
+  background: radial-gradient(ellipse, var(--surface), var(--canvas));
+  color: var(--link);
+}
+:root:not(.dark-mode) .passage::after {
+  background: radial-gradient(ellipse closest-side, var(--surface) 18%, transparent 100%),
+              linear-gradient(var(--glass), transparent 40% 60%, var(--glass));
+}
+:root:not(.dark-mode) .passage-home::before { opacity: .38; }
+:root:not(.dark-mode) .passage-content { text-shadow: 0 1px 6px var(--surface); }
+:root:not(.dark-mode) .passage-compass { filter: drop-shadow(0 1px 6px var(--surface)); }
+:root:not(.dark-mode) .passage-place span { color: var(--ink); }
 
 @media (prefers-reduced-motion: no-preference) {
   .passage-orbit { animation: passage-turn 3.2s linear infinite; }

@@ -1,15 +1,15 @@
-/* 文字与卡片使用阅读配色，天空色用于表盘、电台、导航上的高光。 */
+/* 场景色用于风景上方的光效。纸面、导航与浮层共用一套有明暗对比的阅读色。 */
 :root {
   --sky-tone: #f8ffff;
   --sky-gold: #ffdea2;
   --sky-base: #174166;
   --sky-rim: #d3f5ff;
-  --canvas: #eaf2f7;
-  --surface: #fafdff;
-  --ink: #183857;
-  --muted: #526980;
-  --link: #155d84;
-  --accent: #84612f;
+  --canvas: #e4eff6;
+  --surface: #fcfdff;
+  --ink: #102d49;
+  --muted: #445e76;
+  --link: #115980;
+  --accent: #805414;
   --kratos-primary: #246e95;
   --kratos-secondary: #154167;
   --kratos-accent: #cfac62;
@@ -17,7 +17,8 @@
   --line: color-mix(in srgb, var(--link) 21%, transparent);
   --tint: color-mix(in srgb, var(--link) 8%, transparent);
   --glass: color-mix(in srgb, var(--surface) 93%, transparent);
-  --shadow: 0 8px 28px #081e3810;
+  --shadow: 0 14px 42px #1736551c;
+  --panel-glass: linear-gradient(140deg, var(--glass), color-mix(in srgb, var(--canvas) 97%, transparent));
   --avatar-radius: 16%;
   color-scheme: light;
 }
@@ -26,11 +27,15 @@
   --sky-tone: #ffedca;
   --sky-rim: #ffebc4;
   --sky-base: #314963;
+  --canvas: #f1ede5;
+  --surface: #fffdf8;
 }
 :root[data-period="noon"] {
   --sky-tone: #fcffff;
   --sky-rim: #b6f4ff;
   --sky-base: #134e71;
+  --canvas: #e0f2f7;
+  --surface: #fff;
 }
 :root[data-period="road"] {
   --sky-tone: #fff2cb;
@@ -46,9 +51,9 @@
   --canvas: #f7ecdb;
   --surface: #fffaf0;
   --ink: #512f1c;
-  --muted: #795c49;
+  --muted: #684d39;
   --link: #914617;
-  --accent: #8c5220;
+  --accent: #834614;
   --kratos-primary: #a4572b;
   --kratos-secondary: #643625;
 }
@@ -58,15 +63,15 @@
   --sky-gold: #edd7a6;
   --sky-base: #071831;
   --sky-rim: #a5cbf4;
-  --canvas: #061327;
-  --surface: #0e233f;
-  --ink: #e8f3ff;
-  --muted: #b2c5db;
-  --link: #9ed8ff;
+  --canvas: #051125;
+  --surface: #0e223a;
+  --ink: #f0f6ff;
+  --muted: #bdcfe5;
+  --link: #badeff;
   --accent: var(--sky-gold);
   --kratos-primary: #347399;
   --kratos-secondary: #1c406e;
-  --shadow: 0 8px 26px #0003;
+  --shadow: 0 16px 48px #020a1752;
   color-scheme: dark;
 }
 
@@ -105,27 +110,26 @@ body, .article { transition: color .25s, background-color .25s; }
 #main { margin-right: 0; }
 #home-head, #home-head #home-background { width: 100%; }
 
-/* 玻璃导航与星盘共享场景色，底色始终足够暗，便于在亮天空和浅色文章页阅读。 */
+/* 导航与移动菜单共用同一层磨砂玻璃。 */
 #menu, #menu.hidden {
   --nav-top: max(clamp(16px, 1.8vw, 24px), env(safe-area-inset-top));
-  --nav-base: color-mix(in srgb, var(--sky-base) 74%, #061122);
-  --nav-ink: #f3f8ff;
-  --nav-edge: color-mix(in srgb, var(--sky-rim) 37%, transparent);
+  --nav-base: color-mix(in srgb, var(--surface) 76%, var(--canvas));
+  --nav-edge: color-mix(in srgb, var(--link) 32%, transparent);
   inset: var(--nav-top) 0 auto;
   width: min(1080px, 94% - 4px);
   margin-inline: auto;
   box-sizing: border-box;
   border-radius: 18px;
   border: 1px solid var(--nav-edge);
-  color: var(--nav-ink);
-  background: var(--sky-base);
+  color: var(--ink);
+  background: var(--surface);
   background: linear-gradient(112deg,
     color-mix(in srgb, var(--nav-base) 94%, transparent),
-    color-mix(in srgb, var(--nav-base) 76%, transparent) 47%,
-    color-mix(in srgb, var(--nav-base) 87%, transparent));
+    color-mix(in srgb, var(--nav-base) 87%, transparent) 47%,
+    color-mix(in srgb, var(--nav-base) 94%, transparent));
   -webkit-backdrop-filter: blur(20px) saturate(135%);
   backdrop-filter: blur(20px) saturate(135%);
-  box-shadow: inset 0 1px #ffffff14, 0 8px 28px #06132635, 0 2px 5px #040e1f1c;
+  box-shadow: inset 0 1px #ffffff26, 0 8px 28px #06132624, 0 2px 5px #040e1f14;
   font: 400 14px/1.4 "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
   transition: transform .25s ease;
 }
@@ -172,7 +176,7 @@ body, .article { transition: color .25s, background-color .25s; }
   transition: box-shadow .2s;
 }
 #menu .site-brand:is(:hover, :focus-visible) img {
-  box-shadow: 0 0 0 2px var(--nav-base), 0 0 0 3px var(--sky-gold);
+  box-shadow: 0 0 0 2px var(--nav-base), 0 0 0 3px var(--accent);
 }
 #menu .site-brand span { overflow: hidden; text-overflow: ellipsis; }
 .nav-divider {
@@ -180,7 +184,7 @@ body, .article { transition: color .25s, background-color .25s; }
   align-items: center;
   flex: 0 0 clamp(42px, 30vw - 228px, 100px);
   margin-inline: clamp(10px, 1.4vw, 18px);
-  color: var(--sky-gold);
+  color: var(--accent);
 }
 .nav-divider svg { flex: none; filter: drop-shadow(0 0 5px #ffda854d); }
 .nav-divider::before, .nav-divider::after {
@@ -204,11 +208,11 @@ body, .article { transition: color .25s, background-color .25s; }
   width: 18px;
   height: 18px;
   flex: none;
-  color: var(--sky-rim);
+  color: var(--link);
   transition: transform .22s ease, color .2s;
 }
 #menu :is(#desktop-menu, #mobile-menu) .nav-link:is([aria-current], :focus-visible, :hover),
-#menu .nav-link:is([aria-current], :focus-visible, :hover) .nav-symbol { color: var(--sky-gold); }
+#menu .nav-link:is([aria-current], :focus-visible, :hover) .nav-symbol { color: var(--accent); }
 #menu .nav-link[aria-current] {
   background: radial-gradient(ellipse at 50% 115%, #ffd99a2e, transparent 72%);
 }
@@ -236,7 +240,7 @@ body, .article { transition: color .25s, background-color .25s; }
 }
 #menu .nav-link[aria-current]::after { transform: scaleX(1); }
 #menu :is(a, button):focus-visible {
-  outline: 2px solid var(--sky-gold);
+  outline: 2px solid var(--accent);
   outline-offset: -2px;
   border-radius: 9px;
 }
@@ -274,11 +278,11 @@ body, .article { transition: color .25s, background-color .25s; }
     border: none;
     border-radius: 12px;
     background: transparent;
-    color: var(--sky-rim);
+    color: var(--link);
     cursor: pointer;
     touch-action: manipulation;
   }
-  #menu #mobile-menu [aria-expanded="true"] { color: var(--sky-gold); background: #ffffff0d; }
+  #menu #mobile-menu [aria-expanded="true"] { color: var(--accent); background: var(--tint); }
   .menu-bars, .menu-bars::before, .menu-bars::after {
     display: block;
     width: 20px;

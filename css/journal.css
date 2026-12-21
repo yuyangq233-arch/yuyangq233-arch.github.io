@@ -3,53 +3,31 @@
   --stamp: clamp(86px, 13vw, 116px);
   --indent: clamp(24px, 4vw, 40px);
   --star: var(--accent);
-  width: 880px;
-  max-width: calc(100% - 48px);
-  box-sizing: border-box;
-  margin: max(118px, 13vh) auto 0;
-  padding: 24px clamp(26px, 5vw, 50px) 32px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--glass);
-  color: var(--ink);
-  box-shadow: var(--shadow);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
+  --cover-width: clamp(112px, 14vw, 154px);
 }
-.dark-mode #archives.journal { --star: var(--sky-gold); }
+#archives .journal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 20px;
+  padding: 0 var(--folio-pad) 24px;
+}
 #archives.journal a { opacity: 1; }
 #archives.journal a:focus-visible { outline-color: var(--link); }
 #archives .journal-heading, #archives .journal-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
+  padding: 22px 0;
 }
 #archives .journal-heading {
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line);
+  grid-area: 1 / 2;
+  justify-content: flex-end;
 }
-#archives .journal-heading::after {
-  content: "";
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 12em;
-  height: 1px;
-  background: linear-gradient(90deg, var(--star), transparent);
-}
-#archives #journal-title {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  color: var(--ink);
-  font: 500 clamp(24px, 3.5vw, 30px)/1.4 "Songti SC", "SimSun", serif;
-  letter-spacing: .13em;
-}
-#archives .journal-compass { color: var(--star); }
+#archives .journal-bar { grid-area: 1 / 1; }
+#archives .journal-empty, #archives #timeline-wrap { grid-column: 1 / -1; }
 
 /* 图标和快捷键不依赖字体或外部站点。 */
-#archives .journal-search { display: block; width: min(42%, 270px); }
+#archives .journal-search { display: block; width: clamp(224px, 21vw, 264px); }
 #archives .journal-search :is(svg, kbd) {
   position: absolute;
   z-index: 1;
@@ -67,6 +45,7 @@
   border-radius: 3px;
 }
 #archives #search-bar {
+  box-sizing: border-box;
   z-index: auto;
   margin: 0;
   padding: 0 12px 0 42px;
@@ -89,7 +68,6 @@
 }
 #archives #search-bar:is(:focus, :not(:placeholder-shown)) + kbd { display: none; }
 
-#archives .journal-bar { margin: 18px 0 10px; }
 #archives .journal-filters {
   display: flex;
   align-items: center;
@@ -111,7 +89,7 @@
   transition: background .18s, color .18s;
 }
 #archives .journal-filters a:is(:hover, :focus-visible, [aria-current]) {
-  color: var(--link);
+  color: var(--accent);
   background: var(--tint);
 }
 #archives .journal-filters a[aria-current] { box-shadow: inset 0 -2px currentColor; }
@@ -130,6 +108,7 @@
   margin: 0;
   padding: 0;
   isolation: isolate;
+  border-top: 1px solid var(--line);
 }
 #archives #timeline-wrap::before {
   content: "";
@@ -169,8 +148,9 @@
 }
 #archives .timeline-content {
   margin: 0;
-  padding: 25px 34px 25px calc(var(--stamp) + var(--indent));
-  min-height: 60px;
+  box-sizing: border-box;
+  padding: 24px calc(var(--cover-width) + 76px) 24px calc(var(--stamp) + var(--indent));
+  min-height: 140px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -180,6 +160,18 @@
   border-radius: 0;
   box-shadow: none;
 }
+#archives .journal-cover {
+  position: absolute;
+  top: 50%;
+  right: 48px;
+  transform: translateY(-50%);
+  width: var(--cover-width);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--line);
+}
+#archives .timeline:last-child .timeline-content::before { display: none; }
 #archives .timeline-content::before {
   content: "";
   position: absolute;
@@ -212,9 +204,9 @@
 #archives .journal-entry h3 {
   margin: 0;
   color: inherit;
-  font-size: clamp(18px, 2.4vw, 21px);
-  line-height: 1.5;
-  font-weight: 500;
+  font: 500 clamp(18px, 2.4vw, 24px)/1.5 var(--folio-serif);
+  word-break: normal;
+  text-wrap: balance;
   overflow-wrap: anywhere;
   transition: color .2s;
 }
@@ -236,7 +228,7 @@
   inset: 0;
   border-radius: 5px;
 }
-#archives .journal-entry:is(:hover, :focus-visible) { color: var(--link); }
+#archives .journal-entry:is(:hover, :focus-visible) { color: var(--accent); }
 #archives .journal-entry:is(:hover, :focus-visible)::before {
   transform: translate(3px, -50%) rotate(45deg);
   border-color: currentColor;
@@ -256,7 +248,7 @@
   line-height: 2;
   overflow-wrap: anywhere;
 }
-#archives .timeline .category { color: var(--link); }
+#archives .timeline .category { color: var(--accent); }
 #archives .timeline .tag::before { content: "#"; margin-right: .18em; }
 #archives .timeline .info a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -271,32 +263,31 @@
 }
 #archives:has(#search-bar:not(:placeholder-shown)) .journal-count { visibility: hidden; }
 
-@media (max-width: 900px) {
-  #archives.journal { margin-top: max(88px, calc(env(safe-area-inset-top) + 74px)); }
+@media (max-width: 880px) {
+  #archives .journal-count { display: none; }
 }
-@media (max-width: 620px) {
+@media (max-width: 700px) {
   #archives.journal {
     --stamp: 73px;
     --indent: 19px;
-    max-width: calc(100% - 28px);
-    padding: 18px 16px 20px;
   }
-  #archives .journal-heading { align-items: stretch; flex-direction: column; padding-bottom: 14px; gap: 12px; }
-  #archives #journal-title { gap: 9px; }
-  #archives .journal-compass { width: 32px; height: 32px; }
+  #archives .journal-body { display: block; padding: 18px 16px 12px; }
+  #archives .journal-heading, #archives .journal-bar { padding: 0; }
+  #archives .journal-cover { display: none; }
   #archives .journal-search { width: 100%; }
   #archives #search-bar { font-size: 16px; height: 44px; }
-  #archives .journal-search kbd, #archives .journal-count { display: none; }
-  #archives .journal-bar { margin: 10px 0 4px; }
+  #archives .journal-search kbd { display: none; }
+  #archives .journal-bar { margin: 12px 0; }
   #archives .journal-filters { gap: 4px; }
   #archives .journal-filters a { min-height: 40px; padding: 0 10px; }
-  #archives .timeline-content { padding-block: 18px; padding-right: 20px; }
+  #archives .timeline-content { padding-block: 18px; padding-right: 20px; min-height: 112px; }
   #archives .timeline .info { gap: 0 10px; }
   #archives .timeline .info a { line-height: 2.45; }
   #archives .journal-entry::before { right: 4px; width: 6px; height: 6px; }
 }
 @media (max-width: 380px) {
-  #archives.journal { --stamp: 62px; --indent: 16px; padding-inline: 12px; }
+  #archives.journal { --stamp: 62px; --indent: 16px; }
+  #archives .journal-body { padding-inline: 12px; }
   #archives .item-time { font-size: 13px; }
   #archives .item-time span + span { font-size: 19px; }
   #archives .timeline-content { padding-right: 0; }

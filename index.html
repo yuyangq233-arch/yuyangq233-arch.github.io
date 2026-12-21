@@ -3,7 +3,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8" />
-    <script src="/js/journey.js?v=d7849f4f8ce8" data-day="/images/altissia-3600.webp" data-road="/images/coastal-road-day.webp?v=b9c0c30f6d85" data-sunset="/images/coastal-road.webp?v=9b8dbdbbd01d" data-night="/images/crown-city.webp?v=a1e7cd8b1878" data-valley="/images/misty-valley.webp?v=1fbcd3d7ce8d" data-falls="/images/cascade-city.webp?v=e39d3d870c31" data-viaduct="/images/mountain-highway.webp?v=185f1053f84e" data-cove="/images/sunlit-cove.webp?v=eeb8e63fdbc0" data-camp="/images/starlit-camp.webp?v=ade052b7c575" data-home></script>
+    <script src="/js/journey.js?v=480f42ae41a0" data-day="/images/altissia-3600.webp" data-road="/images/coastal-road-day.webp?v=b9c0c30f6d85" data-sunset="/images/coastal-road.webp?v=9b8dbdbbd01d" data-night="/images/crown-city.webp?v=a1e7cd8b1878" data-valley="/images/misty-valley.webp?v=1fbcd3d7ce8d" data-falls="/images/cascade-city.webp?v=e39d3d870c31" data-viaduct="/images/mountain-highway.webp?v=185f1053f84e" data-cove="/images/sunlit-cove.webp?v=eeb8e63fdbc0" data-camp="/images/starlit-camp.webp?v=ade052b7c575" data-home></script>
     <title>yuyangQ的博客</title>
     <meta name="author" content="yuyangQ" />
     <meta name="description" content="专注前端开发与用户体验，也在这里记录学习和生活。" />
@@ -48,14 +48,15 @@
 <link rel="stylesheet" href="/css/main.css" />
 
 <!-- hexo injector head_end start -->
-<link rel="stylesheet" href="/css/custom.css?v=36467c14e212">
-<link rel="stylesheet" href="/css/player.css?v=5af7c0218611">
-<link rel="stylesheet" href="/css/animals.css?v=8cd44397b8d0">
-<link rel="stylesheet" href="/css/profile.css?v=f66d9f9380ab">
-<link rel="stylesheet" href="/css/journal.css?v=e07aba43d1c4">
-<link rel="stylesheet" href="/css/journey.css?v=631d51110fb1">
-<link rel="stylesheet" href="/css/field-notes.css?v=3a43435a7544">
-<link rel="stylesheet" href="/css/loading.css?v=6f6dd79b448e">
+<link rel="stylesheet" href="/css/custom.css?v=fc3bdb89e46c">
+<link rel="stylesheet" href="/css/folio.css?v=deca7fa58a5d">
+<link rel="stylesheet" href="/css/player.css?v=0d302f98c7a1">
+<link rel="stylesheet" href="/css/animals.css?v=690badc0a3fa">
+<link rel="stylesheet" href="/css/profile.css?v=a1446d94ab3e">
+<link rel="stylesheet" href="/css/journal.css?v=4ce69ac3c33d">
+<link rel="stylesheet" href="/css/journey.css?v=a9ee30ed7ff9">
+<link rel="stylesheet" href="/css/field-notes.css?v=246f020f0d77">
+<link rel="stylesheet" href="/css/loading.css?v=c6d1ee84ba07">
 <!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"></head>
 <body>
     <div id="layout">
@@ -305,6 +306,77 @@
     <div class="scene-layer scene-camp"></div>
   </div>
   <div id="home-info">
+    <!-- 每个 30° 扇区给两端的罗马数字留白。内缘的金星每天转一周。 -->
+    
+    <svg class="yq-compass" viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke="currentColor">
+      <defs>
+        <g id="compass-point" stroke-linejoin="round" stroke-width=".8">
+          <path d="M150 -53l6 33-6 38-6-38z" fill="currentColor"/>
+          <path d="M150 -53v71l-6-38z" fill="var(--sky-base)" fill-opacity=".68" stroke="none"/>
+          <path d="M141 -15l9-21 9 21" opacity=".7"/>
+          <path d="M150 -62l1.6 3.5-1.6 3.5-1.6-3.5z" fill="currentColor" stroke="none"/>
+        </g>
+        <g id="compass-ticks">
+          <path d="M150 -13v10" stroke-width="1.25"/>
+          
+            <path d="M150 -10v4" transform="rotate(-9 150 150)" opacity=".78"/>
+          
+            <path d="M150 -10v4" transform="rotate(-6 150 150)" opacity=".78"/>
+          
+            <path d="M150 -10v4" transform="rotate(-3 150 150)" opacity=".78"/>
+          
+            <path d="M150 -10v4" transform="rotate(3 150 150)" opacity=".78"/>
+          
+            <path d="M150 -10v4" transform="rotate(6 150 150)" opacity=".78"/>
+          
+            <path d="M150 -10v4" transform="rotate(9 150 150)" opacity=".78"/>
+          
+        </g>
+      </defs>
+      <g class="compass-rim">
+        <circle cx="150" cy="150" r="140" stroke-width=".65" opacity=".6"/>
+        <circle cx="150" cy="150" r="147" stroke-width=".9" opacity=".92"/>
+        <circle cx="150" cy="150" r="158" pathLength="12" stroke-dasharray=".64 .36" stroke-dashoffset="-.18" opacity=".38" stroke-width=".65"/>
+        <circle cx="150" cy="150" r="169" stroke-width=".75" opacity=".74"/>
+        <circle cx="150" cy="150" r="173" pathLength="4" stroke-dasharray=".45 .55" stroke-dashoffset="-.275" stroke-width="1.25"/>
+        
+          <use href="#compass-ticks" transform="rotate(15 150 150)"/>
+        
+          <use href="#compass-ticks" transform="rotate(45 150 150)"/>
+        
+          <use href="#compass-ticks" transform="rotate(75 150 150)"/>
+        
+          <use href="#compass-ticks" transform="rotate(105 150 150)"/>
+        
+          <use href="#compass-ticks" transform="rotate(135 150 150)"/>
+        
+          <use href="#compass-ticks" transform="rotate(165 150 150)"/>
+        
+          <use href="#compass-ticks" transform="rotate(195 150 150)"/>
+        
+          <use href="#compass-ticks" transform="rotate(225 150 150)"/>
+        
+          <use href="#compass-ticks" transform="rotate(255 150 150)"/>
+        
+          <use href="#compass-ticks" transform="rotate(285 150 150)"/>
+        
+          <use href="#compass-ticks" transform="rotate(315 150 150)"/>
+        
+          <use href="#compass-ticks" transform="rotate(345 150 150)"/>
+        
+        <g class="compass-points">
+          <use href="#compass-point"/>
+          <use href="#compass-point" transform="rotate(90 150 150)"/>
+          <use href="#compass-point" transform="rotate(180 150 150)"/>
+          <use href="#compass-point" transform="rotate(270 150 150)"/>
+        </g>
+      </g>
+      <g class="compass-star" fill="currentColor" stroke="none">
+        <circle cx="150" cy="10" r="8" opacity=".2"/>
+        <path d="M150 1.5l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5-6.5-2 6.5-2z"/>
+        <circle cx="150" cy="10" r="2.4" fill="#fffbe4"/>
+      </g>
+    </svg>
     <svg viewBox="0 0 300 300" aria-hidden="true" class="yq-dial" fill="none" stroke="currentColor">
       <defs>
         <linearGradient id="hour-crystal">
@@ -336,9 +408,9 @@
         </g>
       </defs>
 
-      <!-- 剑尖距表心 140 / 126 / 133；延长刃身，保持护手和剑柄的比例。 -->
+      <!-- 保留原剑形与倾角，剑尖半径 108，切口落在刻度内侧约 125 处。 -->
       <g class="dial-pointer dial-hour">
-        <g transform="translate(150 10) rotate(6)">
+        <g transform="translate(150 42) rotate(6)">
           <g mask="url(#blade-recess)">
             <path d="M0 0L-7-33 -6-48 -8-53 -6-57 -8-62 -6-66 -8-74 0-83 8-74 6-66 8-62 6-57 8-53 6-48 7-33Z" fill="url(#hour-crystal)"/>
             <path d="M0-15L-3-42 0-66 3-42Z" fill="#8d451e" stroke="#ffedab"/>
@@ -355,7 +427,7 @@
         </g>
       </g>
       <g class="dial-pointer dial-minute">
-        <g transform="translate(150 24)">
+        <g transform="translate(150 42)">
           <g mask="url(#blade-recess)">
             <path d="M0 0L-4-40 -4.5-83 -3-96 -7-109 0-117 7-109 3-96 4.5-83 4-40Z" fill="url(#minute-crystal)"/>
             <path d="M0-14V-111M-4-64L0-81 4-64M-4-86L0-98 4-86" stroke="#f8ffff"/>
@@ -370,7 +442,7 @@
         </g>
       </g>
       <g id="dial-seconds" class="dial-pointer dial-second">
-        <g transform="translate(150 17) rotate(-9)">
+        <g transform="translate(150 42) rotate(-9)">
           <g mask="url(#blade-recess)">
             <path d="M0 0Q-6-33-4-94L1-92Q-2-45 1-9Z" fill="url(#second-crystal)"/>
             <path d="M0-10Q-4-48-1.5-92" stroke="#fffbff"/>
@@ -385,67 +457,69 @@
       </g>
 
       <!-- 数字最后绘制，剑身经过整点时留在字后。 -->
-      
-        <text x="150.00"
-              y="-38.00"
-              class="dial-number cardinal"
-              text-anchor="middle" dy=".34em" fill="currentColor">XII</text>
-      
-        <text x="244.00"
-              y="-12.81"
-              class="dial-number"
-              text-anchor="middle" dy=".34em" fill="currentColor">I</text>
-      
-        <text x="312.81"
-              y="56.00"
-              class="dial-number"
-              text-anchor="middle" dy=".34em" fill="currentColor">II</text>
-      
-        <text x="338.00"
-              y="150.00"
-              class="dial-number cardinal"
-              text-anchor="middle" dy=".34em" fill="currentColor">III</text>
-      
-        <text x="312.81"
-              y="244.00"
-              class="dial-number"
-              text-anchor="middle" dy=".34em" fill="currentColor">IV</text>
-      
-        <text x="244.00"
-              y="312.81"
-              class="dial-number"
-              text-anchor="middle" dy=".34em" fill="currentColor">V</text>
-      
-        <text x="150.00"
-              y="338.00"
-              class="dial-number cardinal"
-              text-anchor="middle" dy=".34em" fill="currentColor">VI</text>
-      
-        <text x="56.00"
-              y="312.81"
-              class="dial-number"
-              text-anchor="middle" dy=".34em" fill="currentColor">VII</text>
-      
-        <text x="-12.81"
-              y="244.00"
-              class="dial-number"
-              text-anchor="middle" dy=".34em" fill="currentColor">VIII</text>
-      
-        <text x="-38.00"
-              y="150.00"
-              class="dial-number cardinal"
-              text-anchor="middle" dy=".34em" fill="currentColor">IX</text>
-      
-        <text x="-12.81"
-              y="56.00"
-              class="dial-number"
-              text-anchor="middle" dy=".34em" fill="currentColor">X</text>
-      
-        <text x="56.00"
-              y="-12.81"
-              class="dial-number"
-              text-anchor="middle" dy=".34em" fill="currentColor">XI</text>
-      
+      <g class="dial-numerals">
+        
+          <text x="150.00"
+                y="-8.00"
+                class="dial-number cardinal"
+                text-anchor="middle" dy=".34em" fill="currentColor">XII</text>
+        
+          <text x="229.00"
+                y="13.17"
+                class="dial-number"
+                text-anchor="middle" dy=".34em" fill="currentColor">I</text>
+        
+          <text x="286.83"
+                y="71.00"
+                class="dial-number"
+                text-anchor="middle" dy=".34em" fill="currentColor">II</text>
+        
+          <text x="308.00"
+                y="150.00"
+                class="dial-number cardinal"
+                text-anchor="middle" dy=".34em" fill="currentColor">III</text>
+        
+          <text x="286.83"
+                y="229.00"
+                class="dial-number"
+                text-anchor="middle" dy=".34em" fill="currentColor">IV</text>
+        
+          <text x="229.00"
+                y="286.83"
+                class="dial-number"
+                text-anchor="middle" dy=".34em" fill="currentColor">V</text>
+        
+          <text x="150.00"
+                y="308.00"
+                class="dial-number cardinal"
+                text-anchor="middle" dy=".34em" fill="currentColor">VI</text>
+        
+          <text x="71.00"
+                y="286.83"
+                class="dial-number"
+                text-anchor="middle" dy=".34em" fill="currentColor">VII</text>
+        
+          <text x="13.17"
+                y="229.00"
+                class="dial-number"
+                text-anchor="middle" dy=".34em" fill="currentColor">VIII</text>
+        
+          <text x="-8.00"
+                y="150.00"
+                class="dial-number cardinal"
+                text-anchor="middle" dy=".34em" fill="currentColor">IX</text>
+        
+          <text x="13.17"
+                y="71.00"
+                class="dial-number"
+                text-anchor="middle" dy=".34em" fill="currentColor">X</text>
+        
+          <text x="71.00"
+                y="13.17"
+                class="dial-number"
+                text-anchor="middle" dy=".34em" fill="currentColor">XI</text>
+        
+      </g>
     </svg>
     <span class="yq-crest">
       <svg viewBox="0 0 88 38" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
@@ -646,8 +720,8 @@
   </button>
   <section id="scene-panel" aria-label="昼夜场景" hidden>
     <header>昼夜场景
-      <button id="theme-toggle" type="button" aria-label="深色模式">
-        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+      <button id="theme-toggle" type="button" aria-pressed="false">
+        深色模式<i aria-hidden="true"></i>
       </button>
     </header>
     <button type="button" data-scene-choice="auto">跟随本地时间<span id="local-time"></span></button>

@@ -93,13 +93,44 @@
     photo.src = url;
   }
 
-  // 关闭动画时只在整秒更新剑尖位置，离开首页或切到后台即停止。
-  function tickSecond() {
+  // XII 在第 0 位。多把剑同时经过同一个数字时，优先显示走得更慢的剑色。
+  function lightNumerals(face, now) {
+    const seconds = now.getSeconds();
+    if (seconds % 5) return;
+    const minutes = now.getMinutes();
+    const hits = new Map([[seconds / 5, 'second']]);
+    if (seconds === 0 && minutes % 5 === 0) hits.set(minutes / 5, 'minute');
+    if (seconds === 0 && minutes === 0) hits.set(now.getHours() % 12, 'hour');
+    const numerals = face.querySelectorAll('.dial-number');
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    for (const [index, hand] of hits) {
+      const numeral = numerals[index];
+      if (!numeral?.animate || !numeral.getAnimations) continue;
+      if (numeral.getAnimations().some(a => a.id === 'dial-light')) continue;
+      const glow = 'var(--' + hand + '-glow)';
+      const lit = {
+        opacity: 1,
+        color: '#fff',
+        stroke: 'color-mix(in srgb, ' + glow + ' 26%, #081932)',
+        textShadow: '0 0 3px #fff, 0 0 6px ' + glow + ', 0 0 12px ' + glow,
+        filter: 'drop-shadow(0 0 4px ' + glow + ')'
+      };
+      // 留出短暂的峰值让剑身穿过字面，结束后自动回到原有的柔焦样式。
+      numeral.animate(reduced ? [lit, lit] : [{ ...lit, offset: .12 }, { ...lit, offset: .42 }], {
+        id: 'dial-light', duration: reduced ? 1000 : 1500, delay: -now.getMilliseconds()
+      });
+    }
+  }
+
+  // 平滑走秒由 CSS 负责，只在下一个刻度唤醒；步进走秒沿用同一个计时器。
+  function tickSecond(smooth) {
     const hand = byId('dial-seconds');
     if (!hand || document.hidden) return;
     const now = new Date();
-    hand.style.setProperty('--second-angle', (now.getSeconds() * 6) + 'deg');
-    secondTimer = setTimeout(tickSecond, 1000 - now.getMilliseconds());
+    if (!smooth) hand.style.setProperty('--second-angle', (now.getSeconds() * 6) + 'deg');
+    lightNumerals(hand.ownerSVGElement, now);
+    const step = smooth ? 5000 : 1000;
+    secondTimer = setTimeout(() => tickSecond(smooth), step - now.getTime() % step);
   }
 
   function refresh() {
@@ -129,7 +160,7 @@
       // CSS 负责平滑走秒。首次显示、重新进入首页或从后台恢复时对齐系统时钟。
       const sweep = byId('dial-seconds')?.getAnimations?.()[0];
       if (sweep) sweep.currentTime = elapsed;
-      else tickSecond();
+      tickSecond(Boolean(sweep));
     }
     const clock = byId('scene-clock');
     if (clock) {
@@ -147,8 +178,7 @@
       }
       const quick = byId('theme-toggle');
       quick.setAttribute('aria-pressed', String(dark));
-      quick.title = dark ? '切换到水都日景' : '切换到王都夜景';
-      quick.querySelector('i').className = 'fa-solid ' + (dark ? 'fa-sun' : 'fa-moon');
+      quick.title = dark ? '切换到浅色模式 · 水都晴空' : '切换到深色模式 · 王都夜景';
     }
     clearTimeout(timer);
     timer = setTimeout(refresh, 60000 - Date.now() % 60000);
@@ -207,7 +237,10 @@
     });
     document.addEventListener('visibilitychange', refresh);
     window.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change', refresh);
-    document.addEventListener('blog:before-swap', () => expand(false));
+    document.addEventListener('blog:before-swap', () => {
+      clearTimeout(secondTimer);
+      expand(false);
+    });
     document.addEventListener('blog:after-swap', () => { refresh(); compact(); });
     refresh();
     compact();
