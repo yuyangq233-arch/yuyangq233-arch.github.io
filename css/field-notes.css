@@ -10,9 +10,6 @@
   background: var(--notes-base);
   color: #f4f8ff;
 }
-[data-landscape="day"] #home-posts-wrap { --notes-scene: var(--landscape-day); }
-[data-landscape="road"] #home-posts-wrap { --notes-scene: var(--landscape-road); }
-[data-landscape="night"] #home-posts-wrap { --notes-scene: var(--landscape-night); }
 #home-posts-wrap {
   isolation: isolate;
   display: block;
@@ -31,7 +28,7 @@
   height: min(920px, 100%);
   background:
     linear-gradient(#010c1bcb, transparent 40%, var(--notes-base)),
-    var(--notes-scene, none) center / cover;
+    var(--active-landscape, none) center / cover;
   opacity: .2;
   pointer-events: none;
 }

@@ -3,38 +3,66 @@
   'use strict';
   const root = document.documentElement;
   const images = document.currentScript.dataset;
-  const names = { day: '水都', road: '海岸公路', night: '王都', late: '王都 · 深夜' };
+  // 时段、界面配色和图片分开。手动预览使用该时段的代表时刻，表盘始终走当地时间。
+  const periods = [
+    { id: 'late',   start: 0,  preview: 1,    scene: 'late',  view: 'night' },
+    { id: 'dawn',   start: 6,  preview: 7,    scene: 'day',   view: 'day' },
+    { id: 'day',    start: 9,  preview: 10,   scene: 'day',   view: 'day' },
+    { id: 'noon',   start: 11, preview: 12.5, scene: 'day',   view: 'day' },
+    { id: 'road',   start: 14, preview: 15,   scene: 'road',  view: 'road' },
+    { id: 'sunset', start: 17, preview: 18,   scene: 'road',  view: 'sunset' },
+    { id: 'night',  start: 19, preview: 21,   scene: 'night', view: 'night' }
+  ];
+  const choices = new Map(periods.map(period => [period.id, period]));
+  // 额外风景只供手动选择，不改变自动切换的七个时段。
+  choices.set('valley', { id: 'valley', scene: 'day', view: 'valley', preview: 7 });
+  choices.set('falls', { id: 'falls', scene: 'day', view: 'falls', preview: 11 });
+  choices.set('viaduct', { id: 'viaduct', scene: 'road', view: 'viaduct', preview: 15 });
+  choices.set('cove', { id: 'cove', scene: 'day',   view: 'cove', preview: 10 });
+  choices.set('camp', { id: 'camp', scene: 'night', view: 'camp', preview: 21 });
+  const latestFirst = periods.slice().reverse();
+  const choiceOf = button => button?.dataset.sceneChoice || button?.dataset.landscapeChoice;
   const key = 'yq-scene';
   const byId = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, '0');
   let mode = 'auto';
-  let timer, pending;
+  let timer, secondTimer, pending;
 
   function readMode() {
     try {
       const saved = localStorage.getItem(key);
-      mode = Object.hasOwn(names, saved) ? saved : 'auto';
+      mode = choices.has(saved) ? saved : 'auto';
     } catch { /* 本地存储关闭时保留本次选择 */ }
   }
 
-  function sceneAt(hour) {
-    if (hour < 6) return 'late';
-    if (hour < 14) return 'day';
-    if (hour < 19) return 'road';
-    return 'night';
+  // 每分钟在两个光照采样点之间插值，清晨的暖光逐渐褪去，傍晚才加深暗角。
+  const light = [
+    // 时刻、亮度、暗角强度、暖光强度
+    [0,    .66,  1,    0],
+    [5,    .66,  1,    0],
+    [6,   1.01,  .37,  1],
+    [9,   1.05,  .20,  .10],
+    [11,  1.07,  .12,  0],
+    [12.5,1.09,  .08,  0],
+    [14,  1.04,  .14,  0],
+    [16,  1.025, .18,  .15],
+    [17,  1.01,  .28,  .55],
+    [18,  1.00,  .42,  .15],
+    [19,   .98,  1,    0],
+    [21,   .98,  1,    0],
+    [24,   .66,  1,    0]
+  ];
+  function illuminate(hour) {
+    const next = light.findIndex(([time]) => time > hour);
+    const a = light[next - 1], b = light[next];
+    const fraction = (hour - a[0]) / (b[0] - a[0]);
+    const value = i => (a[i] + fraction * (b[i] - a[i])).toFixed(3);
+    root.style.setProperty('--luma', value(1));
+    root.style.setProperty('--vignette', value(2));
+    root.style.setProperty('--warmth', value(3));
   }
 
-  // 日出后渐亮，傍晚与夜深时渐暗。手动选景时采用该场景的典型亮度。
-  function brightness(scene, hour) {
-    if (mode !== 'auto') return scene === 'late' ? .66 : 1;
-    if (scene === 'late') return .66 + .2 * Math.max(0, hour - 5);
-    if (scene === 'day') return .9 + .12 * Math.min(1, (hour - 6) / 2);
-    if (scene === 'road') return 1 - .15 * Math.max(0, hour - 17);
-    return .98 - .1 * Math.max(0, hour - 21);
-  }
-
-  function landscape(scene) {
-    const view = scene === 'late' ? 'night' : scene;
+  function landscape(view) {
     if (pending?.view === view) return;
     pending = null;
     if (root.dataset.landscape === view) return;
@@ -65,26 +93,57 @@
     photo.src = url;
   }
 
+  // 关闭动画时只在整秒更新剑尖位置，离开首页或切到后台即停止。
+  function tickSecond() {
+    const hand = byId('dial-seconds');
+    if (!hand || document.hidden) return;
+    const now = new Date();
+    hand.style.setProperty('--second-angle', (now.getSeconds() * 6) + 'deg');
+    secondTimer = setTimeout(tickSecond, 1000 - now.getMilliseconds());
+  }
+
   function refresh() {
     const now = new Date();
     const h = now.getHours(), m = now.getMinutes();
-    const scene = mode === 'auto' ? sceneAt(h) : mode;
+    const hour = h + m / 60;
+    const period = choices.get(mode) || latestFirst.find(p => hour >= p.start);
+    const { scene, view, id } = period;
     const dark = scene === 'night' || scene === 'late';
+    root.dataset.period = id;
     root.dataset.scene = scene;
     root.classList.toggle('dark-mode', dark);
-    root.style.setProperty('--luma', brightness(scene, h + m / 60).toFixed(3));
-    // 24 小时一圈，零点在顶部。手动切换场景不改变时刻。
+    illuminate(mode === 'auto' ? hour : period.preview);
+    // 主表盘是 12 小时制，右下角场景开关仍表示全天进度。
+    root.style.setProperty('--hour-angle', ((h % 12) * 30 + m / 2) + 'deg');
+    root.style.setProperty('--minute-angle', (m * 6) + 'deg');
+    const elapsed = now.getSeconds() * 1000 + now.getMilliseconds();
+    root.style.setProperty('--second-angle', (elapsed * .006) + 'deg');
     root.style.setProperty('--day-angle', (h * 15 + m / 4) + 'deg');
-    landscape(scene);
+    landscape(view);
+    const time = pad(h) + ':' + pad(m);
+    const dial = byId('dial-time');
+    clearTimeout(secondTimer);
+    if (dial) {
+      dial.textContent = dial.dateTime = time;
+      dial.setAttribute('aria-label', '本地时间 ' + time);
+      // CSS 负责平滑走秒。首次显示、重新进入首页或从后台恢复时对齐系统时钟。
+      const sweep = byId('dial-seconds')?.getAnimations?.()[0];
+      if (sweep) sweep.currentTime = elapsed;
+      else tickSecond();
+    }
     const clock = byId('scene-clock');
     if (clock) {
-      const time = pad(h) + ':' + pad(m);
       clock.textContent = clock.dateTime = time;
       byId('local-time').textContent = time;
-      byId('scene-name').textContent = names[scene];
-      byId('scene-toggle').title = names[scene] + ' ' + time + (mode === 'auto' ? ' · 自动' : ' · 手动');
-      for (const button of document.querySelectorAll('[data-scene-choice]')) {
-        button.setAttribute('aria-pressed', String(button.dataset.sceneChoice === mode));
+      for (const button of document.querySelectorAll('[data-scene-choice], [data-landscape-choice]')) {
+        const choice = choiceOf(button);
+        button.setAttribute('aria-pressed', String(choice === mode));
+        button.toggleAttribute('data-current', mode === 'auto' && choice === id);
+        if (choice === id) {
+          const name = button.firstChild.textContent;
+          byId('scene-name').textContent = name;
+          byId('scene-toggle').title = name + ' ' + time + (mode === 'auto' ? ' · 自动' : ' · 手动');
+        }
       }
       const quick = byId('theme-toggle');
       quick.setAttribute('aria-pressed', String(dark));
@@ -99,6 +158,11 @@
     const picker = byId('scene-picker');
     const panel = byId('scene-panel');
     const toggle = byId('scene-toggle');
+    periods.forEach(({ id, start }, index) => {
+      const end = periods[(index + 1) % periods.length].start;
+      panel.querySelector('[data-scene-choice="' + id + '"] span').textContent =
+        pad(start) + ':00 – ' + pad(end) + ':00';
+    });
     function expand(open) {
       panel.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
@@ -120,7 +184,8 @@
     toggle.addEventListener('click', () => expand(panel.hidden));
     panel.addEventListener('click', event => {
       const button = event.target.closest('button');
-      if (button?.dataset.sceneChoice) choose(button.dataset.sceneChoice);
+      const choice = choiceOf(button);
+      if (choice) choose(choice);
       if (button?.id === 'theme-toggle') choose(root.classList.contains('dark-mode') ? 'day' : 'night');
     });
     function outside(event) {
@@ -141,6 +206,7 @@
       if (event.key === key || event.key === null) { readMode(); refresh(); }
     });
     document.addEventListener('visibilitychange', refresh);
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change', refresh);
     document.addEventListener('blog:before-swap', () => expand(false));
     document.addEventListener('blog:after-swap', () => { refresh(); compact(); });
     refresh();

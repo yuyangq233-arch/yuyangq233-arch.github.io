@@ -22,7 +22,23 @@
   color-scheme: light;
 }
 
-:root[data-scene="road"] {
+:root[data-period="dawn"] {
+  --sky-tone: #ffedca;
+  --sky-rim: #ffebc4;
+  --sky-base: #314963;
+}
+:root[data-period="noon"] {
+  --sky-tone: #fcffff;
+  --sky-rim: #b6f4ff;
+  --sky-base: #134e71;
+}
+:root[data-period="road"] {
+  --sky-tone: #fff2cb;
+  --sky-rim: #d4f4fa;
+  --sky-base: #164866;
+  --canvas: #eff6f6;
+}
+:root[data-period="sunset"] {
   --sky-tone: #ffdda1;
   --sky-gold: #ffdc9b;
   --sky-base: #3c251c;

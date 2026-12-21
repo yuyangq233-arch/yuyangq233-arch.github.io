@@ -3,7 +3,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8" />
-    <script src="/js/journey.js?v=ab613007b618" data-day="/images/altissia-3600.webp" data-road="/images/coastal-road.webp?v=9b8dbdbbd01d" data-night="/images/crown-city.webp?v=a1e7cd8b1878" data-home></script>
+    <script src="/js/journey.js?v=d7849f4f8ce8" data-day="/images/altissia-3600.webp" data-road="/images/coastal-road-day.webp?v=b9c0c30f6d85" data-sunset="/images/coastal-road.webp?v=9b8dbdbbd01d" data-night="/images/crown-city.webp?v=a1e7cd8b1878" data-valley="/images/misty-valley.webp?v=1fbcd3d7ce8d" data-falls="/images/cascade-city.webp?v=e39d3d870c31" data-viaduct="/images/mountain-highway.webp?v=185f1053f84e" data-cove="/images/sunlit-cove.webp?v=eeb8e63fdbc0" data-camp="/images/starlit-camp.webp?v=ade052b7c575" data-home></script>
     <title>yuyangQ的博客</title>
     <meta name="author" content="yuyangQ" />
     <meta name="description" content="专注前端开发与用户体验，也在这里记录学习和生活。" />
@@ -48,14 +48,14 @@
 <link rel="stylesheet" href="/css/main.css" />
 
 <!-- hexo injector head_end start -->
-<link rel="stylesheet" href="/css/custom.css?v=1db02b281560">
+<link rel="stylesheet" href="/css/custom.css?v=36467c14e212">
 <link rel="stylesheet" href="/css/player.css?v=5af7c0218611">
 <link rel="stylesheet" href="/css/animals.css?v=8cd44397b8d0">
 <link rel="stylesheet" href="/css/profile.css?v=f66d9f9380ab">
 <link rel="stylesheet" href="/css/journal.css?v=e07aba43d1c4">
-<link rel="stylesheet" href="/css/journey.css?v=a81f8a660ef5">
-<link rel="stylesheet" href="/css/field-notes.css?v=e8211ec9acbe">
-<link rel="stylesheet" href="/css/loading.css?v=188ef5ce42af">
+<link rel="stylesheet" href="/css/journey.css?v=631d51110fb1">
+<link rel="stylesheet" href="/css/field-notes.css?v=3a43435a7544">
+<link rel="stylesheet" href="/css/loading.css?v=6f6dd79b448e">
 <!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"></head>
 <body>
     <div id="layout">
@@ -129,6 +129,11 @@
       <div class="passage-place place-day"><span lang="en">Altissia</span>正在前往水都</div>
       <div class="passage-place place-road"><span lang="en">Coastal Road</span>正在前往海岸公路</div>
       <div class="passage-place place-night"><span lang="en">Insomnia</span>正在前往王都</div>
+      <div class="passage-place place-valley"><span lang="en">Misty Valley</span>正在前往雾谷</div>
+      <div class="passage-place place-falls"><span lang="en">White Cascades</span>正在前往白城</div>
+      <div class="passage-place place-viaduct"><span lang="en">Mountain Highway</span>正在前往山海长路</div>
+      <div class="passage-place place-cove"><span lang="en">Sunlit Cove</span>正在前往晴日海湾</div>
+      <div class="passage-place place-camp"><span lang="en">Starlit Camp</span>正在前往星夜营地</div>
     
   </div>
 </div>
@@ -291,19 +296,156 @@
   <div id="home-background" ref="homeBackground" data-images="/images/altissia-3600.webp" aria-hidden="true">
     <div class="scene-layer scene-day"></div>
     <div class="scene-layer scene-road"></div>
+    <div class="scene-layer scene-sunset"></div>
     <div class="scene-layer scene-night"></div>
+    <div class="scene-layer scene-valley"></div>
+    <div class="scene-layer scene-falls"></div>
+    <div class="scene-layer scene-viaduct"></div>
+    <div class="scene-layer scene-cove"></div>
+    <div class="scene-layer scene-camp"></div>
   </div>
   <div id="home-info">
     <svg viewBox="0 0 300 300" aria-hidden="true" class="yq-dial" fill="none" stroke="currentColor">
-      <circle cx="150" cy="150" r="143" opacity=".5" stroke-width=".7"/>
-      <circle cx="150" cy="150" r="140" stroke-dasharray="1 6.33038" stroke-width="3.4" opacity=".65"/>
-      <circle cx="150" cy="150" r="140" stroke-dasharray="1 35.6519" stroke-width="6"/>
-      <circle cx="150" cy="150" r="134" opacity=".9" stroke-width=".85"/>
-      <circle cx="150" cy="150" r="129.5" stroke-width=".55" opacity=".52"/>
-      <path d="M32 62 A148 148 0 0 1 110 8 M190 8 A148 148 0 0 1 268 62 M268 238 A148 148 0 0 1 190 292 M110 292 A148 148 0 0 1 32 238" stroke-width="1.2"/>
-      <path d="M150 -4l5 12 -5 19 -5 -19z M150 304l5 -12 -5 -19 -5 19z M-3 150l12 -4 14 4 -14 4z M303 150l-12 -4 -14 4 14 4z" stroke-width=".8" fill="currentColor"/>
-      <path d="M-49 150h45m308 0h45M-17 150l-4 -3 -4 3 4 3z M317 150l4 -3 4 3 -4 3z" opacity=".8"/>
-      <g class="yq-hand"><circle cx="150" cy="7" r="7" fill="currentColor" opacity=".28"/><circle cx="150" cy="7" r="3.5" fill="currentColor" stroke-width="1.2"/></g>
+      <defs>
+        <linearGradient id="hour-crystal">
+          <stop stop-color="#ffac53"/><stop offset=".47" stop-color="#fffad3"/>
+          <stop offset=".51" stop-color="#aa521f"/><stop offset=".85" stop-color="#ffbb4c"/>
+          <stop offset="1" stop-color="#fffddb"/>
+        </linearGradient>
+        <linearGradient id="minute-crystal">
+          <stop stop-color="#54dfff"/><stop offset=".48" stop-color="#fcffff"/>
+          <stop offset=".52" stop-color="#2158aa"/><stop offset="1" stop-color="#9ffbff"/>
+        </linearGradient>
+        <linearGradient id="second-crystal">
+          <stop stop-color="#9565fa"/><stop offset=".5" stop-color="#e1c6ff"/>
+          <stop offset="1" stop-color="#fff"/>
+        </linearGradient>
+        <!-- 剑尖在雾面下渐隐，切口以上的刃面保持清晰。坐标以每把剑的尖端为原点。 -->
+        <linearGradient id="blade-depth" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-17">
+          <stop stop-color="white" stop-opacity="0"/>
+          <stop offset=".90" stop-color="white" stop-opacity=".32"/>
+          <stop offset="1" stop-color="white"/>
+        </linearGradient>
+        <mask id="blade-recess" maskUnits="userSpaceOnUse" x="-36" y="-150" width="72" height="152">
+          <rect x="-36" y="-150" width="72" height="152" fill="url(#blade-depth)" stroke="none"/>
+        </mask>
+        <g id="blade-entry" stroke="none">
+          <path d="M-13-17Q0-13 13-17Q0-19-13-17Z" fill="#041428" opacity=".86"/>
+          <path d="M-15-17L-3-17.8 0-20 3-17.8 15-17 2-16 0-14-2-16Z" fill="currentColor"/>
+          <path d="M-9-19l-3-4 4 2zM9-20l2-1-1 3z" fill="currentColor" opacity=".84"/>
+        </g>
+      </defs>
+
+      <!-- 剑尖距表心 140 / 126 / 133；延长刃身，保持护手和剑柄的比例。 -->
+      <g class="dial-pointer dial-hour">
+        <g transform="translate(150 10) rotate(6)">
+          <g mask="url(#blade-recess)">
+            <path d="M0 0L-7-33 -6-48 -8-53 -6-57 -8-62 -6-66 -8-74 0-83 8-74 6-66 8-62 6-57 8-53 6-48 7-33Z" fill="url(#hour-crystal)"/>
+            <path d="M0-15L-3-42 0-66 3-42Z" fill="#8d451e" stroke="#ffedab"/>
+            <path d="M0-19V-76M-6-48l6-7 6 7M-6-57l6-7 6 7M-6-66l6-7 6 7" stroke="#fff9d5"/>
+            <path d="M-10-46l-3-15 4-6zM10-46l3-15-4-6z" fill="#ffc268" stroke-width=".55"/>
+          </g>
+          <path d="M-2-83h4v-17h-4zM-2-89l4-3-4-3 4-3" fill="#512723"/>
+          <path d="M-16-69L-6-75 0-73 6-75 16-69 12-78 5-81 0-86-5-81-12-78Z" fill="#592517"/>
+          <path d="M-16-69L-10-77-5-78 0-82 5-78 10-77 16-69" stroke="#ffda76" stroke-width="1.55"/>
+          <path d="M-9-78l-3-7 7 5zM9-78l3-7-7 5z" fill="#ffb54c"/>
+          <path d="M0-70l5-8-5-8-5 8zM0-98l3-4-3-5-3 5z" fill="url(#hour-crystal)"/>
+          <path d="M0-74l2-4-2-4-2 4z" fill="#913c17" stroke="#fff4bc"/>
+          <use href="#blade-entry"/>
+        </g>
+      </g>
+      <g class="dial-pointer dial-minute">
+        <g transform="translate(150 24)">
+          <g mask="url(#blade-recess)">
+            <path d="M0 0L-4-40 -4.5-83 -3-96 -7-109 0-117 7-109 3-96 4.5-83 4-40Z" fill="url(#minute-crystal)"/>
+            <path d="M0-14V-111M-4-64L0-81 4-64M-4-86L0-98 4-86" stroke="#f8ffff"/>
+            <path d="M-6-67l-4-22 4-13zM6-67l4-22-4-13z" fill="#82dfff" stroke-width=".6"/>
+            <path d="M-12-92l-2-7 3 3zM11-86l2-5 1 4z" fill="#e4ffff" stroke="none"/>
+          </g>
+          <path d="M-2-116h4v-20h-4zM-2-121l4-3-4-3 4-3-4-3" fill="#123567"/>
+          <path d="M0-108l8-3 11 11-5-14-8-2 5-6-8 3-3-5-3 5-8-3 5 6-8 2-5 14 11-11Z" fill="#153775"/>
+          <path d="M-19-100l9-13 10 2 10-2 9 13M-10-113l-6-6M10-113l6-6" stroke="#aef6ff" stroke-width="1.5"/>
+          <path d="M0-101l5-11-5-10-5 10zM0-133l3-4-3-5-3 5Z" fill="url(#minute-crystal)"/>
+          <use href="#blade-entry" transform="scale(.84 1)"/>
+        </g>
+      </g>
+      <g id="dial-seconds" class="dial-pointer dial-second">
+        <g transform="translate(150 17) rotate(-9)">
+          <g mask="url(#blade-recess)">
+            <path d="M0 0Q-6-33-4-94L1-92Q-2-45 1-9Z" fill="url(#second-crystal)"/>
+            <path d="M0-10Q-4-48-1.5-92" stroke="#fffbff"/>
+            <path d="M-7-61l-3-17 3 5zM-8-83l-4-7 4 3z" fill="#ddbcff" stroke="none"/>
+          </g>
+          <path d="M-3-94l1-22 3 .3-1 22zM-3-99l4-3-4-3 4-3-3-3 3-2" fill="#44256e"/>
+          <path d="M-12-90l10-3 11 2-4-6-13-1zM0-114l3-4-2-5-4 5Z" fill="url(#second-crystal)"/>
+          <path d="M-2-87l3-7-3-6-3 6Z" fill="#7137d9"/>
+          <path d="M-8-98l-8-10 7 5z" fill="#efdbff" stroke="none"/>
+          <use href="#blade-entry" transform="translate(-1 0) scale(.64 1)"/>
+        </g>
+      </g>
+
+      <!-- 数字最后绘制，剑身经过整点时留在字后。 -->
+      
+        <text x="150.00"
+              y="-38.00"
+              class="dial-number cardinal"
+              text-anchor="middle" dy=".34em" fill="currentColor">XII</text>
+      
+        <text x="244.00"
+              y="-12.81"
+              class="dial-number"
+              text-anchor="middle" dy=".34em" fill="currentColor">I</text>
+      
+        <text x="312.81"
+              y="56.00"
+              class="dial-number"
+              text-anchor="middle" dy=".34em" fill="currentColor">II</text>
+      
+        <text x="338.00"
+              y="150.00"
+              class="dial-number cardinal"
+              text-anchor="middle" dy=".34em" fill="currentColor">III</text>
+      
+        <text x="312.81"
+              y="244.00"
+              class="dial-number"
+              text-anchor="middle" dy=".34em" fill="currentColor">IV</text>
+      
+        <text x="244.00"
+              y="312.81"
+              class="dial-number"
+              text-anchor="middle" dy=".34em" fill="currentColor">V</text>
+      
+        <text x="150.00"
+              y="338.00"
+              class="dial-number cardinal"
+              text-anchor="middle" dy=".34em" fill="currentColor">VI</text>
+      
+        <text x="56.00"
+              y="312.81"
+              class="dial-number"
+              text-anchor="middle" dy=".34em" fill="currentColor">VII</text>
+      
+        <text x="-12.81"
+              y="244.00"
+              class="dial-number"
+              text-anchor="middle" dy=".34em" fill="currentColor">VIII</text>
+      
+        <text x="-38.00"
+              y="150.00"
+              class="dial-number cardinal"
+              text-anchor="middle" dy=".34em" fill="currentColor">IX</text>
+      
+        <text x="-12.81"
+              y="56.00"
+              class="dial-number"
+              text-anchor="middle" dy=".34em" fill="currentColor">X</text>
+      
+        <text x="56.00"
+              y="-12.81"
+              class="dial-number"
+              text-anchor="middle" dy=".34em" fill="currentColor">XI</text>
+      
     </svg>
     <span class="yq-crest">
       <svg viewBox="0 0 88 38" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
@@ -315,8 +457,12 @@
     <h1 class="yq-name">yuyangQ的博客</h1>
     <span class="yq-rule"></span>
     <span class="yq-motto">写代码，也记下沿途风景</span>
-    <span class="yq-stars" aria-hidden="true">✧　✦　✧</span>
-    <a class="dial-link" href="#home-posts-wrap" aria-label="yuyangQ的博客，浏览文章"></a>
+    <div class="dial-readout">
+      <span aria-hidden="true">✧</span>
+      <time id="dial-time" aria-label="本地时间"></time>
+      <span aria-hidden="true">✧</span>
+    </div>
+    <a class="dial-link" href="#home-posts-wrap" aria-label="yuyangQ的博客，浏览文章" aria-describedby="dial-time"></a>
   </div>
   <a class="yq-scroll" href="#home-posts-wrap">浏览文章
     <svg width="17" height="12" viewBox="0 0 18 12" aria-hidden="true">
@@ -505,10 +651,20 @@
       </button>
     </header>
     <button type="button" data-scene-choice="auto">跟随本地时间<span id="local-time"></span></button>
-    <button type="button" data-scene-choice="day">水都清晨<span>06:00 – 14:00</span></button>
-    <button type="button" data-scene-choice="road">午后公路<span>14:00 – 19:00</span></button>
-    <button type="button" data-scene-choice="night">王都夜景<span>19:00 – 00:00</span></button>
-    <button type="button" data-scene-choice="late">深夜静读<span>00:00 – 06:00</span></button>
+    <button type="button" data-scene-choice="dawn">水都晨光<span></span></button>
+    <button type="button" data-scene-choice="day">水都晴空<span></span></button>
+    <button type="button" data-scene-choice="noon">水都正午<span></span></button>
+    <button type="button" data-scene-choice="road">午后公路<span></span></button>
+    <button type="button" data-scene-choice="sunset">落日公路<span></span></button>
+    <button type="button" data-scene-choice="night">王都夜景<span></span></button>
+    <button type="button" data-scene-choice="late">深夜静读<span></span></button>
+    <div class="scene-extras" role="group" aria-label="手动选景">
+      <button type="button" data-landscape-choice="valley">雾谷初阳</button>
+      <button type="button" data-landscape-choice="falls">白城飞瀑</button>
+      <button type="button" data-landscape-choice="viaduct">山海长路</button>
+      <button type="button" data-landscape-choice="cove">晴日海湾</button>
+      <button type="button" data-landscape-choice="camp">星夜营地</button>
+    </div>
   </section>
 </div>
 

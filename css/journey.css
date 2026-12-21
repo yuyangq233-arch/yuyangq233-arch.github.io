@@ -19,18 +19,33 @@
   background-image: none !important; /* ParticleX 会在挂载时写入默认背景。 */
   background-color: #071230;
 }
-.scene-layer, #home-background::after {
+.scene-layer, #home-background::before, #home-background::after {
   position: absolute;
   inset: 0;
 }
 .scene-layer {
   background: center / cover no-repeat;
   opacity: 0;
-  filter: brightness(var(--luma, 1));
+  /* 先抬起阴影，再少量提亮，保留白云和瀑布里的细节。 */
+  filter: contrast(var(--contrast, 1)) brightness(var(--luma, 1)) saturate(var(--chroma, 1));
   transition: opacity .85s ease, filter .95s ease;
 }
-.scene-day { background-image: var(--landscape-day, none); background-position: 48% 22%; }
-.scene-road { background-image: var(--landscape-road, none); background-position: 82% 54%; }
+.scene-day {
+  --contrast: .92;
+  --chroma: 1.14;
+  background-image: var(--landscape-day, none);
+  background-position: 48% 22%;
+}
+[data-period="dawn"] .scene-day { --chroma: 1.03; }
+[data-period="noon"] .scene-day { --chroma: 1.23; }
+.scene-road, .scene-sunset { background-position: 82% 54%; }
+.scene-road { --contrast: .95; background-image: var(--landscape-road, none); }
+.scene-sunset { background-image: var(--landscape-sunset, none); }
+.scene-valley { background-image: var(--landscape-valley, none); }
+.scene-falls { background-image: var(--landscape-falls, none); --contrast: .95; }
+.scene-viaduct { background-image: var(--landscape-viaduct, none); }
+.scene-cove { background-image: var(--landscape-cove, none); }
+.scene-camp { background-image: var(--landscape-camp, none); }
 .scene-night {
   background-image: var(--landscape-night, none);
   background-position: 50% 0;
@@ -40,17 +55,58 @@
 }
 [data-landscape="day"] .scene-day,
 [data-landscape="road"] .scene-road,
+[data-landscape="sunset"] .scene-sunset,
+[data-landscape="valley"] .scene-valley,
+[data-landscape="falls"] .scene-falls,
+[data-landscape="viaduct"] .scene-viaduct,
+[data-landscape="cove"] .scene-cove,
+[data-landscape="camp"] .scene-camp,
 [data-landscape="night"] .scene-night { opacity: 1; }
+[data-landscape="day"] { --active-landscape: var(--landscape-day); }
+[data-landscape="road"] { --active-landscape: var(--landscape-road); }
+[data-landscape="sunset"] { --active-landscape: var(--landscape-sunset); }
+[data-landscape="night"] { --active-landscape: var(--landscape-night); }
+[data-landscape="valley"] { --active-landscape: var(--landscape-valley); }
+[data-landscape="falls"] { --active-landscape: var(--landscape-falls); }
+[data-landscape="viaduct"] { --active-landscape: var(--landscape-viaduct); }
+[data-landscape="cove"] { --active-landscape: var(--landscape-cove); }
+[data-landscape="camp"] { --active-landscape: var(--landscape-camp); }
+/* 暖光从左上方掠过水面，底部仅给白字保留一条窄渐变。 */
+#home-background::before {
+  content: "";
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 72% 66% at 12% 22%, #fff3bf99, #ffb36040 48%, transparent 90%),
+    linear-gradient(155deg, #ffbe8a42, transparent 80%);
+  opacity: var(--warmth, 0);
+  transition: opacity .95s ease;
+}
 #home-background::after {
   content: "";
+  z-index: 2;
+  opacity: var(--vignette, 1);
+  transition: opacity .95s ease;
   background:
     linear-gradient(180deg, #020d2296, transparent 25%, transparent 63%, #020c1ab0 92%, #010c1bd9),
     radial-gradient(ellipse at center, transparent 38%, #02102536 104%);
 }
+#home-head::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: min(126px, 23vh);
+  background: linear-gradient(transparent, #02142a9e);
+  opacity: calc(1 - var(--vignette, 1));
+  transition: opacity .95s ease;
+  pointer-events: none;
+}
 
-/* 银色表盘一圈 24 个大刻度，指示当前分钟的光点与右下角同步。 */
+/* 三把剑从外侧穿过罗马刻度，剑尖没入雾面。 */
 #home-head #home-info {
-  --dial: min(60vw, clamp(246px, 24vw, 360px), 49vh);
+  /* 最外侧剑柄距中心 268 个 SVG 单位，左右预留悬停放大的空间。 */
+  --dial-clearance: 200px;
+  --dial: min(52vw, clamp(225px, 22vw, 348px), 43vh, max(110px, (100vh - var(--dial-clearance)) * .53));
   width: var(--dial);
   height: var(--dial);
   display: flex;
@@ -64,29 +120,31 @@
   text-shadow: 0 1px 4px #031127b8, 0 2px 10px #031127;
   transition: transform .4s ease;
 }
-/* 只虚化盘后的景色，磨砂层在刻度内侧逐渐隐去。 */
+/* 标题背后的雾面渐隐到风景里，数字之间不留轮廓。 */
 #home-info::before {
   content: "";
   position: absolute;
-  inset: 1.5%;
+  inset: -24%;
   border-radius: inherit;
   z-index: -1;
-  background: color-mix(in srgb, var(--sky-base) 72%, transparent);
-  mask-image: radial-gradient(circle closest-side, #000 73%, #000c 86%, transparent);
+  background: color-mix(in srgb, var(--sky-base) 60%, transparent);
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, #000b 74%, transparent);
+  mask-image: radial-gradient(closest-side, #000 45%, #000b 74%, transparent);
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   #home-info::before {
-    --frost: blur(clamp(9px, var(--dial) * .045, 16px));
+    --frost: blur(clamp(8px, var(--dial) * .048, 16px)) saturate(1.08);
     -webkit-backdrop-filter: var(--frost);
     backdrop-filter: var(--frost);
     background: radial-gradient(circle closest-side,
-      color-mix(in srgb, var(--sky-base) 55%, transparent),
-      color-mix(in srgb, var(--sky-base) 42%, transparent) 72%,
-      color-mix(in srgb, var(--sky-rim) 12%, transparent));
+      color-mix(in srgb, var(--sky-base) 54%, transparent) 15%,
+      color-mix(in srgb, var(--sky-base) 40%, transparent) 57%,
+      color-mix(in srgb, var(--sky-base) 29%, transparent) 80%,
+      transparent);
   }
 }
 #home-head #home-info:is(:hover, :focus-within) { transform: scale(1.035); }
-#home-info .dial-link { position: absolute; inset: 0; border-radius: inherit; }
+#home-info .dial-link { position: absolute; inset: -18%; border-radius: inherit; }
 #home-head :focus-visible { outline-color: var(--sky-gold); }
 .yq-dial {
   width: 100%;
@@ -94,13 +152,56 @@
   overflow: visible;
   position: absolute;
   inset: 0;
-  color: color-mix(in srgb, var(--sky-rim) 78%, transparent);
-  filter: drop-shadow(0 0 4px #020817cc);
+  pointer-events: none;
+  color: color-mix(in srgb, var(--sky-rim) 82%, white);
+  filter: drop-shadow(0 1px 2px #021326ad);
 }
-[data-scene="late"] .yq-dial { opacity: .75; }
+[data-scene="late"] .yq-dial { opacity: .88; }
 [data-scene="late"] #home-head { color: #e3ebf5; }
-.yq-hand, .yq-hour {
+.dial-number {
+  color: #f8fbff;
+  font: 500 18px "Times New Roman", "Songti SC", serif;
+  letter-spacing: .035em;
+  paint-order: stroke fill;
+  stroke: #081932da;
+  stroke-width: 2.7;
+  stroke-linejoin: round;
+  text-shadow: 0 1px 2px #031632, 0 0 4px #07162f80;
+}
+.dial-number.cardinal { color: #ffe4a9; font-size: 21px; }
+.dial-pointer, .yq-hour {
+  transform-box: view-box;
   transform-origin: center;
+}
+.dial-pointer {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: .85;
+  filter: drop-shadow(0 1px 1px #071729) drop-shadow(0 0 3px var(--blade-glow));
+}
+.dial-hour {
+  transform: rotate(var(--hour-angle, 0deg));
+  --blade-glow: #ffb94c;
+  color: #fff1bf;
+}
+.dial-minute {
+  transform: rotate(var(--minute-angle, 0deg));
+  --blade-glow: #43bbff;
+  color: #dcfbff;
+}
+.dial-second {
+  transform: rotate(var(--second-angle, 0deg));
+  --blade-glow: #b275ff;
+  color: #fcf1ff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dial-second { animation: dial-sweep 60s linear infinite; }
+  @keyframes dial-sweep {
+    from { transform: rotate(0turn); }
+    to { transform: rotate(1turn); }
+  }
+}
+.yq-hour {
   transform: rotate(var(--day-angle, 0deg));
   color: var(--sky-gold);
   filter: drop-shadow(0 0 3px currentColor);
@@ -108,7 +209,7 @@
 .yq-crest { width: 27%; color: var(--sky-tone); }
 .yq-crest svg { display: block; width: 100%; }
 #home-info .yq-name {
-  font: 2.16em/1.45 Georgia, "Times New Roman", "Songti SC", SimSun, serif;
+  font: 2.1em/1.35 Georgia, "Times New Roman", "Songti SC", SimSun, serif;
   letter-spacing: .012em;
   white-space: nowrap;
   color: inherit;
@@ -133,7 +234,22 @@
   box-shadow: 0 0 7px currentColor;
 }
 .yq-motto { font: 400 max(11px, 1.03em)/1.35 "Songti SC", SimSun, serif; letter-spacing: .1em; }
-.yq-stars { color: var(--sky-tone); font-size: 1em; margin: .85em auto 0; line-height: 1.1; }
+.dial-readout {
+  display: flex;
+  align-items: center;
+  gap: .72em;
+  margin-top: .72em;
+  color: var(--sky-gold);
+  line-height: 1;
+}
+.dial-readout span { font-size: .86em; }
+#dial-time {
+  color: #fff;
+  font: 500 max(13px, 1.22em)/1.15 Georgia, "Times New Roman", serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: .12em;
+  text-indent: .12em;
+}
 .yq-scroll {
   display: grid;
   position: absolute;
@@ -217,6 +333,7 @@ body:has(#home-head):not(.past-hero) .scene-readout { display: block; }
   max-height: calc(100vh - 176px);
   max-height: calc(100dvh - 176px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 8px 14px 14px;
   background: linear-gradient(140deg, color-mix(in srgb, var(--sky-base) 96%, transparent), #081427f5);
   border: 1px solid color-mix(in srgb, var(--sky-rim) 60%, transparent);
@@ -244,13 +361,53 @@ body:has(#home-head):not(.past-hero) .scene-readout { display: block; }
 #scene-panel [data-scene-choice] span { margin-left: auto; font-size: 12px; font-variant-numeric: tabular-nums; }
 #scene-panel [data-scene-choice][aria-pressed="true"] { background: #ffe4af15; color: var(--sky-gold); }
 #scene-panel [data-scene-choice][aria-pressed="true"]::before { content: "◆"; }
+#scene-panel [data-current]::before { content: "✦"; color: var(--sky-gold); }
+#scene-panel button:focus-visible { outline-color: var(--sky-gold); outline-offset: -2px; }
 #scene-panel button:hover { background: #d8f1ff1c; }
+.scene-extras {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff30;
+}
+#scene-panel button[data-landscape-choice] {
+  grid-column: span 2;
+  height: 60px;
+  align-items: end;
+  justify-content: center;
+  padding-bottom: 6px;
+  font-size: 13px;
+  letter-spacing: .06em;
+  text-shadow: 0 1px 3px #001025;
+  background: linear-gradient(transparent 20%, #020f27e6), var(--preview) center / cover;
+  box-shadow: inset 0 0 0 1px #ffffff40;
+}
+#scene-panel button[data-landscape-choice]:nth-last-child(-n+2) { grid-column: span 3; }
+[data-landscape-choice="valley"] { --preview: url("../images/misty-valley-preview.webp"); }
+[data-landscape-choice="falls"] { --preview: url("../images/cascade-city-preview.webp"); }
+[data-landscape-choice="viaduct"] { --preview: url("../images/mountain-highway-preview.webp"); }
+[data-landscape-choice="cove"] { --preview: url("../images/sunlit-cove-preview.webp"); }
+[data-landscape-choice="camp"] { --preview: url("../images/starlit-camp-preview.webp"); }
+#scene-panel [data-landscape-choice]:is(:hover, [aria-pressed="true"]) {
+  box-shadow: inset 0 0 0 2px var(--sky-gold);
+  color: var(--sky-gold);
+}
 #scene-picker:has([aria-expanded="true"]) ~ .back-to-top { visibility: hidden; }
 
 @media (orientation: portrait) {
-  .scene-road { background-position: 91.5% 50%; }
+  .scene-road, .scene-sunset { background-position: 91.5% 50%; }
   .scene-night { background-position: 91% 0; }
+  .scene-valley { background-position: 11% 50%; }
+  .scene-falls { background-position: 10% 50%; }
+  .scene-viaduct { background-position: 94% 50%; }
+  .scene-cove { background-position: 87% 50%; }
+  .scene-camp { background-position: 94% 50%; }
   .scene-day { background-position: 48% 16%; }
+}
+@media (max-width: 900px) {
+  #home-head #home-info { --dial-clearance: 140px; }
 }
 @media (max-width: 700px) {
   body:has(#home-head):not(.past-hero) #scene-picker { right: max(5.5vw, env(safe-area-inset-right)); }
@@ -263,10 +420,23 @@ body:has(#home-head):not(.past-hero) .scene-readout { display: block; }
 @media (max-width: 365px) {
   body:has(#home-head):not(.past-hero) .yq-clockface { display: none; }
 }
-@media (max-height: 450px) {
-  #home-head #home-info { --dial: min(55vw, 49vh); }
-  .yq-motto { letter-spacing: 0; }
+@media (max-width: 410px), (max-height: 520px) {
+  .dial-number { letter-spacing: 0; }
+  .yq-rule { margin-block: .65em; }
+  .yq-motto { letter-spacing: 0; font-size: max(10px, 1.03em); }
+  .dial-readout { margin-top: .5em; }
+  #dial-time { font-size: max(12px, 1.22em); }
+}
+@media (max-height: 520px) {
   .yq-scroll { bottom: calc(8px + env(safe-area-inset-bottom)); }
   body:has(#home-head):not(.past-hero) #scene-picker { bottom: calc(8px + env(safe-area-inset-bottom)); }
+}
+@media (max-height: 456px), (min-width: 901px) and (max-height: 516px), (max-width: 319px) {
+  .yq-crest { display: none; }
+  #home-info .yq-name { font-size: 1.8em; line-height: 1.2; }
+  .yq-rule { margin-block: .38em; }
+  .yq-motto { width: 57%; text-align: center; text-wrap: balance; line-height: 1.15; }
+  .dial-readout span { display: none; }
+  #dial-time { font-size: clamp(10px, 1.7em, 12px); letter-spacing: .07em; }
 }
 @media print { #scene-picker, #home-head { display: none; } }

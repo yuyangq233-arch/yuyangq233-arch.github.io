@@ -3,7 +3,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8" />
-    <script src="/js/journey.js?v=ab613007b618" data-day="/images/altissia-3600.webp" data-road="/images/coastal-road.webp?v=9b8dbdbbd01d" data-night="/images/crown-city.webp?v=a1e7cd8b1878"></script>
+    <script src="/js/journey.js?v=d7849f4f8ce8" data-day="/images/altissia-3600.webp" data-road="/images/coastal-road-day.webp?v=b9c0c30f6d85" data-sunset="/images/coastal-road.webp?v=9b8dbdbbd01d" data-night="/images/crown-city.webp?v=a1e7cd8b1878" data-valley="/images/misty-valley.webp?v=1fbcd3d7ce8d" data-falls="/images/cascade-city.webp?v=e39d3d870c31" data-viaduct="/images/mountain-highway.webp?v=185f1053f84e" data-cove="/images/sunlit-cove.webp?v=eeb8e63fdbc0" data-camp="/images/starlit-camp.webp?v=ade052b7c575"></script>
     <title>分类 · 博客公告 | yuyangQ的博客</title>
     <meta name="author" content="yuyangQ" />
     <meta name="description" content="专注前端开发与用户体验，也在这里记录学习和生活。" />
@@ -46,14 +46,14 @@
 <link rel="stylesheet" href="/css/main.css" />
 
 <!-- hexo injector head_end start -->
-<link rel="stylesheet" href="/css/custom.css?v=1db02b281560">
+<link rel="stylesheet" href="/css/custom.css?v=36467c14e212">
 <link rel="stylesheet" href="/css/player.css?v=5af7c0218611">
 <link rel="stylesheet" href="/css/animals.css?v=8cd44397b8d0">
 <link rel="stylesheet" href="/css/profile.css?v=f66d9f9380ab">
 <link rel="stylesheet" href="/css/journal.css?v=e07aba43d1c4">
-<link rel="stylesheet" href="/css/journey.css?v=a81f8a660ef5">
-<link rel="stylesheet" href="/css/field-notes.css?v=e8211ec9acbe">
-<link rel="stylesheet" href="/css/loading.css?v=188ef5ce42af">
+<link rel="stylesheet" href="/css/journey.css?v=631d51110fb1">
+<link rel="stylesheet" href="/css/field-notes.css?v=3a43435a7544">
+<link rel="stylesheet" href="/css/loading.css?v=6f6dd79b448e">
 <!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"></head>
 <body>
     <div id="layout">
@@ -405,10 +405,20 @@
       </button>
     </header>
     <button type="button" data-scene-choice="auto">跟随本地时间<span id="local-time"></span></button>
-    <button type="button" data-scene-choice="day">水都清晨<span>06:00 – 14:00</span></button>
-    <button type="button" data-scene-choice="road">午后公路<span>14:00 – 19:00</span></button>
-    <button type="button" data-scene-choice="night">王都夜景<span>19:00 – 00:00</span></button>
-    <button type="button" data-scene-choice="late">深夜静读<span>00:00 – 06:00</span></button>
+    <button type="button" data-scene-choice="dawn">水都晨光<span></span></button>
+    <button type="button" data-scene-choice="day">水都晴空<span></span></button>
+    <button type="button" data-scene-choice="noon">水都正午<span></span></button>
+    <button type="button" data-scene-choice="road">午后公路<span></span></button>
+    <button type="button" data-scene-choice="sunset">落日公路<span></span></button>
+    <button type="button" data-scene-choice="night">王都夜景<span></span></button>
+    <button type="button" data-scene-choice="late">深夜静读<span></span></button>
+    <div class="scene-extras" role="group" aria-label="手动选景">
+      <button type="button" data-landscape-choice="valley">雾谷初阳</button>
+      <button type="button" data-landscape-choice="falls">白城飞瀑</button>
+      <button type="button" data-landscape-choice="viaduct">山海长路</button>
+      <button type="button" data-landscape-choice="cove">晴日海湾</button>
+      <button type="button" data-landscape-choice="camp">星夜营地</button>
+    </div>
   </section>
 </div>
 
