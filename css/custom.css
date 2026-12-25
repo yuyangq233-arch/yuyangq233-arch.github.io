@@ -571,7 +571,7 @@ body, .article { transition: color .25s, background-color .25s; }
 /* 18. 回到顶部按钮 */
 .back-to-top {
   position: fixed;
-  bottom: 78px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
   z-index: 1000;
   visibility: hidden;
   right: 20px;
@@ -671,7 +671,6 @@ body, .article { transition: color .25s, background-color .25s; }
   .article .content pre { font-size: .85em; }
   #footer { margin-top: 72px; padding-bottom: 70px; }
   .back-to-top { right: 10px; width: 40px; height: 40px; }
-  .back-to-top { bottom: 68px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -683,6 +682,6 @@ body, .article { transition: color .25s, background-color .25s; }
   }
 }
 @media print {
-  #menu, #theme-toggle, .reading-progress, .back-to-top, .share-buttons { display: none !important; }
+  #menu, .reading-progress, .back-to-top, .share-buttons { display: none !important; }
   body, .article { color: #000; background: white; box-shadow: none; }
 }

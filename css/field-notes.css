@@ -127,8 +127,8 @@
   object-fit: cover;
   transition: transform .65s ease;
 }
-.entry-cover [data-cover="coastal-dusk"] { object-position: 72% center; }
-.entry-cover [data-cover="waterfall-city"] { object-position: 48% center; }
+.entry-cover [data-cover="highway"] { object-position: 38% center; }
+.entry-cover [data-cover="embers"] { object-position: 64% center; }
 .entry-cover::after {
   content: "";
   position: absolute;
@@ -226,7 +226,7 @@
   width: 100%;
   height: 134px;
   object-fit: cover;
-  object-position: 50% 42%;
+  object-position: 50% 76%;
   mask-image: linear-gradient(#000 54%, transparent);
 }
 .traveler-id { margin: -56px 20px 0; }

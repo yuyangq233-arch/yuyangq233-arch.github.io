@@ -44,7 +44,7 @@
 /* 首页首屏和时钟、浏览文章共用一条基线，其余页面只保留唱片。 */
 body:has(#home-head):not(.past-hero) #music-player {
   --music-left: max(4.5vw, env(safe-area-inset-left));
-  --music-bottom: calc(clamp(15px, 2.4vw, 27px) + env(safe-area-inset-bottom));
+  --music-bottom: var(--hero-bottom);
 }
 #music-player #music-toggle {
   display: flex;

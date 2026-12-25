@@ -61,7 +61,7 @@
   background-image: var(--active-landscape);
 }
 [data-landscape]:not([data-landscape="day"]) .profile-art { display: none; }
-[data-landscape="night"] .profile-landscape { background-position: 90% 20%; }
+[data-landscape="night"] .profile-landscape { background-position: 58% center; }
 .profile-cover::before {
   /* 在姓名和介绍背后保留纸色，右侧再逐渐显出风景。 */
   --safe-edge: calc(var(--gutter) + var(--orbit-size) + var(--bio-gap) + max(230px, var(--bio-width)));

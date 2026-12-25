@@ -101,11 +101,9 @@
 .passage-place::after { transform: scaleX(-1); }
 .passage-home .passage-place { display: none; }
 :root:not([data-landscape]) .place-day, [data-landscape="day"] .place-day,
-:is([data-landscape="road"], [data-landscape="sunset"]) .place-road,
-[data-landscape="valley"] .place-valley, [data-landscape="falls"] .place-falls,
-[data-landscape="viaduct"] .place-viaduct,
-[data-landscape="night"] .place-night, [data-landscape="cove"] .place-cove,
-[data-landscape="camp"] .place-camp { display: grid; }
+[data-landscape="road"] .place-road, [data-landscape="sunset"] .place-sunset,
+[data-landscape="dawn"] .place-dawn, [data-landscape="noon"] .place-noon,
+[data-landscape="late"] .place-late, [data-landscape="night"] .place-night { display: grid; }
 [data-scene="late"] .passage { filter: brightness(.78); }
 
 /* 预加载和内容使用同一张纸的底色，日间切页时避免闪过夜景。 */
@@ -140,8 +138,7 @@
     height: 100vw;
     transform: translate(-50%, -50%) rotate(90deg);
   }
-  :is([data-landscape="road"], [data-landscape="sunset"]) .passage-home::before { background-position: 91.5% center; }
-  [data-landscape="night"] .passage-home::before { background-position: 91% top; }
+  .passage-home::before { background-position: var(--scene-focus, 50%) center; }
 }
 @media (max-height: 360px) {
   .passage-content { --size: 32vh; }

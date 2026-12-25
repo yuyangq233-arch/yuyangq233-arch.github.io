@@ -3,7 +3,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8" />
-    <script src="/js/journey.js?v=480f42ae41a0" data-day="/images/altissia-3600.webp" data-road="/images/coastal-road-day.webp?v=b9c0c30f6d85" data-sunset="/images/coastal-road.webp?v=9b8dbdbbd01d" data-night="/images/crown-city.webp?v=a1e7cd8b1878" data-valley="/images/misty-valley.webp?v=1fbcd3d7ce8d" data-falls="/images/cascade-city.webp?v=e39d3d870c31" data-viaduct="/images/mountain-highway.webp?v=185f1053f84e" data-cove="/images/sunlit-cove.webp?v=eeb8e63fdbc0" data-camp="/images/starlit-camp.webp?v=ade052b7c575"></script>
+    <script src="/js/journey.js?v=d2a0e214730c" data-dawn="/images/scenery/morning.webp?v=def8fa89a610" data-day="/images/altissia-3600.webp" data-noon="/images/scenery/canopy.webp?v=18ffa82b3082" data-road="/images/scenery/street.webp?v=c13de3e96f25" data-sunset="/images/scenery/beacon.webp?v=57ddf8948c40" data-night="/images/scenery/insomnia.jpg?v=3b50f1cf88a9" data-late="/images/scenery/ice.webp?v=65588bfa0224"></script>
     <title>标签 · 个人 | yuyangQ的博客</title>
     <meta name="author" content="yuyangQ" />
     <meta name="description" content="专注前端开发与用户体验，也在这里记录学习和生活。" />
@@ -46,15 +46,15 @@
 <link rel="stylesheet" href="/css/main.css" />
 
 <!-- hexo injector head_end start -->
-<link rel="stylesheet" href="/css/custom.css?v=fc3bdb89e46c">
+<link rel="stylesheet" href="/css/custom.css?v=d4db9952a023">
 <link rel="stylesheet" href="/css/folio.css?v=deca7fa58a5d">
-<link rel="stylesheet" href="/css/player.css?v=0d302f98c7a1">
+<link rel="stylesheet" href="/css/player.css?v=3fc74da6770d">
 <link rel="stylesheet" href="/css/animals.css?v=690badc0a3fa">
-<link rel="stylesheet" href="/css/profile.css?v=a1446d94ab3e">
+<link rel="stylesheet" href="/css/profile.css?v=de27f71daeae">
 <link rel="stylesheet" href="/css/journal.css?v=4ce69ac3c33d">
-<link rel="stylesheet" href="/css/journey.css?v=a9ee30ed7ff9">
-<link rel="stylesheet" href="/css/field-notes.css?v=246f020f0d77">
-<link rel="stylesheet" href="/css/loading.css?v=c6d1ee84ba07">
+<link rel="stylesheet" href="/css/journey.css?v=dc2aec8e1514">
+<link rel="stylesheet" href="/css/field-notes.css?v=2d85dfc7a553">
+<link rel="stylesheet" href="/css/loading.css?v=8c04ec3c7d67">
 <!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"></head>
 <body>
     <div id="layout">
@@ -369,7 +369,7 @@
         <span>2024</span>
         <span>01.01</span>
       </time>
-      <img class="journal-cover" src="/images/notes/waterfall-city.webp" alt="" loading="lazy" decoding="async" width="144" height="88">
+      <img class="journal-cover" src="/images/notes/highway.webp" alt="" loading="lazy" decoding="async" width="144" height="88">
       <a class="journal-entry" href="/2024/01/01/hello-world/"><h3>欢迎来到yuyangqの博客</h3></a>
       
         <div class="info">
@@ -405,7 +405,7 @@
         </div>
         <div>
             Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
-            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a> · <a href="/images/scenery/credits.txt" target="_blank" rel="noopener">场景图出处</a>
         </div>
         
     </div>
@@ -425,44 +425,6 @@
 <script src="/js/navigation.js?v=166af362e40c"></script>
     
 <!-- hexo injector body_end start -->
-<div id="scene-picker">
-  <button id="scene-toggle" type="button" aria-label="切换场景" aria-controls="scene-panel" aria-expanded="false">
-    <span class="scene-readout">
-      <span id="scene-name"></span>
-      <time id="scene-clock"></time>
-    </span>
-    <svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="currentColor" class="yq-clockface">
-      <circle cx="26" cy="26" r="22" stroke-width=".8" opacity=".55"/>
-      <circle cx="26" cy="26" r="18" stroke-width="2" stroke-dasharray=".7 4.012"/>
-      <g class="yq-hour"><path d="M26 1l3 6 -3 4 -3 -4z" fill="currentColor"/></g>
-      <path class="yq-moon" d="M27 16a10 10 0 1 0 9 13 9 9 0 0 1-9-13z" fill="currentColor"/>
-      <g class="yq-sun"><circle cx="26" cy="26" r="5" fill="currentColor"/><path d="M26 15v3m0 16v3M15 26h3m16 0h3M18 18l2.2 2.2M32 32l2 2M18 34l2-2M32 20l2-2"/></g>
-    </svg>
-  </button>
-  <section id="scene-panel" aria-label="昼夜场景" hidden>
-    <header>昼夜场景
-      <button id="theme-toggle" type="button" aria-pressed="false">
-        深色模式<i aria-hidden="true"></i>
-      </button>
-    </header>
-    <button type="button" data-scene-choice="auto">跟随本地时间<span id="local-time"></span></button>
-    <button type="button" data-scene-choice="dawn">水都晨光<span></span></button>
-    <button type="button" data-scene-choice="day">水都晴空<span></span></button>
-    <button type="button" data-scene-choice="noon">水都正午<span></span></button>
-    <button type="button" data-scene-choice="road">午后公路<span></span></button>
-    <button type="button" data-scene-choice="sunset">落日公路<span></span></button>
-    <button type="button" data-scene-choice="night">王都夜景<span></span></button>
-    <button type="button" data-scene-choice="late">深夜静读<span></span></button>
-    <div class="scene-extras" role="group" aria-label="手动选景">
-      <button type="button" data-landscape-choice="valley">雾谷初阳</button>
-      <button type="button" data-landscape-choice="falls">白城飞瀑</button>
-      <button type="button" data-landscape-choice="viaduct">山海长路</button>
-      <button type="button" data-landscape-choice="cove">晴日海湾</button>
-      <button type="button" data-landscape-choice="camp">星夜营地</button>
-    </div>
-  </section>
-</div>
-
 <aside id="music-player" class="is-empty" aria-label="音乐播放器">
   <audio preload="none"></audio>
   <script type="application/json" id="music-tracks">[]</script>
@@ -580,6 +542,6 @@
 <script src="/js/player.js?v=a289e247dcf0"></script>
 <script src="/js/gif.js?v=fb189e8c4636"></script>
 <script src="/js/animals.js?v=f158648096fe"></script>
-<script src="/js/custom.js?v=b307000b17de"></script>
+<script src="/js/custom.js?v=199fa46edf0f"></script>
 <!-- hexo injector body_end end --></body>
 </html>

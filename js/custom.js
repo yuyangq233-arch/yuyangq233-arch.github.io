@@ -8,8 +8,6 @@
     let pageController;
 
     function init() {
-        // 主题按钮位于 #layout 外，切页时保留原节点和监听器。
-        initThemeToggle();
         document.addEventListener('blog:before-swap', disposePage);
         document.addEventListener('blog:after-swap', initPage);
         initPage();
@@ -85,38 +83,6 @@
             clearTimeout(midnight);
             clearTimeout(greeting);
         }, { once: true });
-    }
-
-    function initThemeToggle() {
-        if (document.documentElement.dataset.scene) return;
-        const button = document.getElementById('theme-toggle');
-        if (!button) return;
-
-        // 页头已应用首屏主题，保持图标、提示和按钮状态与根元素一致。
-        const root = document.documentElement;
-        const icon = button.querySelector('i');
-        button.setAttribute('aria-label', '深色模式');
-
-        function updateButton() {
-            const dark = root.classList.contains('dark-mode');
-            button.title = dark ? '切换到浅色模式' : '切换到深色模式';
-            button.setAttribute('aria-pressed', String(dark));
-            if (icon) {
-                icon.classList.toggle('fa-sun', dark);
-                icon.classList.toggle('fa-moon', !dark);
-            }
-        }
-
-        updateButton();
-        button.addEventListener('click', function() {
-            const dark = root.classList.toggle('dark-mode');
-            updateButton();
-            try {
-                localStorage.setItem('kratos-theme', dark ? 'dark' : 'light');
-            } catch {
-                // 浏览器禁用本地存储时，本页依然可以切换主题。
-            }
-        });
     }
 
     function initReadingControls(signal) {

@@ -1,4 +1,5 @@
 /* 首屏始终以当前可见窗口为基准，导航与底部的工具都不参与圆盘定位。 */
+:root { --hero-bottom: calc(clamp(15px, 2.4vw, 27px) + env(safe-area-inset-bottom)); }
 #home-head {
   isolation: isolate;
   display: grid;
@@ -36,41 +37,27 @@
   background-image: var(--landscape-day, none);
   background-position: 48% 22%;
 }
-[data-period="dawn"] .scene-day { --chroma: 1.03; }
-[data-period="noon"] .scene-day { --chroma: 1.23; }
-.scene-road, .scene-sunset { background-position: 82% 54%; }
-.scene-road { --contrast: .95; background-image: var(--landscape-road, none); }
-.scene-sunset { background-image: var(--landscape-sunset, none); }
-.scene-valley { background-image: var(--landscape-valley, none); }
-.scene-falls { background-image: var(--landscape-falls, none); --contrast: .95; }
-.scene-viaduct { background-image: var(--landscape-viaduct, none); }
-.scene-cove { background-image: var(--landscape-cove, none); }
-.scene-camp { background-image: var(--landscape-camp, none); }
+.scene-dawn { background-image: var(--landscape-dawn, none); background-position: right center; }
+.scene-noon { background-image: var(--landscape-noon, none); --contrast: .94; }
+.scene-late {
+  background-image: var(--landscape-late, none);
+  background-position: 68% center;
+  /* 冰窟本身很暗，抵消一部分午夜的全局调光，保留冰壁纹理。 */
+  filter: brightness(calc(var(--luma, 1) * 1.65));
+}
+.scene-road { --contrast: .95; background-image: var(--landscape-road, none); background-position: 66% 54%; }
+.scene-sunset { background-image: var(--landscape-sunset, none); background-position: 70% 48%; }
 .scene-night {
   background-image: var(--landscape-night, none);
-  background-position: 50% 0;
-  top: clamp(52px, 6.6vw, 76px);
-  bottom: -22px;
-  mask-image: linear-gradient(transparent, #000 52px);
+  background-position: 52% center;
 }
+[data-landscape="dawn"] .scene-dawn,
 [data-landscape="day"] .scene-day,
+[data-landscape="noon"] .scene-noon,
+[data-landscape="late"] .scene-late,
 [data-landscape="road"] .scene-road,
 [data-landscape="sunset"] .scene-sunset,
-[data-landscape="valley"] .scene-valley,
-[data-landscape="falls"] .scene-falls,
-[data-landscape="viaduct"] .scene-viaduct,
-[data-landscape="cove"] .scene-cove,
-[data-landscape="camp"] .scene-camp,
 [data-landscape="night"] .scene-night { opacity: 1; }
-[data-landscape="day"] { --active-landscape: var(--landscape-day); }
-[data-landscape="road"] { --active-landscape: var(--landscape-road); }
-[data-landscape="sunset"] { --active-landscape: var(--landscape-sunset); }
-[data-landscape="night"] { --active-landscape: var(--landscape-night); }
-[data-landscape="valley"] { --active-landscape: var(--landscape-valley); }
-[data-landscape="falls"] { --active-landscape: var(--landscape-falls); }
-[data-landscape="viaduct"] { --active-landscape: var(--landscape-viaduct); }
-[data-landscape="cove"] { --active-landscape: var(--landscape-cove); }
-[data-landscape="camp"] { --active-landscape: var(--landscape-camp); }
 /* 暖光从左上方掠过水面，底部仅给白字保留一条窄渐变。 */
 #home-background::before {
   content: "";
@@ -293,7 +280,7 @@
 .yq-scroll {
   display: grid;
   position: absolute;
-  bottom: calc(clamp(15px, 2.4vw, 27px) + env(safe-area-inset-bottom));
+  bottom: var(--hero-bottom);
   left: 50%;
   transform: translateX(-50%);
   gap: 7px;
@@ -309,52 +296,21 @@
 .yq-scroll svg { transition: transform .25s; }
 .yq-scroll:hover svg { transform: translateY(3px); }
 
-/* 首页保留地点和数字时间，正文把场景切换收成小表盘。 */
-#scene-picker {
-  position: fixed;
-  z-index: 1001;
-  right: max(clamp(10px, 1.4vw, 20px), env(safe-area-inset-right));
-  bottom: calc(16px + env(safe-area-inset-bottom));
-  color: #f9fcff;
-  font: 14px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif;
-  transition: right .25s ease, bottom .25s ease;
-}
-#scene-picker * { box-sizing: border-box; }
-#scene-picker button {
+/* 仅在首屏展示当前地点和本地时间。 */
+.scene-status {
+  position: absolute;
+  right: max(4.5vw, env(safe-area-inset-right));
+  bottom: var(--hero-bottom);
   display: flex;
   align-items: center;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-#scene-picker :focus-visible { outline-color: var(--sky-gold); outline-offset: 1px; }
-#scene-picker #scene-toggle {
-  height: 44px;
-  width: 44px;
-  border-radius: 50%;
-  background: var(--sky-base);
-  box-shadow: 0 2px 10px #02142e40;
   gap: 9px;
+  min-height: 44px;
+  color: #f9fcff;
+  font: 14px/1.2 "Segoe UI", "Microsoft YaHei", sans-serif;
   text-align: right;
-  line-height: 1.2;
   text-shadow: 0 1px 6px #011129;
+  pointer-events: none;
 }
-.scene-readout { display: none; }
-body:has(#home-head):not(.past-hero) #scene-picker {
-  right: max(4.5vw, env(safe-area-inset-right));
-  bottom: calc(clamp(15px, 2.4vw, 27px) + env(safe-area-inset-bottom));
-}
-body:has(#home-head):not(.past-hero) #scene-toggle {
-  width: auto;
-  background: transparent;
-  box-shadow: none;
-  border-radius: 5px;
-}
-body:has(#home-head):not(.past-hero) .scene-readout { display: block; }
 #scene-name { font-size: 12px; letter-spacing: .16em; }
 #scene-clock {
   display: block;
@@ -363,126 +319,34 @@ body:has(#home-head):not(.past-hero) .scene-readout { display: block; }
   letter-spacing: .065em;
 }
 .yq-clockface { width: 44px; color: var(--sky-tone); }
-#scene-toggle:is(:hover, :focus-visible) .yq-clockface { filter: drop-shadow(0 0 6px currentColor); }
 :root:not(.dark-mode) .yq-moon, .dark-mode .yq-sun { display: none; }
-#scene-panel {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 14px);
-  width: min(294px, 90vw);
-  max-height: calc(100vh - 176px);
-  max-height: calc(100dvh - 176px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 8px 14px 14px;
-  color: var(--ink);
-  background: var(--panel-glass);
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  box-shadow: 0 14px 46px #020b214d;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-#scene-panel header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding-left: 10px;
-  margin-bottom: 6px;
-  letter-spacing: .16em;
-  color: var(--link);
-}
-#scene-panel #theme-toggle {
-  justify-content: center;
-  gap: 6px;
-  padding: 0 10px;
-  height: 44px;
-  color: var(--accent);
-  font-size: 13px;
-}
-#scene-panel #theme-toggle i {
-  position: relative;
-  width: 38px;
-  height: 20px;
-  border-radius: 12px;
-  background: var(--muted);
-}
-#scene-panel #theme-toggle i::before {
-  content: "";
-  position: absolute;
-  inset: 3px auto 3px 3px;
-  width: 14px;
-  border-radius: 50%;
-  background: var(--surface);
-}
-#scene-panel #theme-toggle[aria-pressed="true"] i { background: var(--accent); }
-#scene-panel #theme-toggle[aria-pressed="true"] i::before { transform: translateX(18px); }
-#scene-panel button { border-radius: 4px; }
-#scene-panel [data-scene-choice] { width: 100%; padding: 0 10px; min-height: 44px; }
-#scene-panel [data-scene-choice]::before { content: "◇"; margin-right: 10px; }
-#scene-panel [data-scene-choice] span { margin-left: auto; font-size: 12px; font-variant-numeric: tabular-nums; }
-#scene-panel [data-scene-choice][aria-pressed="true"] { background: var(--tint); color: var(--accent); }
-#scene-panel [data-scene-choice][aria-pressed="true"]::before { content: "◆"; }
-#scene-panel [data-current]::before { content: "✦"; color: var(--accent); }
-#scene-panel button:focus-visible { outline-color: var(--accent); outline-offset: -2px; }
-#scene-panel button:hover { background: var(--tint); }
-.scene-extras {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 7px;
-  margin-top: 6px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-}
-#scene-panel button[data-landscape-choice] {
-  grid-column: span 2;
-  height: 60px;
-  align-items: end;
-  justify-content: center;
-  padding-bottom: 6px;
-  font-size: 13px;
-  letter-spacing: .06em;
-  color: #f9fcff;
-  text-shadow: 0 1px 3px #001025;
-  background: linear-gradient(transparent 20%, #020f27e6), var(--preview) center / cover;
-  box-shadow: inset 0 0 0 1px #ffffff40;
-}
-#scene-panel button[data-landscape-choice]:nth-last-child(-n+2) { grid-column: span 3; }
-[data-landscape-choice="valley"] { --preview: url("../images/misty-valley-preview.webp"); }
-[data-landscape-choice="falls"] { --preview: url("../images/cascade-city-preview.webp"); }
-[data-landscape-choice="viaduct"] { --preview: url("../images/mountain-highway-preview.webp"); }
-[data-landscape-choice="cove"] { --preview: url("../images/sunlit-cove-preview.webp"); }
-[data-landscape-choice="camp"] { --preview: url("../images/starlit-camp-preview.webp"); }
-#scene-panel [data-landscape-choice]:is(:hover, [aria-pressed="true"]) {
-  box-shadow: inset 0 0 0 2px var(--sky-gold);
-  color: var(--sky-gold);
-}
-#scene-picker:has([aria-expanded="true"]) ~ .back-to-top { visibility: hidden; }
 
 @media (orientation: portrait) {
-  .scene-road, .scene-sunset { background-position: 91.5% 50%; }
-  .scene-night { background-position: 91% 0; }
-  .scene-valley { background-position: 11% 50%; }
-  .scene-falls { background-position: 10% 50%; }
-  .scene-viaduct { background-position: 94% 50%; }
-  .scene-cove { background-position: 87% 50%; }
-  .scene-camp { background-position: 94% 50%; }
-  .scene-day { background-position: 48% 16%; }
+  /* 清晨画面的底边有画师署名，给首屏的三处读数和控件留出间距。 */
+  :root[data-landscape="dawn"] { --hero-bottom: max(5dvh, 15px + env(safe-area-inset-bottom)); }
+  /* 各层保留各自的取景点，交叉淡入时旧画面不会横跳。 */
+  [data-landscape="day"], .scene-day { --scene-focus: 48%; }
+  [data-landscape="road"], .scene-road { --scene-focus: 75%; }
+  [data-landscape="sunset"], .scene-sunset { --scene-focus: 73%; }
+  [data-landscape="night"], .scene-night { --scene-focus: 63%; }
+  [data-landscape="dawn"], .scene-dawn { --scene-focus: 8%; }
+  [data-landscape="noon"], .scene-noon { --scene-focus: 57%; }
+  [data-landscape="late"], .scene-late { --scene-focus: 66%; }
+  .scene-layer, #main[data-folio]::before, #main[data-folio]:has(.animal-page)::before {
+    background-position: var(--scene-focus, 50%) center;
+  }
 }
 @media (max-width: 900px) {
   #home-head #home-info { --dial-clearance: 140px; }
 }
 @media (max-width: 700px) {
-  body:has(#home-head):not(.past-hero) #scene-picker { right: max(5.5vw, env(safe-area-inset-right)); }
-  .scene-readout + .yq-clockface { width: 34px; }
-  #scene-picker #scene-toggle { justify-content: center; gap: 5px; }
+  .scene-status { right: max(5.5vw, env(safe-area-inset-right)); gap: 5px; }
+  .yq-clockface { width: 34px; }
   #scene-clock { font-size: 16px; }
   #scene-name { font-size: 11px; letter-spacing: .07em; }
-  #scene-panel { width: min(294px, 87vw); }
 }
 @media (max-width: 365px) {
-  body:has(#home-head):not(.past-hero) .yq-clockface { display: none; }
+  .yq-clockface { display: none; }
 }
 @media (max-width: 410px), (max-height: 520px) {
   .dial-number { letter-spacing: 0; }
@@ -492,8 +356,7 @@ body:has(#home-head):not(.past-hero) .scene-readout { display: block; }
   #dial-time { font-size: max(12px, 1.22em); }
 }
 @media (max-height: 520px) {
-  .yq-scroll { bottom: calc(8px + env(safe-area-inset-bottom)); }
-  body:has(#home-head):not(.past-hero) #scene-picker { bottom: calc(8px + env(safe-area-inset-bottom)); }
+  :root { --hero-bottom: calc(8px + env(safe-area-inset-bottom)); }
 }
 @media (max-height: 456px), (min-width: 901px) and (max-height: 565px), (max-width: 319px) {
   .yq-crest { display: none; }
@@ -503,4 +366,4 @@ body:has(#home-head):not(.past-hero) .scene-readout { display: block; }
   .dial-readout span { display: none; }
   #dial-time { font-size: clamp(10px, 1.7em, 12px); letter-spacing: .07em; }
 }
-@media print { #scene-picker, #home-head { display: none; } }
+@media print { #home-head { display: none; } }
