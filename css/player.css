@@ -63,6 +63,7 @@ body:has(#home-head):not(.past-hero) #music-player {
   body:has(#home-head):not(.past-hero) #music-toggle .music-name { display: block; }
 }
 #music-player .vinyl {
+  position: relative;
   display: grid;
   place-items: center;
   width: 40px;
@@ -73,8 +74,18 @@ body:has(#home-head):not(.past-hero) #music-player {
     repeating-radial-gradient(transparent 0 2px, #ffffff22 2px 2.5px),
     conic-gradient(#071125, #506680, #071125, #172942, #6c849f, #071125);
   box-shadow: 0 0 0 3px #ffffff19, 0 2px 10px #02142e63;
-  animation: vinyl-spin 7s linear infinite paused;
+  animation: vinyl-spin 5s linear infinite paused;
   transition: box-shadow .25s;
+}
+#music-player .vinyl::after {
+  content: "";
+  position: absolute;
+  width: 10%;
+  aspect-ratio: 1;
+  top: 7%;
+  background: #fff1cf;
+  box-shadow: 0 0 5px #ffdaa6;
+  transform: rotate(45deg);
 }
 #music-player .vinyl .music-cover {
   width: 37%;
@@ -85,11 +96,11 @@ body:has(#home-head):not(.past-hero) #music-player {
 #music-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) .vinyl {
   box-shadow: 0 0 0 2px #ffffff36, 0 0 12px var(--music-tone);
 }
-#music-player.is-playing .vinyl { animation-play-state: running; }
+#music-player.disc-running .vinyl { animation-play-state: running; }
 #music-player.is-playing #music-toggle .vinyl { border-color: var(--music-gold); }
 @keyframes vinyl-spin { to { transform: rotate(1turn); } }
 
-/* 在所有时段都使用深色底，以保持白字、银线和淡金色高光的对比度。 */
+/* 面板跟随页面的昼夜配色，唱片和唱臂保留自己的材质。 */
 #music-panel {
   position: absolute;
   bottom: calc(100% + 14px);
@@ -149,9 +160,6 @@ body:has(#home-head):not(.past-hero) #music-player {
 .music-wave b:nth-child(2) { height: 15px; }
 .music-wave b:nth-child(3) { height: 9px; }
 .music-wave b:nth-child(4) { height: 12px; }
-#music-player.is-playing .music-wave b { animation: music-level .65s ease-in-out infinite alternate; }
-#music-player.is-playing .music-wave b:nth-child(even) { animation-delay: -.45s; }
-@keyframes music-level { from { transform: scaleY(.4); } to { transform: scaleY(1.15); } }
 
 /* 音源和风格均用原有的 aria-pressed 状态切换。 */
 #music-player .music-tabs {
@@ -200,16 +208,32 @@ body:has(#home-head):not(.past-hero) #music-player {
   background: #ffdc9112;
   box-shadow: inset 0 0 0 1px var(--music-gold);
 }
-.music-track { gap: 16px; margin: 19px 0 14px; }
-.music-art { flex: none; width: 98px; }
+.music-track { gap: 14px; margin: 19px 0 14px; }
+.music-art { flex: none; width: 108px; }
 #music-player .music-art .vinyl {
   position: absolute;
   top: 3px;
-  right: 0;
+  right: 10px;
   height: 68px;
   width: 68px;
   border-color: #9ebad080;
   box-shadow: 1px 2px 9px #030b214d;
+  transition: right .4s ease;
+}
+#music-player.disc-running .music-art .vinyl { right: 0; }
+.music-arm {
+  position: absolute;
+  width: 28px;
+  right: -4px;
+  top: 0;
+  transform-origin: 21px 7px;
+  transform: rotate(-20deg);
+  transition: transform .3s ease;
+  filter: drop-shadow(0 1px 1px #07193577);
+}
+#music-player.disc-running .music-arm {
+  transform: rotate(10deg);
+  transition-delay: .18s;
 }
 .music-sleeve {
   display: block;
@@ -233,6 +257,7 @@ body:has(#home-head):not(.past-hero) #music-player {
   font-size: 17px;
 }
 #music-artist { margin-top: 5px; font-size: 13px; color: var(--music-muted); }
+#music-spectrum { width: 100%; height: 24px; margin-top: 5px; color: var(--music-tone); }
 #music-player.is-radio.is-playing #music-artist::before {
   content: "";
   display: inline-block;
@@ -361,12 +386,18 @@ body:has(#home-head):not(.past-hero) #music-player {
 @media (max-width: 350px) {
   #music-genres:not([hidden]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #music-genres button:first-child { grid-column: 1 / -1; }
-  .music-art { width: 84px; }
+  .music-art { width: 95px; }
+  .music-sleeve { width: 65px; }
+  #music-player .music-art .vinyl { height: 59px; width: 59px; }
   .music-track { gap: 12px; }
 }
 @media (max-height: 510px) {
   #music-player { --music-bottom: calc(8px + env(safe-area-inset-bottom)); }
   #music-panel { bottom: calc(100% + 6px); }
   .music-track { margin-block: 10px; }
+}
+:root[data-effects="off"] #music-player :is(.vinyl, .music-arm, #music-panel) {
+  transition: none;
+  animation: none;
 }
 @media print { #music-player { display: none; } }

@@ -107,6 +107,10 @@ function initAnimalBox(root, signal) {
         release(old);
         lastGroup = item.group;
         seen.add(item.src);
+        // 只有真正展示的动图计入旅途成就。换轮清空的抽取记录与累计进度分开。
+        document.dispatchEvent(new CustomEvent('yq:animal-view', {
+            detail: { seen: [...previous, ...seen], sources }
+        }));
         try {
             localStorage.setItem(historyKey, JSON.stringify({ seen: [...seen], previous }));
         } catch {} // 禁用浏览器存储时仍在当前页面内去重。

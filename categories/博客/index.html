@@ -3,7 +3,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8" />
-    <script src="/js/journey.js?v=d2a0e214730c" data-dawn="/images/scenery/morning.webp?v=def8fa89a610" data-day="/images/altissia-3600.webp" data-noon="/images/scenery/canopy.webp?v=18ffa82b3082" data-road="/images/scenery/street.webp?v=c13de3e96f25" data-sunset="/images/scenery/beacon.webp?v=57ddf8948c40" data-night="/images/scenery/insomnia.jpg?v=3b50f1cf88a9" data-late="/images/scenery/ice.webp?v=65588bfa0224"></script>
+    <script src="/js/journey.js?v=26a18fb48a50" data-dawn="/images/scenery/morning.webp?v=def8fa89a610" data-day="/images/altissia-3600.webp" data-noon="/images/scenery/canopy.webp?v=18ffa82b3082" data-road="/images/scenery/street.webp?v=c13de3e96f25" data-sunset="/images/scenery/beacon.webp?v=57ddf8948c40" data-night="/images/scenery/insomnia.jpg?v=3b50f1cf88a9" data-late="/images/scenery/ice.webp?v=65588bfa0224"></script>
     <title>分类 · 博客 | yuyangQ的博客</title>
     <meta name="author" content="yuyangQ" />
     <meta name="description" content="专注前端开发与用户体验，也在这里记录学习和生活。" />
@@ -46,15 +46,21 @@
 <link rel="stylesheet" href="/css/main.css" />
 
 <!-- hexo injector head_end start -->
-<link rel="stylesheet" href="/css/custom.css?v=d4db9952a023">
+<link rel="stylesheet" href="/css/custom.css?v=0699336b8542">
 <link rel="stylesheet" href="/css/folio.css?v=deca7fa58a5d">
-<link rel="stylesheet" href="/css/player.css?v=3fc74da6770d">
+<link rel="stylesheet" href="/css/player.css?v=c00148db4df7">
 <link rel="stylesheet" href="/css/animals.css?v=690badc0a3fa">
 <link rel="stylesheet" href="/css/profile.css?v=de27f71daeae">
-<link rel="stylesheet" href="/css/journal.css?v=4ce69ac3c33d">
-<link rel="stylesheet" href="/css/journey.css?v=dc2aec8e1514">
+<link rel="stylesheet" href="/css/journal.css?v=b12830c09a48">
+<link rel="stylesheet" href="/css/journey.css?v=1f9ddaddab15">
 <link rel="stylesheet" href="/css/field-notes.css?v=2d85dfc7a553">
 <link rel="stylesheet" href="/css/loading.css?v=8c04ec3c7d67">
+<link rel="stylesheet" href="/css/guestbook.css?v=983cdad1632a">
+<link rel="stylesheet" href="/css/encounters.css?v=4b2862760c73">
+<link rel="stylesheet" href="/css/stardust.css?v=557e69a45fe4">
+<link rel="stylesheet" href="/css/search.css?v=77d081d5d71b">
+<link rel="stylesheet" href="/css/badges.css?v=aa338268545c">
+<link rel="stylesheet" href="/css/transition.css?v=d45d58080f08">
 <!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"></head>
 <body>
     <div id="layout">
@@ -205,7 +211,32 @@
           <span>表情包</span>
         </a>
       
+        <a class="nav-link" href="/guestbook/">
+          
+            <svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM3 6l9 7 9-7M3 18l6-7m6 0 6 7"/></svg>
+          
+          <span>留言板</span>
+        </a>
       
+      
+  <div class="journey-tools">
+    <button type="button" data-search-open aria-label="全站搜索" aria-controls="site-search"
+            aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="全站搜索 (Ctrl / ⌘ + K)">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10" cy="10" r="7.1"/><path d="m15.2 15.2 6 6"/>
+        <path d="m10 5 .95 4.05L15 10l-4.05.95L10 15l-.95-4.05L5 10l4.05-.95Z" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
+    <button type="button" data-badges-open aria-label="旅途成就" aria-controls="journey-badges"
+            aria-haspopup="dialog" title="旅途成就">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 14 5 22l6.95-3 7 3-2-8"/><circle cx="12" cy="9" r="7.4"/>
+        <path d="M12 3.5 13.5 7.5 17 9l-3.5 1.5-1.5 4-1.5-4L7 9l3.5-1.5Z" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
+  </div>
+
     </nav>
   
     <nav id="mobile-menu" aria-label="主导航">
@@ -214,6 +245,24 @@
         <span>yuyangQ的博客</span>
       </a>
       
+        
+  <div class="journey-tools">
+    <button type="button" data-search-open aria-label="全站搜索" aria-controls="site-search"
+            aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="全站搜索 (Ctrl / ⌘ + K)">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10" cy="10" r="7.1"/><path d="m15.2 15.2 6 6"/>
+        <path d="m10 5 .95 4.05L15 10l-4.05.95L10 15l-.95-4.05L5 10l4.05-.95Z" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
+    <button type="button" data-badges-open aria-label="旅途成就" aria-controls="journey-badges"
+            aria-haspopup="dialog" title="旅途成就">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 14 5 22l6.95-3 7 3-2-8"/><circle cx="12" cy="9" r="7.4"/>
+        <path d="M12 3.5 13.5 7.5 17 9l-3.5 1.5-1.5 4-1.5-4L7 9l3.5-1.5Z" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
+  </div>
+
         <button type="button" class="title" aria-label="导航菜单" aria-controls="mobile-links"
                 :aria-expanded="showMenuItems" @click="showMenuItems = !showMenuItems">
           <span class="menu-bars" aria-hidden="true"></span>
@@ -277,6 +326,14 @@
           <span>表情包</span>
         </a>
       
+        <a class="nav-link" href="/guestbook/">
+          
+            <svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM3 6l9 7 9-7M3 18l6-7m6 0 6 7"/></svg>
+          
+          <span>留言板</span>
+        </a>
+      
       </div>
     </nav>
   
@@ -337,7 +394,6 @@
         </svg>
         <input id="search-bar" class="input" type="search" placeholder="搜索文章标题"
                aria-label="搜索文章标题" aria-controls="timeline-wrap" v-model="rawSearch">
-        <kbd aria-hidden="true">Ctrl K</kbd>
       </label>
     
   </header>
@@ -393,7 +449,12 @@
         </div>
         <div>
             Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
-            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a> · <a href="/images/scenery/credits.txt" target="_blank" rel="noopener">场景图出处</a>
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+    </div><div class="journey-options">
+      <a href="/images/scenery/credits.txt" target="_blank" rel="noopener">场景图出处</a>
+      <button type="button" id="journey-effects" aria-pressed="true" aria-label="全站动效" hidden>
+        <span aria-hidden="true">✧</span> 动效 <span class="effects-state">开</span>
+      </button>
         </div>
         
     </div>
@@ -410,7 +471,7 @@
     </div>
     <script src="/js/lib/home.js"></script>
 <script src="/js/lib/search.js"></script>
-<script src="/js/navigation.js?v=166af362e40c"></script>
+<script src="/js/navigation.js?v=a686480f3d1f"></script>
     
 <!-- hexo injector body_end start -->
 <aside id="music-player" class="is-empty" aria-label="音乐播放器">
@@ -465,10 +526,28 @@
           </svg>
           <span class="music-cover"></span>
         </span>
+        <svg class="music-arm" viewBox="0 0 28 50" fill="none">
+          <path d="M21 7v22l-8 11" stroke="#061a34" stroke-width="4"/>
+          <path d="M21 7v22l-8 11" stroke="#dfefff" stroke-width="1.6"/>
+          <path d="m15 33 5 4-8 10-5-4Z" fill="#f3d399" stroke="#112b4a" stroke-width="1.2"/>
+          <circle cx="21" cy="7" r="5.5" fill="#132945" stroke="#e8d3a6" stroke-width="1.2"/>
+          <circle cx="21" cy="7" r="2" fill="#a5cbf4"/>
+        </svg>
       </div>
       <div class="music-info" aria-live="polite">
         <strong id="music-title">歌单为空</strong>
         <span id="music-artist">还没有添加歌曲</span>
+        <svg id="music-spectrum" viewBox="0 0 180 24" preserveAspectRatio="none" aria-hidden="true" fill="none">
+          <defs>
+            <linearGradient id="music-bands" gradientUnits="userSpaceOnUse" x1="0" y1="23" x2="0" y2="1">
+              <stop stop-color="var(--music-tone)" stop-opacity=".65"/>
+              <stop offset=".64" stop-color="var(--music-tone)"/>
+              <stop offset="1" stop-color="var(--music-gold)"/>
+            </linearGradient>
+          </defs>
+          <path d="M1 22h178" stroke="currentColor" opacity=".35" stroke-dasharray="3 2"/>
+          <path id="music-levels" stroke="url(#music-bands)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
       </div>
     </div>
     <div id="music-lyric"></div>
@@ -526,10 +605,137 @@
   </section>
 </aside>
 
-<script src="/js/radio.js?v=4f706da3624b"></script>
-<script src="/js/player.js?v=a289e247dcf0"></script>
+<!-- 邮票使用站内矢量图，首页的彩蛋和留言板共用同一套图案。 -->
+<svg class="postal-symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="post-spark" d="M0-8 1-1 6 0 1 1 0 8-1 1-6 0-1-1Z"/>
+    <g id="post-trim" fill="#fff7da">
+      <rect x="5" y="5" width="170" height="114" fill="none" stroke="#fff7da" stroke-opacity=".7"/>
+      <path d="M10 12h22m-22 3h15m130 98h15m-22-3h22" stroke="#fff7da" stroke-width=".8"/>
+      <text x="12" y="111" font-family="Georgia,serif" font-size="11" letter-spacing="2">XV</text>
+      <use href="#post-spark" transform="translate(162 18)"/>
+    </g>
+    <symbol id="post-sea" viewBox="0 0 180 124">
+      <rect width="180" height="124" fill="#5899ae"/>
+      <circle cx="120" cy="47" r="26" fill="#ffedc1"/>
+      <path fill="#b3d8d4" d="M0 54 25 40 31 46 38 43 55 58 70 55 97 66 161 51 180 33v91H0Z"/>
+      <path fill="#27738b" d="M0 62h180v62H0z"/>
+      <path fill="#81c6c9" d="m0 89 31-4 18 2 40-7 33 4 58-12v52H0Z"/>
+      <path fill="#153f58" d="m0 71 22-4 8-8 18 1 8 9 16 4 7 9-50 10L0 104Zm180 7-19 3-34 22-77 8-14-5-36 5v13h180Z"/>
+      <path fill="#173c59" d="M30 64l3-30h8l4 30M31 28l6-6 6 6v7H31z"/>
+      <path d="M34 44h5l1 6h-7zM33 29h8v4h-8Z" fill="#fff4d9"/>
+      <path d="m54 36 6 2 5-4m5-8 4 1 4-3M84 67h52m-35 4h24m-30 5h44m-53 9h28m-68 10h40m-14 5h28" fill="none" stroke="#fff4d9" stroke-width="1.35"/>
+      <use href="#post-trim"/>
+    </symbol>
+    <symbol id="post-ridge" viewBox="0 0 180 124">
+      <rect width="180" height="124" fill="#c58157"/>
+      <circle cx="58" cy="47" r="24" fill="#ffe4a4"/>
+      <path fill="#934f40" d="m0 39 44 34 44-27 52 19 40-28v87H0Z"/>
+      <path fill="#493e50" d="M0 76 38 49 64 67 105 19 142 60 158 51 180 74v50H0Z"/>
+      <path fill="#f7d9b2" d="M80 48 105 19 137 55 111 37 117 51 99 35 98 43 94 41ZM18 63l20-14 14 10-12-4-5 4-1-3Z"/>
+      <path fill="#222f40" d="m0 76 29-6 24 10 38-2 55-13 34 3v56H0Z"/>
+      <path d="M64 124C111 104 133 98 91 94Q50 87 104 78Q68 87 108 90T102 124Z" fill="#faba77"/>
+      <path d="M8 29h31m-9 4h12m77 2h29m-20 4h26" stroke="#ffe5ad"/>
+      <use href="#post-trim"/>
+    </symbol>
+    <symbol id="post-moon" viewBox="0 0 180 124">
+      <rect width="180" height="124" fill="#182e57"/>
+      <path d="M82 19a27 27 0 1 0 35 33 25 25 0 0 1-35-33Z" fill="#ffeab9"/>
+      <path d="m0 74 23-15 22 11 10-2 31 14 53-25 17 2 24-22v87H0Z" fill="#365885"/>
+      <g fill="#aecfff">
+        <use href="#post-spark" x="42" y="37"/><use href="#post-spark" x="134" y="27"/>
+        <path d="m40 17-24 22 16-18zM147 39l-41 36 34-34z"/>
+        <circle cx="106" cy="37" r="1.4"/><circle cx="56" cy="57" r="1"/><circle cx="121" cy="10" r="1"/>
+      </g>
+      <path d="M0 70 34 84 57 81 80 89 108 84 144 78 180 60v64H0Z" fill="#12213d"/>
+      <path fill="#ffca7d" d="m78 100 13-20 13 20Zm27 0L92 80l21 5 11 15Z"/>
+      <path fill="#512f48" d="m85 100 6-13 5 13Z"/>
+      <use href="#post-trim"/>
+    </symbol>
+    <symbol id="post-blade" viewBox="0 0 180 124">
+      <rect width="180" height="124" fill="#0d2548"/>
+      <g fill="none" stroke="#88caff">
+        <circle cx="90" cy="62" r="45"/><circle cx="90" cy="62" r="41" stroke-width="3" stroke-dasharray="1 5.44"/>
+        <path d="M22 62h136M90 9v106M56 28l68 68m0-68L56 96" opacity=".4"/>
+      </g>
+      <g transform="rotate(34 90 62)" stroke="#d4f3ff" fill="#50a2fa">
+        <path d="m87 30 1-22h4l1 22m-3 87-8-75 8-11 8 11Z"/>
+        <path d="M90 113V35l6 9Z" fill="#fff"/>
+        <path d="M66 48l11-16 8-1 5-7 5 7 8 1 11 16-16-9-8 11-8-11Z" fill="#1e5494"/>
+        <path d="m90 26 4 10-4 6-4-6Z"/>
+      </g>
+      <g fill="#fff"><use href="#post-spark" x="41" y="44"/><use href="#post-spark" x="134" y="79"/></g>
+      <use href="#post-trim"/>
+    </symbol>
+  </defs>
+</svg>
+<dialog id="star-letter" aria-labelledby="star-letter-title">
+  <button type="button" class="star-close" aria-label="关闭">×</button>
+  <svg viewBox="0 0 180 124" aria-hidden="true" class="stamp"><use href="#post-blade"/></svg>
+  <p lang="en">SECRET POSTAGE · XV</p>
+  <h2 id="star-letter-title">你找到了「幻影剑」邮票</h2>
+  <p>三道星光，汇成一把剑。<br>把它寄给下一位路过的旅人吧。</p>
+  <a href="/guestbook/">用这枚邮票写信 ↗</a>
+</dialog>
+
+<dialog id="site-search" data-index="/search.json" aria-label="全站搜索">
+  <div class="finder-head">
+    <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="11.5" cy="11.5" r="9" stroke-width="1.6"/>
+      <path d="M18 18l7 7" stroke-width="2" stroke-linecap="round"/>
+      <path d="m11.5 5.5 1.4 4.6 4.6 1.4-4.6 1.4-1.4 4.6-1.4-4.6-4.6-1.4 4.6-1.4Z" fill="currentColor" stroke="none"/>
+    </svg>
+    <input id="site-query" type="search" role="combobox" aria-label="全站搜索"
+           aria-autocomplete="list" aria-expanded="false" aria-controls="site-matches"
+           placeholder="搜索文章、页面、标签或分类" autocomplete="off"
+           maxlength="96" spellcheck="false" enterkeyhint="search" autofocus>
+    <button type="button" id="site-search-close" aria-label="关闭搜索">关闭</button>
+  </div>
+  <div class="finder-info">
+    <span id="site-search-state" role="status" aria-atomic="true"></span>
+    <button type="button" id="site-search-retry" hidden>重新加载</button>
+  </div>
+  <div id="site-matches" role="listbox" aria-label="搜索结果"></div>
+  <div class="finder-keys" aria-hidden="true">
+    <span><kbd>↑</kbd><kbd>↓</kbd>选择</span>
+    <span><kbd>Enter</kbd>打开</span>
+    <span><kbd>Esc</kbd>关闭</span>
+  </div>
+</dialog>
+
+<dialog id="journey-badges" aria-labelledby="badges-title" data-count="48">
+  <header class="badges-banner">
+    <div>
+      <p class="badges-kicker" lang="en">TRAVEL LOG</p>
+      <h2 id="badges-title">旅途成就</h2>
+      <p class="badges-total">已收集 <strong id="badges-earned">0</strong> / <span id="badges-total"></span> 枚星印</p>
+    </div>
+    <button type="button" aria-label="关闭旅途成就" autofocus>
+      <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="m5 5 14 14M5 19 19 5"/>
+      </svg>
+    </button>
+  </header>
+  <div class="badges-body">
+    <ul id="badges-list" aria-label="星印列表"></ul>
+    <section class="badges-stops" aria-label="七处风景的收集进度">
+      <ol id="badges-route"></ol>
+    </section>
+    <p id="badges-storage">进度仅保存在当前浏览器</p>
+  </div>
+</dialog>
+<div id="badge-notice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+<script src="/js/radio.js?v=030a1f4d9c63"></script>
+<script src="/js/player.js?v=db66c0af742f"></script>
 <script src="/js/gif.js?v=fb189e8c4636"></script>
-<script src="/js/animals.js?v=f158648096fe"></script>
-<script src="/js/custom.js?v=199fa46edf0f"></script>
+<script src="/js/animals.js?v=1c5c34a03a3f"></script>
+<script src="/js/search.js?v=6fbc69876e36"></script>
+<script src="/js/badges.js?v=f9234856d24b"></script>
+<script src="/js/custom.js?v=c6970ecd6464"></script>
+<script src="/js/encounters.js?v=f46e373b4c45"></script>
+<script src="/js/weather.js?v=9256a7b4119e"></script>
+<script src="/js/stardust.js?v=9c3331fcbd59"></script>
+<script src="/js/guestbook.js?v=c8f96d54c69f"></script>
 <!-- hexo injector body_end end --></body>
 </html>

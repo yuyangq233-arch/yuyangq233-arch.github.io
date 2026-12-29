@@ -176,15 +176,17 @@
 }
 .dial-number.cardinal { color: #ffebbc; font-size: 21px; }
 .yq-dial {
-  --hour-glow: #ffae45;
-  --minute-glow: #4dcfff;
-  --second-glow: #b388ff;
+  /* 剑身光晕与扫过数字的光共用一组蓝白色。 */
+  --hour-glow: #429aff;
+  --minute-glow: #61bfff;
+  --second-glow: #a8deff;
 }
 .dial-pointer, .compass-star, .yq-hour {
   transform-box: view-box;
   transform-origin: center;
 }
 .dial-pointer {
+  stroke: currentColor;
   stroke-linejoin: round;
   stroke-linecap: round;
   stroke-width: .85;
@@ -192,18 +194,18 @@
 }
 .dial-hour {
   transform: rotate(var(--hour-angle, 0deg));
-  --blade-glow: #ffb94c;
-  color: #fff1bf;
+  --blade-glow: var(--hour-glow);
+  color: #cfebff;
 }
 .dial-minute {
   transform: rotate(var(--minute-angle, 0deg));
-  --blade-glow: #43bbff;
-  color: #dcfbff;
+  --blade-glow: var(--minute-glow);
+  color: #e0f4ff;
 }
 .dial-second {
   transform: rotate(var(--second-angle, 0deg));
-  --blade-glow: #b275ff;
-  color: #fcf1ff;
+  --blade-glow: var(--second-glow);
+  color: #fff;
 }
 @media (prefers-reduced-motion: no-preference) {
   .dial-second { animation: dial-sweep 60s linear infinite; }

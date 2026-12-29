@@ -1,0 +1,116 @@
+/* 星徽单独接收按键和触摸，标题的其余区域仍跳到文章列表。 */
+#home-info button.yq-crest {
+  z-index: 1;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  overflow: visible;
+}
+.yq-crest::before { content: ""; position: absolute; inset: -6px -3px; }
+.yq-crest:is(:hover,:focus-visible,[data-steps]) {
+  filter: drop-shadow(0 0 4px #6ac6ff);
+}
+.yq-crest[data-steps]::after {
+  content: "✦  ✧  ✧";
+  position: absolute;
+  inset: auto 0 calc(100% + 3px);
+  font: 12px/1 Georgia, serif;
+  text-align: center;
+  white-space: pre;
+}
+.yq-crest[data-steps="2"]::after { content: "✦  ✦  ✧"; }
+#shooting-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: radial-gradient(closest-side, transparent 26%, black 70%);
+}
+#shooting-stars i {
+  position: absolute;
+  width: clamp(72px, 12vw, 196px);
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #fff, #afeaff 12%, #75baff55 46%, transparent);
+  filter: drop-shadow(0 0 4px #458bff);
+  opacity: 0;
+  animation: star-fall 1.35s ease-out;
+}
+#shooting-stars i::before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  top: -1px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 8px 3px #86d1ff;
+}
+@keyframes star-fall {
+  from { transform: rotate(-26deg) translateX(0) scaleX(.1); }
+  19%, 46% { opacity: 1; }
+  to { transform: rotate(-26deg) translateX(-54vmax); opacity: 0; }
+}
+#footer .journey-options {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#journey-effects {
+  color: var(--link);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  min-height: 36px;
+  font: inherit;
+}
+#journey-effects:disabled { cursor: default; color: var(--muted); }
+#journey-effects[aria-pressed="true"] span { color: var(--accent); }
+#star-letter {
+  position: fixed;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(390px, 90vw);
+  max-height: 92dvh;
+  padding: 42px 32px 30px;
+  border: 1px solid #a0cdff87;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 7px #0c1a30, inset 0 0 0 8px #e2c79066, 0 24px 80px #020c2380;
+  background: radial-gradient(ellipse at 50% 24%, #255384, #0c1a30 68%);
+  color: #d3e4f8;
+  text-align: center;
+  font: 14px/1.8 "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+#star-letter::backdrop { background: #020917a8; backdrop-filter: blur(5px); }
+#star-letter .stamp { width: 164px; transform: rotate(-6deg); margin: 0 auto 22px; }
+#star-letter p[lang] { color: #e5c88e; font: 12px/1.4 Georgia, serif; letter-spacing: .18em; }
+#star-letter h2 { color: #fff; font: 500 21px/1.5 Georgia, SimSun, serif; margin: 10px 0; text-wrap: balance; }
+#star-letter h2 + p { text-wrap: balance; }
+#star-letter a {
+  display: inline-block;
+  color: #b7e4ff;
+  margin-top: 16px;
+  padding: 8px;
+  border-bottom: 1px solid #b7e4ff88;
+}
+.star-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  font-size: 24px;
+  color: inherit;
+  cursor: pointer;
+}
+#star-letter :focus-visible { outline-color: #eac789; }
+@media print {
+  #footer .journey-options, #star-letter, #shooting-stars, .journey-weather { display: none; }
+}

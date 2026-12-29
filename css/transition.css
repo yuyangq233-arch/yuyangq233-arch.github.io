@@ -1,0 +1,48 @@
+/* 浏览器回退时，旧页的平滑滚动可能在新页面复位后继续一帧。站内锚点不受影响。 */
+html:has(> body > #layout[aria-busy="true"]) { scroll-behavior: auto; }
+
+/* 短暂的剑光位于导航与鼠标下方。没有全屏遮罩，正文始终可操作。 */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  #yq-blade-transition {
+    position: fixed;
+    inset: clamp(40px, 10vh, 100px) 0 auto;
+    margin: 0 auto;
+    z-index: 998;
+    width: min(78vw, 480px);
+    height: auto;
+    overflow: visible;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 1px 2px #0a397fc9) drop-shadow(0 0 6px #48baff99);
+    animation: yq-blade-pass 760ms ease-out both;
+  }
+  #yq-blade-transition g > path {
+    --x: -20px;
+    --y: -40px;
+    --twist: -37deg;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: yq-crystal-flight 610ms cubic-bezier(.32, .05, .3, 1) both;
+  }
+  #yq-blade-transition g > :nth-child(even) { --y: 36px; --twist: 53deg; }
+  #yq-blade-transition g > :nth-child(3n) { --x: 32px; --twist: -74deg; }
+  #yq-blade-transition g > :nth-child(4n) { --x: 15px; --y: -54px; --twist: 39deg; }
+  #yq-blade-transition g > :nth-child(5n) { --x: -37px; --y: 47px; --twist: -12deg; }
+  #yq-blade-transition g > :nth-child(7n) { --x: 10px; --y: 58px; --twist: 84deg; }
+  #yq-blade-transition .edge-flash { animation: yq-edge-flash 760ms ease-in-out both; }
+}
+
+@keyframes yq-blade-pass {
+  0% { opacity: 0; transform: translateX(-4%); }
+  13%, 74% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateX(6%); }
+}
+@keyframes yq-crystal-flight {
+  0%, 16%, 90%, 100% { opacity: 1; transform: none; }
+  49% { opacity: .54; transform: translate(var(--x), var(--y)) rotate(var(--twist)) scale(.54); }
+}
+@keyframes yq-edge-flash {
+  0%, 54% { opacity: 0; transform: translate(117px, 80px) scale(.15); }
+  70% { opacity: 1; transform: translate(157px, 80px) scale(1); }
+  91%, 100% { opacity: 0; transform: translate(461px, 80px) scale(.35); }
+}

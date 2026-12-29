@@ -26,9 +26,9 @@
 #archives .journal-bar { grid-area: 1 / 1; }
 #archives .journal-empty, #archives #timeline-wrap { grid-column: 1 / -1; }
 
-/* 图标和快捷键不依赖字体或外部站点。 */
+/* 此处只筛选归档标题，全站搜索使用顶部导航入口。 */
 #archives .journal-search { display: block; width: clamp(224px, 21vw, 264px); }
-#archives .journal-search :is(svg, kbd) {
+#archives .journal-search svg {
   position: absolute;
   z-index: 1;
   top: 50%;
@@ -37,13 +37,6 @@
   pointer-events: none;
 }
 #archives .journal-search svg { left: 12px; }
-#archives .journal-search kbd {
-  right: 11px;
-  padding: 2px 6px;
-  font: 12px/1.3 system-ui, sans-serif;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-}
 #archives #search-bar {
   box-sizing: border-box;
   z-index: auto;
@@ -66,7 +59,6 @@
   box-shadow: 0 0 0 3px var(--tint);
   background: var(--surface);
 }
-#archives #search-bar:is(:focus, :not(:placeholder-shown)) + kbd { display: none; }
 
 #archives .journal-filters {
   display: flex;
@@ -276,7 +268,6 @@
   #archives .journal-cover { display: none; }
   #archives .journal-search { width: 100%; }
   #archives #search-bar { font-size: 16px; height: 44px; }
-  #archives .journal-search kbd { display: none; }
   #archives .journal-bar { margin: 12px 0; }
   #archives .journal-filters { gap: 4px; }
   #archives .journal-filters a { min-height: 40px; padding: 0 10px; }

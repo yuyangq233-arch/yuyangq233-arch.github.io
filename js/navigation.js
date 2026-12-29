@@ -1,5 +1,5 @@
 /* global Vue, mixins */
-// ParticleX 的页面根节点可替换，播放器和主题切换按钮始终留在根节点外。
+// ParticleX 的页面根节点可替换，播放器和旅途彩蛋始终留在根节点外。
 (() => {
   'use strict';
   const entry = document.currentScript.src;
@@ -120,6 +120,71 @@
   let app = mount(layout, true);
   if (!window.fetch || !window.history.pushState) return;
 
+  // 剑身、护手和剑柄由独立晶片拼成。只在新页面就绪后播放，切页无需等动画结束。
+  const still = window.matchMedia?.('(prefers-reduced-motion: reduce), (forced-colors: active), print');
+  let effects = document.documentElement.dataset.effects !== 'off';
+  let blueprint, blade, expiry;
+
+  function dismissBlade() {
+    clearTimeout(expiry);
+    blade?.remove();
+    blade = null;
+  }
+
+  function showBlade() {
+    dismissBlade();
+    if (!effects || !still || still.matches || document.hidden) return;
+    if (!blueprint) {
+      const template = document.createElement('template');
+      template.innerHTML = `<svg id="yq-blade-transition" viewBox="0 0 480 160"
+        width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="yq-frost-edge" x1="0" y1="0" x2=".3" y2="1">
+            <stop stop-color="#f5feff"/><stop offset=".48" stop-color="#86daff"/>
+            <stop offset="1" stop-color="#2472c6"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#yq-frost-edge)" stroke="#d9f7ff" stroke-width=".9" stroke-linejoin="round">
+          <path d="M13 80 31 72 41 80 31 88Z M43 77H102L110 80 102 83H43L36 80Z"/>
+          <path fill="#2366aa" d="M20 80 31 76 36 80 31 84Z M47 76H58L65 84H54Z M65 76H76L83 84H72Z M83 76H94L101 84H90Z"/>
+          <path d="M112 80 79 53 109 65 135 29 125 65 159 56Z"/>
+          <path d="M112 80 79 107 109 95 135 131 125 95 159 104Z"/>
+          <path fill="#3073c2" d="M100 68 112 73 126 49 119 74 139 65 116 80Z"/>
+          <path fill="#3073c2" d="M100 92 112 87 126 111 119 86 139 95 116 80Z"/>
+          <path d="M127 80 167 61 195 67 157 81Z"/>
+          <path d="M127 80 157 79 195 93 167 99Z"/>
+          <path fill="#4ca2ed" d="M157 80 195 67 238 80 195 93Z"/>
+          <path d="M195 67 268 69 238 80Z"/>
+          <path fill="#285ea9" d="M195 93 238 80 268 91Z"/>
+          <path d="M238 80 268 69 334 80 268 91Z"/>
+          <path d="M268 69 370 72 334 80Z"/>
+          <path fill="#285ea9" d="M268 91 334 80 370 88Z"/>
+          <path d="M334 80 370 72 464 80 370 88Z"/>
+          <path fill="#f7ffff" d="M125 80 172 76 456 80 172 84Z"/>
+          <path fill="#3572b9" d="M94 80 112 75 117 56 123 75 142 80 123 85 117 104 112 85Z"/>
+          <path fill="white" d="M107 80 117 70 127 80 117 90Z"/>
+        </g>
+        <path class="edge-flash" fill="white" d="M0-23 3-3 37 0 3 3 0 23-3 3-37 0-3-3Z"/>
+      </svg>`;
+      blueprint = template.content.firstElementChild;
+    }
+    blade = blueprint.cloneNode(true);
+    blade.addEventListener('animationend', event => {
+      if (event.target === blade) dismissBlade();
+    });
+    document.body.append(blade);
+    // 样式加载失败或动画被浏览器取消时同样回收。
+    expiry = setTimeout(dismissBlade, 1100);
+  }
+
+  document.addEventListener('yq:effects', event => {
+    effects = event.detail.enabled;
+    if (!effects) dismissBlade();
+  });
+  still?.addEventListener?.('change', dismissBlade);
+  window.addEventListener('pagehide', dismissBlade);
+  document.addEventListener('visibilitychange', dismissBlade);
+
   function position(url) {
     let target;
     if (url.hash) {
@@ -135,11 +200,13 @@
 
   function cancelVisit() {
     request?.abort();
+    dismissBlade();
     layout.removeAttribute('aria-busy');
   }
 
   async function visit(url, back = false) {
     request?.abort();
+    dismissBlade();
     request = new AbortController();
     const { signal } = request;
     layout.setAttribute('aria-busy', 'true');
@@ -175,9 +242,11 @@
       // 保留浏览器对未接入本主题的页面和 404 的默认处理。
       if (back || location.href === url.href) location.replace(url);
       else location.assign(url);
+      return;
     } finally {
       if (!signal.aborted) layout.removeAttribute('aria-busy');
     }
+    showBlade();
   }
 
   document.addEventListener('click', event => {

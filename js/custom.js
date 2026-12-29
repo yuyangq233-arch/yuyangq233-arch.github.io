@@ -140,14 +140,9 @@
         if (!search) return;
 
         search.setAttribute('aria-label', '搜索文章标题');
-        search.setAttribute('aria-keyshortcuts', 'Control+K Meta+K');
         document.addEventListener('keydown', function(event) {
             if (event.isComposing || event.defaultPrevented) return;
-            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-                event.preventDefault();
-                search.focus();
-                search.select();
-            } else if (event.key === 'Escape' && document.activeElement === search) {
+            if (event.key === 'Escape' && document.activeElement === search) {
                 search.value = '';
                 // 触发 ParticleX 的 v-model，让归档恢复全部标题。
                 search.dispatchEvent(new Event('input', { bubbles: true }));
@@ -204,7 +199,7 @@
         buttons.forEach(button => {
             button.addEventListener('click', function(event) {
                 const url = encodeURIComponent(window.location.href);
-                const title = encodeURIComponent(document.title);
+                const title = encodeURIComponent(document.querySelector('title').dataset.pageTitle || document.title);
                 let shareUrl;
                 switch (button.dataset.platform) {
                     case 'weibo':

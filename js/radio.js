@@ -1,5 +1,5 @@
 // FM 与本地歌单共用 audio，每次进入 FM 时仅注册当前面板需要的事件。
-function createBlogRadio({ root, audio, get, label, showList }) {
+function createBlogRadio({ root, audio, get, label, showList, playSource }) {
     const genres = { all: '全部随机', pop: '华语流行', anime: '日系动漫', lofi: 'Lo-Fi', piano: '纯音乐' };
     // Radio Browser 的 HTTPS 电台。保存可直接连接的地址，首次播放无需等待目录响应。
     const stations = [
@@ -125,7 +125,7 @@ function createBlogRadio({ root, audio, get, label, showList }) {
         const { signal } = session;
         status.textContent = tried.size > 1 ? '正在尝试其他电台…' : '正在连接电台…';
         render();
-        let timeout;
+        let timeout, started = false;
         function fail(error) {
             if (signal.aborted) return;
             if (error?.name === 'NotAllowedError') {
@@ -143,6 +143,7 @@ function createBlogRadio({ root, audio, get, label, showList }) {
         }
         signal.addEventListener('abort', () => clearTimeout(timeout), { once: true });
         audio.addEventListener('playing', () => {
+            started = true;
             clearTimeout(timeout);
             offline.delete(station.id);
             root.classList.add('is-playing');
@@ -152,14 +153,14 @@ function createBlogRadio({ root, audio, get, label, showList }) {
             status.textContent = '正在缓冲…';
             armTimeout();
         }, { signal });
-        audio.addEventListener('error', fail, { signal });
+        // 首次连接的错误交由 playSource 处理，避免原生回退和自动换台同时触发。
+        audio.addEventListener('error', e => { if (started) fail(e); }, { signal });
         audio.addEventListener('ended', fail, { signal });
         audio.addEventListener('pause', () => {
             if (audio.paused && !audio.ended && !audio.error) stop();
         }, { signal });
         armTimeout();
-        audio.src = station.src;
-        audio.play().catch(fail);
+        playSource(station.src, signal).catch(fail);
     }
 
     function remember() {

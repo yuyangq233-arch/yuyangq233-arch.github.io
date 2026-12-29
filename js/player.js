@@ -25,7 +25,122 @@
         ? saved.position : 0;
     let lyrics = [], controls;
     const mountRadio = typeof createBlogRadio === 'function'
-        ? createBlogRadio({ root, audio, get, label, showList }) : null;
+        ? createBlogRadio({ root, audio, get, label, showList, playSource }) : null;
+
+    // 分析的是播放流的副本。始终由原 audio 输出，不把扬声器交给 AudioContext。
+    const levels = get('levels');
+    const capture = audio.captureStream || audio.mozCaptureStream;
+    const Context = window.AudioContext || window.webkitAudioContext;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    const nativeOnly = new Set();
+    const bands = 36;
+    let context, analyser, input, bins, edges, frame, previous = 0;
+    let sounding = false, effects = document.documentElement.dataset.effects !== 'off';
+    const canMeasure = () => capture && Context && effects && !reduced?.matches;
+
+    function sample(now) {
+        frame = null;
+        if (!input || context.state !== 'running') return;
+        if (now - previous >= 40) {
+            previous = now;
+            analyser.getByteFrequencyData(bins);
+            let bars = '';
+            for (let i = 0; i < bands; i++) {
+                let peak = 0;
+                for (let j = edges[i]; j < edges[i + 1]; j++) peak = Math.max(peak, bins[j]);
+                if (peak) bars += 'M' + (i * 5 + 2.5) + ' 22v-' + Math.ceil(peak * 20 / 255);
+            }
+            levels.setAttribute('d', bars);
+        }
+        frame = requestAnimationFrame(sample);
+    }
+
+    function prepareMeter() {
+        if (context || !canMeasure()) return;
+        try {
+            // 在播放手势内初始化，避免等直播缓冲完才申请音频权限。
+            context = new Context();
+            analyser = context.createAnalyser();
+            analyser.fftSize = 2048;
+            analyser.smoothingTimeConstant = .74;
+            analyser.minDecibels = -88;
+            analyser.maxDecibels = -18;
+            bins = new Uint8Array(analyser.frequencyBinCount);
+            // 低频细分，高频合并。每个频带至少分配一个采样点。
+            const max = Math.min(bins.length, Math.round(16000 * analyser.fftSize / context.sampleRate));
+            edges = Array.from({ length: bands + 1 }, (_, i) =>
+                1 + i + Math.round((max - 1 - bands) * (80 ** (i / bands) - 1) / 79));
+            context.addEventListener('statechange', () => {
+                if (input && !frame) sample(0);
+            });
+        } catch { /* 分析不可用时，保留浏览器的原生播放。 */ }
+    }
+
+    function stopMeter() {
+        if (frame) cancelAnimationFrame(frame);
+        frame = null;
+        levels.removeAttribute('d');
+        if (input) {
+            input.disconnect();
+            input.mediaStream.getTracks().forEach(track => track.stop());
+            input = null;
+        }
+        if (context?.state === 'running') context.suspend().catch(() => {});
+    }
+
+    function syncMotion() {
+        const active = sounding && !audio.paused && !audio.muted && audio.volume > 0 &&
+            !document.hidden && effects && !reduced?.matches;
+        root.classList.toggle('disc-running', active);
+        if (!active || panel.hidden || !canMeasure() || nativeOnly.has(audio.src)) return stopMeter();
+        if (input) return;
+        prepareMeter();
+        if (!analyser) return;
+        try {
+            const stream = capture.call(audio);
+            if (!stream.getAudioTracks().length) return stopMeter();
+            input = context.createMediaStreamSource(stream);
+            input.connect(analyser);
+            if (context.state !== 'running') context.resume().catch(() => {});
+            sample(0);
+        } catch { stopMeter(); }
+    }
+
+    function silent() {
+        sounding = false;
+        syncMotion();
+    }
+    audio.addEventListener('playing', () => { sounding = true; syncMotion(); });
+    for (const type of ['pause', 'ended', 'error', 'waiting', 'emptied']) audio.addEventListener(type, silent);
+    audio.addEventListener('volumechange', syncMotion);
+    document.addEventListener('visibilitychange', syncMotion);
+    document.addEventListener('yq:effects', e => { effects = e.detail.enabled; syncMotion(); });
+    reduced?.addEventListener('change', syncMotion);
+
+    function loadSource(src) {
+        silent();
+        const url = new URL(src, document.baseURI);
+        if (canMeasure() && !nativeOnly.has(url.href) && url.origin !== location.origin && /^https?:$/.test(url.protocol)) {
+            audio.crossOrigin = 'anonymous';
+        } else audio.removeAttribute('crossorigin');
+        audio.src = src;
+    }
+
+    async function playSource(src, signal) {
+        if (src) loadSource(src);
+        const url = audio.src;
+        if (!nativeOnly.has(url)) prepareMeter();
+        try {
+            await audio.play();
+        } catch (error) {
+            // 未开放跨域读取的频道仍可收听。只在首次加载失败时按原地址原生重试一次。
+            if (signal.aborted || url !== audio.src || !audio.crossOrigin ||
+                error.name === 'AbortError' || error.name === 'NotAllowedError') throw error;
+            nativeOnly.add(url);
+            loadSource(url);
+            await audio.play();
+        }
+    }
     function save() {
         try {
             localStorage.setItem(storageKey, JSON.stringify({
@@ -53,6 +168,7 @@
         toggle.setAttribute('aria-expanded', String(open));
         label('toggle', open ? '收起音乐播放器' : '展开音乐播放器');
         if (!open) showList(false);
+        syncMotion();
     }
     function close() {
         showPanel(false);
@@ -136,14 +252,14 @@
             btn.setAttribute('aria-current', String(n === i));
         });
         progress(0);
-        audio.src = track.src;
+        loadSource(track.src);
         save();
     }
     async function play() {
         status.textContent = '';
         try {
             if (audio.error) audio.load();
-            await audio.play();
+            await playSource(null, controls.signal);
         } catch (e) {
             if (!root.classList.contains('is-radio') && e.name !== 'AbortError') status.textContent = '播放失败，请重试或切换歌曲';
         }
@@ -189,7 +305,7 @@
             root.classList.toggle('is-playing', active);
             label('play', active ? '暂停' : '播放', active ? 'pause' : 'play');
         }
-        audio.addEventListener('playing', () => playing(true), { signal });
+        audio.addEventListener('playing', () => { status.textContent = ''; playing(true); }, { signal });
         audio.addEventListener('pause', () => { playing(false); save(); }, { signal });
         audio.addEventListener('error', () => {
             playing(false);
@@ -229,6 +345,7 @@
 
     function source(radio) {
         if (controls && radio === root.classList.contains('is-radio')) return;
+        silent();
         controls?.abort();
         controls = new AbortController();
         if (audio.hasAttribute('src')) {

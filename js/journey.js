@@ -56,6 +56,7 @@
       root.style.setProperty('--landscape-' + view, 'url(' + JSON.stringify(url) + ')');
       root.style.setProperty('--active-landscape', 'var(--landscape-' + view + ')');
       root.dataset.landscape = view;
+      document.dispatchEvent(new Event('yq:landscape'));
     }
     // 首屏只预载当前时段。换景时先保留上一张，等新图解码完成再淡入。
     if (!root.dataset.landscape && 'home' in images) {
@@ -127,6 +128,7 @@
     const dark = scene === 'night' || scene === 'late';
     root.dataset.period = id;
     root.dataset.scene = scene;
+    root.dataset.stop = name;
     root.classList.toggle('dark-mode', dark);
     illuminate(hour);
     // 中央表盘显示 12 小时，右下角小表盘显示全天进度。
@@ -152,6 +154,7 @@
       clock.textContent = clock.dateTime = time;
       byId('scene-name').textContent = name;
     }
+    document.dispatchEvent(new Event('yq:minute'));
     clearTimeout(timer);
     timer = setTimeout(refresh, 60000 - Date.now() % 60000);
   }
